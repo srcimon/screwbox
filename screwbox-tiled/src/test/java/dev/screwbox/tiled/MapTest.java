@@ -88,4 +88,13 @@ class MapTest {
         assertThat(map.layerWithName("world")).isPresent()
                 .matches(layer -> layer.get().name().equals("world"));
     }
+
+    @Test
+    void allProperties_containsPropertiesFromAllCategories() {
+        assertThat(map.allProperties())
+            .contains(map.properties())
+            .contains(map.objects().getFirst().properties())
+            .contains(map.tiles().getFirst().properties())
+            .contains(map.layers().getFirst().properties());
+    }
 }
