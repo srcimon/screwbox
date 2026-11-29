@@ -41,10 +41,6 @@ import java.util.Set;
 
 public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint<Map> {
 
-    //TODO move into gameconfig
-    private static final List<String> NAMES = List.of("Russel", "Davi", "Sonora", "Scott", "Gwendel");
-
-
     @Override
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
         List<Entity> entities = new ArrayList<>();
@@ -66,7 +62,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                 player
                     .add(new PlayerComponent(), config -> {
                         config.teamId = entityId;
-                        config.name = ListUtil.pickRandom(NAMES);
+                        config.name = playerConfig.name();
                     })
                     .bounds(Bounds.$$(0, 0, 10, 10))
                     .add(new AvoidanceComponent())
