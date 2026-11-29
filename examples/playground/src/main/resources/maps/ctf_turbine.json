@@ -662,7 +662,7 @@
                 {
                  "height":0,
                  "id":62,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -681,7 +681,7 @@
                 {
                  "height":0,
                  "id":63,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -700,7 +700,7 @@
                 {
                  "height":0,
                  "id":64,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -719,7 +719,7 @@
                 {
                  "height":0,
                  "id":65,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -738,7 +738,7 @@
                 {
                  "height":0,
                  "id":66,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -757,7 +757,7 @@
                 {
                  "height":0,
                  "id":67,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -776,7 +776,7 @@
                 {
                  "height":0,
                  "id":68,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -795,7 +795,7 @@
                 {
                  "height":0,
                  "id":69,
-                 "name":"defense-position",
+                 "name":"defense-spot",
                  "opacity":1,
                  "point":true,
                  "properties":[
