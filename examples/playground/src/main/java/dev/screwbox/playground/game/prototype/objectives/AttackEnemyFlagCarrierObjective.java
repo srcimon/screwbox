@@ -18,7 +18,6 @@ public class AttackEnemyFlagCarrierObjective implements AiObjective {
     public boolean matches(Entity bot, Entity target, Engine engine) {
         return target.hasComponent(FlagCarrierComponent.class)
                && target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId;
-
     }
 
     @Override

@@ -24,6 +24,7 @@ import dev.screwbox.playground.game.prototype.objectives.BringEnemyFlagHomeObjec
 import dev.screwbox.playground.game.prototype.objectives.CaptureEnemyFlagObjective;
 import dev.screwbox.playground.game.prototype.objectives.DefendAlliedFlagCarrierObjective;
 import dev.screwbox.playground.game.prototype.objectives.DefendAlliedBaseObjective;
+import dev.screwbox.playground.game.prototype.objectives.RescueAlliedFlagObjective;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
@@ -94,6 +95,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                             new DefendAlliedFlagCarrierObjective(),
                             new AttackEnemyFlagCarrierObjective(),
                             new DefendAlliedBaseObjective(),
+                            new RescueAlliedFlagObjective(),
                             new AttackNearbyWoundedEnemyObjective()
                         );//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
                     });
