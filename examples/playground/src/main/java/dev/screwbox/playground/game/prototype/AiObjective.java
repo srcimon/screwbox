@@ -1,4 +1,4 @@
-package dev.screwbox.playground.prototype;
+package dev.screwbox.playground.game.prototype;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;

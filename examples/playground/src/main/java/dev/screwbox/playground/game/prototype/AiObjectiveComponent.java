@@ -1,6 +1,5 @@
-package dev.screwbox.playground.prototype;
+package dev.screwbox.playground.game.prototype;
 
-import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.utils.Scheduler;
 

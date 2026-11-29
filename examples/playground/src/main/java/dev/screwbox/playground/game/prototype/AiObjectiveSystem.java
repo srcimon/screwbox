@@ -1,4 +1,4 @@
-package dev.screwbox.playground.prototype;
+package dev.screwbox.playground.game.prototype;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
@@ -16,7 +16,7 @@ public class AiObjectiveSystem implements EntitySystem {
 
     private static final Random RANDOM = new Random();
 
-    private static final Archetype BOTS = Archetype.of(AiObjectiveComponent.class);
+    private static final Archetype BOTS = Archetype.ofSpacial(AiObjectiveComponent.class);
 
     @Override
     public void update(Engine engine) {

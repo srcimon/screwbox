@@ -24,6 +24,8 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
+import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
+import dev.screwbox.playground.game.prototype.objectives.StealFlagObjective;
 import dev.screwbox.tiled.Map;
 import dev.screwbox.tiled.Properties;
 
@@ -80,6 +82,9 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                         .add(new CameraTargetComponent(viewportId, 2));
 
                 } else {
+                    player.add(new AiObjectiveComponent(), config -> {
+                       config.objectives = List.of(new StealFlagObjective());//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
+                    });
                     player.add(new BotComponent());
                 }
                 if (player.hasComponent(HumanComponent.class)) {
