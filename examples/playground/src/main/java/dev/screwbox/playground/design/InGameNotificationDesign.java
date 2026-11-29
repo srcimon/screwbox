@@ -8,15 +8,16 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ShaderSetup;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.ui.Notification;
+import dev.screwbox.core.ui.NotificationDesign;
 import dev.screwbox.playground.game.GameConfig;
 
 import java.util.List;
 
-public class NotificationDesign implements dev.screwbox.core.ui.NotificationDesign {
+public class InGameNotificationDesign implements NotificationDesign {
 
     private final TextDrawOptions options;
 
-    public NotificationDesign(final List<GameConfig.TeamConfig> teamConfigs) {
+    public InGameNotificationDesign(final List<GameConfig.TeamConfig> teamConfigs) {
         options = TextDrawOptions.font(FontBundle.SKINNY_SANS)
             .scale(1.5);
 
