@@ -6,9 +6,15 @@ import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ai.PathMovementComponent;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 public class AiObjectiveSystem implements EntitySystem {
+
+    private static final Random RANDOM = new Random();
 
     private static final Archetype BOTS = Archetype.of(AiObjectiveComponent.class);
 
@@ -19,28 +25,38 @@ public class AiObjectiveSystem implements EntitySystem {
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time())) {
-                var newObjective = updateObjective(bot, config, engine);
-
+                updateObjective(bot, config, engine);
             }
         }
     }
 
-    private AiObjective updateObjective(Entity bot, AiObjectiveComponent config, Engine engine) {
+    record Candiate(Entity target, int priority, double distance, AiObjective source) {
+
+    }
+
+    private void updateObjective(Entity bot, AiObjectiveComponent config, Engine engine) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
         int currentPriority = (hasActiveObjective ? 0 : config.activeObjective.priority())
                               + (hasActiveObjective ? 0 : config.activeObjective.stickynessBonus());
-        AiObjective result = config.activeObjective;
 
+
+        List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
             if (objective.priority() > currentPriority) {
                 var targets = engine.environment().fetchAll(objective.targets());
                 for (final var target : targets) {
-                    if(objective.matches(bot, target, engine)) {
-                        result = objective;
+                    if (objective.matches(bot, target, engine)) {
+                        int random = RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
+                        candidates.add(new Candiate(target, objective.priority() + random, target.position().distanceTo(bot.position()), objective));
                     }
                 }
             }
         }
-        return result;
+        if (!candidates.isEmpty()) {
+            candidates.sort(Comparator.comparing(Candiate::priority).thenComparing(Candiate::distance));//TODO speed up or simply skip distance?
+            var winner = candidates.getFirst();
+            config.activeObjective = winner.source;
+            bot.get(PathMovementComponent.class).targetId = winner.target.forceId();
+        }
     }
 }

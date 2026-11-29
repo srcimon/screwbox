@@ -13,7 +13,7 @@ public class AiObjectiveComponent implements Component {
     public AiObjective activeObjective = null;
 
     public Scheduler scheduler = Scheduler.ofMillis(100);
-    public Percent priorityRandomness = Percent.of(0.1);
+    public int priorityRandomness = 5;
     public boolean usePathMovement = true;
 
 }
