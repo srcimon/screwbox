@@ -24,8 +24,8 @@ public class ScoreBoardSystem implements EntitySystem {
         int index = 0;
         for (final var teamInfoEntity : teamInfoEntities) {
             var teamInfo = teamInfoEntity.get(TeamInfoComponent.class);
-            Offset position = calculateTeamPosition(index, teamInfoEntities.size(), engine.graphics().canvas().width(), 120, 100, 20);
-            engine.graphics().canvas().drawText(position, teamInfo.name + ": " + teamInfo.score, TextDrawOptions.font(FontBundle.BOLDZILLA).scale(2));
+            Offset position = calculateTeamPosition(index, teamInfoEntities.size(), engine.graphics().canvas().width(), 260, 100, 20);
+            engine.graphics().canvas().drawText(position, teamInfo.name + " " + teamInfo.score, TextDrawOptions.font(FontBundle.BOLDZILLA).scale(2));
             index++;
         }
     }
