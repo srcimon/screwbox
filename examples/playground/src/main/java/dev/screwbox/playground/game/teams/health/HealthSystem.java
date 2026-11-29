@@ -8,6 +8,7 @@ import dev.screwbox.core.ui.NotificationDetails;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.teams.HeavenComponent;
+import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 
