@@ -22,7 +22,7 @@ import dev.screwbox.playground.game.prototype.objectives.AttackEnemyFlagCarrierO
 import dev.screwbox.playground.game.prototype.objectives.BringEnemyFlagHomeObjective;
 import dev.screwbox.playground.game.prototype.objectives.CaptureEnemyFlagObjective;
 import dev.screwbox.playground.game.prototype.objectives.DefendAlliedFlagCarrierObjective;
-import dev.screwbox.playground.game.prototype.objectives.DefendAlliedFlagObjective;
+import dev.screwbox.playground.game.prototype.objectives.DefendAlliedBaseObjective;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
@@ -92,7 +92,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                             new BringEnemyFlagHomeObjective(),
                             new DefendAlliedFlagCarrierObjective(),
                             new AttackEnemyFlagCarrierObjective(),
-                            new DefendAlliedFlagObjective()
+                            new DefendAlliedBaseObjective()
                         );//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
                     });
                     player.add(new BotComponent());

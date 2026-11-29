@@ -69,6 +69,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             )
             .importSource(indexedSources(map.objects(), GameObject::name)
                 .assign(allOf(index("respawn-area"), hasTeamId()), new RespawnArea())
+                .assign(allOf(index("defense-position"), hasTeamId()), new DefencePosition())
                 .assign(allOf(index("flag"), hasTeamId()), new Flag())
                 .assign(allOf(index("flag"), hasTeamId()), new CaptureZone())
                 .assign("light", new Light())
