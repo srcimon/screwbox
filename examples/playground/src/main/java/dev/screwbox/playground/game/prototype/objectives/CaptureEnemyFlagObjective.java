@@ -30,6 +30,6 @@ public class CaptureEnemyFlagObjective implements AiObjective {
 
     @Override
     public int stickynessBonus() {
-        return 0;
+        return 10;
     }
 }

@@ -47,8 +47,8 @@ public class AiObjectiveSystem implements EntitySystem {
                 var targets = engine.environment().fetchAll(objective.targets());
                 for (final var target : targets) {
                     if (objective.matches(bot, target, engine)) {
-                        int random = RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
-                        candidates.add(new Candiate(target, objective.priority() + random, target.position().distanceTo(bot.position()), objective));
+                        int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
+                        candidates.add(new Candiate(target, objective.priority() + random, -1* /*sorting*/ target.position().distanceTo(bot.position()), objective));
                     }
                 }
             }
