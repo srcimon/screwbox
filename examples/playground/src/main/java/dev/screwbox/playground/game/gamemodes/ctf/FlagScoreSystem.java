@@ -11,6 +11,7 @@ import dev.screwbox.playground.game.teams.TeamInfoComponent;
 
 import java.util.List;
 
+import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 
 //TODO refactor and test
@@ -28,28 +29,44 @@ public class FlagScoreSystem implements EntitySystem {
             final var flag = flagEntity.get(FlagComponent.class);
             if (nonNull(flag.carriedById)) {
                 handleCarriedFlag(engine, flagEntity, flag);
-                checkAndHandleFlagScore(engine, flagEntity, flag);
-            } else {
+            }
+            if (nonNull(flag.carriedById)) {
+                checkAndHandleFlagScore(engine, flagEntity, flag, allFlags);
+            }
+            if (isNull(flag.carriedById)) {
                 checkAndHandleFlagRescue(engine, flagEntity, players, flag);
                 checkAndHandleFlagSteal(flagEntity, players, flag);
             }
         }
-        //TODO hande scoring not possible when any own flag is stolen
     }
 
 
-    private static void checkAndHandleFlagScore(Engine engine, Entity flagEntity, FlagComponent flag) {
+    private static void checkAndHandleFlagScore(Engine engine, Entity flagEntity, FlagComponent
+        flag, List<Entity> allFlags) {
         for (final var captureZone : engine.environment().fetchAll(CAPTURE_ZONES)) {
             if (captureZone.intersects(flagEntity) && captureZone.get(CaptureZoneComponent.class).teamId != flag.teamId) {
                 final var carrier = engine.environment().fetchById(flag.carriedById);
                 carrier.remove(FlagCarrierComponent.class);
-                var carrierTeam = engine.environment().fetchById(carrier.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class);
-                carrierTeam.score++;
-                retrieveFlag(engine, flagEntity, flag);
+                int carrierTeamId = carrier.get(PlayerComponent.class).teamId;
+                var carrierTeam = engine.environment().fetchById(carrierTeamId).get(TeamInfoComponent.class);
+                if (areHallAtHome(carrierTeamId, allFlags)) {
+                    carrierTeam.score++;
+                    retrieveFlag(engine, flagEntity, flag);
 
-                engine.ui().showNotification(NotificationDetails.text("team %s scored".formatted(InGameNotificationDesign.colorCode(carrierTeam.name, carrierTeam.index))));
+                    engine.ui().showNotification(NotificationDetails.text("team %s scored".formatted(InGameNotificationDesign.colorCode(carrierTeam.name, carrierTeam.index))));
+                }
             }
         }
+    }
+
+    private static boolean areHallAtHome(int carrierTeamId, List<Entity> allFlags) {
+        for (final var flag : allFlags) {
+            FlagComponent config = flag.get(FlagComponent.class);
+            if (config.teamId == carrierTeamId && config.isStolen) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void checkAndHandleFlagSteal(Entity flagEntity, List<Entity> players, FlagComponent flag) {
@@ -64,7 +81,8 @@ public class FlagScoreSystem implements EntitySystem {
         }
     }
 
-    private static void checkAndHandleFlagRescue(Engine engine, Entity flagEntity, List<Entity> players, FlagComponent flag) {
+    private static void checkAndHandleFlagRescue(Engine engine, Entity
+        flagEntity, List<Entity> players, FlagComponent flag) {
         for (final var player : players) {
             if (flag.isStolen && player.touches(flagEntity) && player.get(PlayerComponent.class).teamId == flag.teamId) {
                 engine.ui().showNotification(NotificationDetails.text("flat rescued"));
