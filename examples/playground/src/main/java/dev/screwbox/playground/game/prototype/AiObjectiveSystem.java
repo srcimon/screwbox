@@ -7,7 +7,6 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ai.PathMovementComponent;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -48,19 +47,27 @@ public class AiObjectiveSystem implements EntitySystem {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
                     double distance = target.position().distanceTo(bot.position());
                     boolean isNearby = distance < config.neighbourhoodRange;
-                    candidates.add(new Candiate(target, objective.priority(isNearby) + bonus + random, -1 * /*sorting*/ distance, objective));
+                    candidates.add(new Candiate(target, objective.priority(isNearby) + bonus + random, distance, objective));
                 }
             }
         }
-        //TODO just find last not sort because of performance
-        if (!candidates.isEmpty()) {
-            candidates.sort(Comparator.comparing(Candiate::priority).thenComparing(Candiate::distance));//TODO speed up or simply skip distance?
-            var winner = candidates.getLast();
-            config.activeObjective = winner.source;
-            bot.get(PathMovementComponent.class).targetId = winner.target.forceId();
-        } else {
+        Candiate bestCandidate = null;
+        for (final var candidate : candidates) {
+            if (bestCandidate == null) {
+                bestCandidate = candidate;
+            } else if (candidate.priority > bestCandidate.priority) {
+                bestCandidate = candidate;
+            } else if (candidate.priority == bestCandidate.priority && candidate.distance < bestCandidate.distance) {
+                bestCandidate = candidate;
+            }
+        }
+
+        if (bestCandidate == null) {
             config.activeObjective = null;
             bot.get(PathMovementComponent.class).targetId = null;
+        } else {
+            config.activeObjective = bestCandidate.source;
+            bot.get(PathMovementComponent.class).targetId = bestCandidate.target.forceId();
         }
     }
 }
