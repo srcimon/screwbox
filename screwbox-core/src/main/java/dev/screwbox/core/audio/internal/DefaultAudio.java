@@ -182,8 +182,10 @@ public class DefaultAudio implements Audio, Updatable {
 
     private void play(final ActivePlayback playback) {
         int loop = 1;
+        if (playback.options().times() == 1 && dynamicSoundSupport.currentVolume(playback.options()).isZero()) {
+            return;
+        }
         final var speedFormat = getFormatMatching(playback);
-
         playback.setLine(audioLinePool.acquireLine(speedFormat));
         refreshLineSettingsOfPlayback(playback);
 
