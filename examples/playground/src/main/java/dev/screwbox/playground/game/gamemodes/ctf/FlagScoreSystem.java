@@ -22,7 +22,6 @@ public class FlagScoreSystem implements EntitySystem {
 
     @Override
     public void update(Engine engine) {
-        //TODO handle scoring
         final List<Entity> players = engine.environment().fetchAll(PLAYERS);
         for (final var flagEntity : engine.environment().fetchAll(FLAGS)) {
             final var flag = flagEntity.get(FlagComponent.class);
@@ -34,6 +33,7 @@ public class FlagScoreSystem implements EntitySystem {
                 checkAndHandleFlagSteal(flagEntity, players, flag);
             }
         }
+        //TODO hande scoring not possible when any own flag is stolen
     }
 
     private static void checkAndHandleFlagScore(Engine engine, Entity flagEntity, FlagComponent flag) {
