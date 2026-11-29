@@ -38,21 +38,18 @@ public class AiObjectiveSystem implements EntitySystem {
     private void updateObjective(Entity bot, AiObjectiveComponent config, Engine engine) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickynessBonus();
-        int currentPriority = (hasActiveObjective ? 0 : config.activeObjective.priority())
-                              + stickynessBonus;
 
         List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
-//            if (objective.priority() >= currentPriority) {
-                var targets = engine.environment().fetchAll(objective.targets());
-                for (final var target : targets) {
-                    if (objective.matches(bot, target, engine)) {
-                        int bonus = objective == config.activeObjective ? stickynessBonus : 0;
-                        int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
-                        candidates.add(new Candiate(target, objective.priority() + bonus + random, -1* /*sorting*/ target.position().distanceTo(bot.position()), objective));
-                    }
+            int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
+            var targets = engine.environment().fetchAll(objective.targets());
+            for (final var target : targets) {
+                if (objective.matches(bot, target, engine)) {
+                    int bonus = objective == config.activeObjective ? stickynessBonus : 0;
+
+                    candidates.add(new Candiate(target, objective.priority() + bonus + random, -1 * /*sorting*/ target.position().distanceTo(bot.position()), objective));
                 }
-//            }
+            }
         }
         //TODO just find last not sort because of performance
         if (!candidates.isEmpty()) {
