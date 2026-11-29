@@ -3,26 +3,24 @@ package dev.screwbox.playground.game.prototype.objectives;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
-import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.prototype.AiObjective;
 
-public class StealFlagObjective implements AiObjective {
+public class CaptureEnemyFlagObjective implements AiObjective {
 
     @Override
     public Archetype targets() {
-        return Archetype.of(FlagComponent.class);
+        return Archetype.ofSpacial(FlagComponent.class);
     }
 
     @Override
     public boolean matches(Entity bot, Entity target, Engine engine) {
-        final var team = bot.get(PlayerComponent.class).teamId;
-
+        final var flag = target.get(FlagComponent.class);
         return !bot.hasComponent(FlagCarrierComponent.class)
-               && target.get(FlagComponent.class).teamId != team
-               && !target.get(FlagComponent.class).isStolen;
+               && flag.teamId != bot.get(PlayerComponent.class).teamId
+               && !flag.isStolen;
     }
 
     @Override

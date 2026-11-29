@@ -24,7 +24,8 @@ public class AiObjectiveSystem implements EntitySystem {
             final var config = bot.get(AiObjectiveComponent.class);
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
-            if (isMissingTarget || config.scheduler.isTick(engine.loop().time())) {
+            if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
+                (config.activeObjective != null && !config.activeObjective.matches(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId), engine))) {
                 updateObjective(bot, config, engine);
             }
         }
@@ -57,6 +58,9 @@ public class AiObjectiveSystem implements EntitySystem {
             var winner = candidates.getFirst();
             config.activeObjective = winner.source;
             bot.get(PathMovementComponent.class).targetId = winner.target.forceId();
+        } else {
+            config.activeObjective = null;
+            bot.get(PathMovementComponent.class).targetId = null;
         }
     }
 }
