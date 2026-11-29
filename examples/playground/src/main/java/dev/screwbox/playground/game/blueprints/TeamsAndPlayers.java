@@ -19,6 +19,7 @@ import dev.screwbox.core.utils.ListUtil;
 import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
 import dev.screwbox.playground.game.prototype.objectives.AttackEnemyFlagCarrierObjective;
+import dev.screwbox.playground.game.prototype.objectives.AttackNearbyWoundedEnemyObjective;
 import dev.screwbox.playground.game.prototype.objectives.BringEnemyFlagHomeObjective;
 import dev.screwbox.playground.game.prototype.objectives.CaptureEnemyFlagObjective;
 import dev.screwbox.playground.game.prototype.objectives.DefendAlliedFlagCarrierObjective;
@@ -92,7 +93,8 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                             new BringEnemyFlagHomeObjective(),
                             new DefendAlliedFlagCarrierObjective(),
                             new AttackEnemyFlagCarrierObjective(),
-                            new DefendAlliedBaseObjective()
+                            new DefendAlliedBaseObjective(),
+                            new AttackNearbyWoundedEnemyObjective()
                         );//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
                     });
                     player.add(new BotComponent());

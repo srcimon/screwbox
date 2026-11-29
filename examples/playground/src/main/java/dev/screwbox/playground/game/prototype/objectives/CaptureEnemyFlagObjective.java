@@ -5,8 +5,8 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
-import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.prototype.AiObjective;
+import dev.screwbox.playground.game.teams.PlayerComponent;
 
 public class CaptureEnemyFlagObjective implements AiObjective {
 
@@ -25,7 +25,7 @@ public class CaptureEnemyFlagObjective implements AiObjective {
 
     @Override
     public int priority(boolean isNearby) {
-        return 10;
+        return isNearby ? 50 : 10;
     }
 
     @Override

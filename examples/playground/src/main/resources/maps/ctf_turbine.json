@@ -256,7 +256,7 @@
          "name":"objects",
          "objects":[
                 {
-                 "height":41.5624265165785,
+                 "height":29.5624265165785,
                  "id":8,
                  "name":"respawn-area",
                  "opacity":1,
@@ -269,9 +269,9 @@
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":66.2764264429969,
-                 "x":823,
-                 "y":324
+                 "width":122,
+                 "x":758,
+                 "y":345
                 }, 
                 {
                  "height":0,
@@ -618,7 +618,7 @@
                  "y":305
                 }, 
                 {
-                 "height":67.7735687418926,
+                 "height":32,
                  "id":59,
                  "name":"respawn-area",
                  "opacity":1,
@@ -631,9 +631,9 @@
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":34.4491419339867,
-                 "x":854,
-                 "y":239
+                 "width":159,
+                 "x":758,
+                 "y":235
                 }, 
                 {
                  "height":0,
