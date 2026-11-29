@@ -95,7 +95,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                             playerConfig.isDefensive() ? new DefendAlliedBaseObjective() : new CaptureEnemyFlagObjective(),
                             new RescueAlliedFlagObjective(),
                             new AttackNearbyWoundedEnemyObjective()
-                        );//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
+                        );
                     });
                     player.add(new BotComponent());
                 }
