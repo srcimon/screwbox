@@ -8,7 +8,7 @@ import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.prototype.AiObjective;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
-public class RetrieveCarriedFlagObjective implements AiObjective {
+public class BringEnemyFlagHomeObjective implements AiObjective {
 
     @Override
     public Archetype targets() {

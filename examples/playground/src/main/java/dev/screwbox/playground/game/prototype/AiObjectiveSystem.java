@@ -43,7 +43,7 @@ public class AiObjectiveSystem implements EntitySystem {
 
         List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
-            if (objective.priority() > currentPriority) {
+            if (objective.priority() >= currentPriority) {
                 var targets = engine.environment().fetchAll(objective.targets());
                 for (final var target : targets) {
                     if (objective.matches(bot, target, engine)) {
