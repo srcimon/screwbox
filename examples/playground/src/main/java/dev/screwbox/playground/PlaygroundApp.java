@@ -22,8 +22,6 @@ public class PlaygroundApp {
                 new GameConfig.PlayerConfig(0, false, "Player"),
                 new GameConfig.PlayerConfig(null, false, "Bert"),
                 new GameConfig.PlayerConfig(null, false, "Bert"),
-                new GameConfig.PlayerConfig(null, false, "Bert"),
-                new GameConfig.PlayerConfig(null, true, "Jenny"),
                 new GameConfig.PlayerConfig(null, true, "Jenny"),
                 new GameConfig.PlayerConfig(null, true, "Jenny"),
                 new GameConfig.PlayerConfig(null, true, "John")
@@ -32,9 +30,7 @@ public class PlaygroundApp {
                 new GameConfig.PlayerConfig(null, false, "Gwendel"),
                 new GameConfig.PlayerConfig(null, false, "Berta"),
                 new GameConfig.PlayerConfig(null, false, "Berta"),
-                new GameConfig.PlayerConfig(null, false, "Berta"),
                 new GameConfig.PlayerConfig(null, true, "Jil"),
-                new GameConfig.PlayerConfig(null, true, "Helena"),
                 new GameConfig.PlayerConfig(null, true, "Helena"),
                 new GameConfig.PlayerConfig(null, true, "Helena")
             ))),

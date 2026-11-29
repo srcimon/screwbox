@@ -23,17 +23,29 @@ public class FlagScoreSystem implements EntitySystem {
     @Override
     public void update(Engine engine) {
         final List<Entity> players = engine.environment().fetchAll(PLAYERS);
-        for (final var flagEntity : engine.environment().fetchAll(FLAGS)) {
+        List<Entity> allFlags = engine.environment().fetchAll(FLAGS);
+        for (final var flagEntity : allFlags) {
             final var flag = flagEntity.get(FlagComponent.class);
             if (nonNull(flag.carriedById)) {
                 handleCarriedFlag(engine, flagEntity, flag);
-                checkAndHandleFlagScore(engine, flagEntity, flag);
+                if(areAllFlagsAtHome(flag.teamId, allFlags)) {
+                    checkAndHandleFlagScore(engine, flagEntity, flag);
+                }
             } else {
                 checkAndHandleFlagRescue(engine, flagEntity, players, flag);
                 checkAndHandleFlagSteal(flagEntity, players, flag);
             }
         }
         //TODO hande scoring not possible when any own flag is stolen
+    }
+
+    private boolean areAllFlagsAtHome(int teamId, List<Entity> allFlags) {
+        return allFlags.stream()
+            .noneMatch(flag -> {
+                FlagComponent config = flag.get(FlagComponent.class);
+
+                return config.teamId == teamId && config.isStolen;
+            });
     }
 
     private static void checkAndHandleFlagScore(Engine engine, Entity flagEntity, FlagComponent flag) {
