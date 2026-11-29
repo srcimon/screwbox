@@ -53,6 +53,7 @@ public class AiObjectiveSystem implements EntitySystem {
                 }
             }
         }
+        //TODO just find last not sort because of performance
         if (!candidates.isEmpty()) {
             candidates.sort(Comparator.comparing(Candiate::priority).thenComparing(Candiate::distance));//TODO speed up or simply skip distance?
             var winner = candidates.getLast();
