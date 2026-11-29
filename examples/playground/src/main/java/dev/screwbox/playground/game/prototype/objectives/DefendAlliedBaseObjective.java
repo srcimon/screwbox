@@ -9,9 +9,11 @@ import dev.screwbox.playground.game.teams.ai.DefenseSpotComponent;
 
 public class DefendAlliedBaseObjective implements AiObjective {
 
+    private static final Archetype DEFENSE_SPOTS = Archetype.ofSpacial(DefenseSpotComponent.class);
+
     @Override
-    public Archetype targets() {
-        return Archetype.ofSpacial(DefenseSpotComponent.class);
+    public Archetype candidateIdentifier() {
+        return DEFENSE_SPOTS;
     }
 
     @Override

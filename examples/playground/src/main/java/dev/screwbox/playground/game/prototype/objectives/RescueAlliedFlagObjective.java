@@ -10,9 +10,11 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 
 public class RescueAlliedFlagObjective implements AiObjective {
 
+    private static final Archetype FLAGS = Archetype.ofSpacial(FlagComponent.class);
+
     @Override
-    public Archetype targets() {
-        return Archetype.ofSpacial(FlagComponent.class);
+    public Archetype candidateIdentifier() {
+        return FLAGS;
     }
 
     @Override

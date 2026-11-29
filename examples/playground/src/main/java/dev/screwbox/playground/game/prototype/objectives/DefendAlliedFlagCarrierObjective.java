@@ -9,9 +9,11 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 
 public class DefendAlliedFlagCarrierObjective implements AiObjective {
 
+    private static final Archetype FLAG_CARRIERS = Archetype.ofSpacial(FlagCarrierComponent.class);
+
     @Override
-    public Archetype targets() {
-        return Archetype.ofSpacial(FlagCarrierComponent.class);
+    public Archetype candidateIdentifier() {
+        return FLAG_CARRIERS;
     }
 
     @Override

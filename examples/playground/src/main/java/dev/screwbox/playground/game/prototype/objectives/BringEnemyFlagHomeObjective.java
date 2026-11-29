@@ -10,9 +10,11 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 
 public class BringEnemyFlagHomeObjective implements AiObjective {
 
+    private static final Archetype CAPTURE_ZONES = Archetype.ofSpacial(CaptureZoneComponent.class);
+
     @Override
-    public Archetype targets() {
-        return Archetype.ofSpacial(CaptureZoneComponent.class);
+    public Archetype candidateIdentifier() {
+        return CAPTURE_ZONES;
     }
 
     @Override

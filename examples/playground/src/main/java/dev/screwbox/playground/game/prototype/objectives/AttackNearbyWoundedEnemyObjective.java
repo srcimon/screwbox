@@ -9,16 +9,17 @@ import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 public class AttackNearbyWoundedEnemyObjective implements AiObjective {
 
+    private static final Archetype PLAYERS = Archetype.ofSpacial(PlayerComponent.class, HealthComponent.class);
+
     @Override
-    public Archetype targets() {
-        return Archetype.ofSpacial(PlayerComponent.class, HealthComponent.class);
+    public Archetype candidateIdentifier() {
+        return PLAYERS;
     }
 
     @Override
     public boolean matches(Entity bot, Entity target, Engine engine) {
         return target.get(HealthComponent.class).health.value() <= 0.3
                && target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId;
-
     }
 
     @Override

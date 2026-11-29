@@ -14,6 +14,5 @@ public class AiObjectiveComponent implements Component {
     public Scheduler scheduler = Scheduler.ofMillis(100);
     public double neighbourhoodRange = 128;
     public int priorityRandomness = 5;
-    public boolean usePathMovement = true;
 
 }

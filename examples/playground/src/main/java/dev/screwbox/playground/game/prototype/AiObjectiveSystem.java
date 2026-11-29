@@ -42,7 +42,7 @@ public class AiObjectiveSystem implements EntitySystem {
         List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
             int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
-            var targets = engine.environment().fetchAll(objective.targets());
+            var targets = engine.environment().fetchAll(objective.candidateIdentifier());
             for (final var target : targets) {
                 if (objective.matches(bot, target, engine)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
