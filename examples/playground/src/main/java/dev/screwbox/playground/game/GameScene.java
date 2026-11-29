@@ -9,6 +9,7 @@ import dev.screwbox.core.environment.importing.ImportCondition;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.blueprints.*;
+import dev.screwbox.playground.game.blueprints.pickups.Health;
 import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Map;
@@ -73,6 +74,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign(allOf(index("flag"), hasTeamId()), new Flag())
                 .assign(allOf(index("flag"), hasTeamId()), new CaptureZone())
                 .assign("light", new Light())
+                .assign("health", new Health())
             );
     }
 

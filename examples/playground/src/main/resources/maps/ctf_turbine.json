@@ -810,6 +810,19 @@
                  "width":0,
                  "x":109,
                  "y":196
+                }, 
+                {
+                 "height":0,
+                 "id":70,
+                 "name":"health",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":713,
+                 "y":519
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -818,7 +831,7 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":70,
+ "nextobjectid":71,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",
