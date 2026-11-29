@@ -10,6 +10,8 @@ import dev.screwbox.core.graphics.options.LineDrawOptions;
 import dev.screwbox.core.graphics.options.SystemTextDrawOptions;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
+import dev.screwbox.playground.game.teams.PlayerComponent;
+import dev.screwbox.playground.game.teams.TeamInfoComponent;
 
 import static java.util.Objects.nonNull;
 
@@ -27,7 +29,8 @@ public class BotTargetDebugSystem implements EntitySystem {
             }
             if(nonNull(targetId)) {
                engine.environment().tryFetchById(targetId).ifPresent(target -> {
-                   engine.graphics().world().drawLine(bot.position(), target.position(), LineDrawOptions.color(Color.WHITE.opacity(0.2)).strokeWidth(0.5).drawOrder(Order.DEBUG_OVERLAY.drawOrder()));
+                   var teamColor = engine.environment().fetchById(bot.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
+                   engine.graphics().world().drawLine(bot.position(), target.position(), LineDrawOptions.color(teamColor.opacity(0.2)).strokeWidth(0.5).drawOrder(Order.DEBUG_OVERLAY.drawOrder()));
                });
             }
         }

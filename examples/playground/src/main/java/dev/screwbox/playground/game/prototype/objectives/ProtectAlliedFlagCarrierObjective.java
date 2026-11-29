@@ -7,7 +7,7 @@ import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.prototype.AiObjective;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
-public class ProtectFlagCarrierObjective implements AiObjective {
+public class ProtectAlliedFlagCarrierObjective implements AiObjective {
 
     @Override
     public Archetype targets() {
@@ -28,6 +28,6 @@ public class ProtectFlagCarrierObjective implements AiObjective {
 
     @Override
     public int stickynessBonus() {
-        return 50;
+        return 10;
     }
 }
