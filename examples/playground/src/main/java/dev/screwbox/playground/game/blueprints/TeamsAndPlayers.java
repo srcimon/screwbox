@@ -49,7 +49,6 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
         List<Entity> entities = new ArrayList<>();
         final int playerDrawOrder = map.layerWithName("objects").orElseThrow().order();
-        int viewportId = 0;
         HeavenComponent heaven = new HeavenComponent();
         int teamIndex = 0;
         for (final var team : gameConfig.teams()) {
@@ -62,7 +61,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
             addTeamSpecificProperties(map.allProperties(), entityId, teamInfo);
             entities.add(new Entity(entityId).add(teamInfo));
 
-            for (int i = 0; i < team.teamSize(); i++) {
+            for(final var playerConfig : team.players()) {
                 var player = new Entity(idPool.allocateId());
                 player
                     .add(new PlayerComponent(), config -> {
@@ -80,29 +79,25 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                     })
                     .add(new PhysicsComponent(), config -> config.friction = 10)
                     .add(new AttackComponent());
-                if (i == 0 && gameConfig.humanTeamName().equals(team.name())) {
+                if(playerConfig.humanPlayerId() != null) {
                     player
-                        .add(new HumanComponent(viewportId))
+                        .add(new HumanComponent(playerConfig.humanPlayerId()))
                         .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
                         .add(new CameraLeadComponent())
-                        .add(new CameraTargetComponent(viewportId, 2));
+                        .add(new CameraTargetComponent(playerConfig.humanPlayerId(), 2));
 
                 } else {
                     player.add(new AiObjectiveComponent(), config -> {
                         config.objectives = List.of(
-                            new CaptureEnemyFlagObjective(),
                             new BringEnemyFlagHomeObjective(),
                             new DefendAlliedFlagCarrierObjective(),
                             new AttackEnemyFlagCarrierObjective(),
-                            new DefendAlliedBaseObjective(),
+                            playerConfig.isDefensive() ? new DefendAlliedBaseObjective() : new CaptureEnemyFlagObjective(),
                             new RescueAlliedFlagObjective(),
                             new AttackNearbyWoundedEnemyObjective()
                         );//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
                     });
                     player.add(new BotComponent());
-                }
-                if (player.hasComponent(HumanComponent.class)) {
-                    viewportId++;
                 }
                 heaven.deadPlayers.add(player);
             }

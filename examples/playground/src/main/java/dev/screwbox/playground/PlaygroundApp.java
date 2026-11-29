@@ -18,9 +18,19 @@ public class PlaygroundApp {
         Engine screwBox = ScrewBox.createEngine("Playground");
 
         GameConfig gameConfig = new GameConfig(List.of(
-            new GameConfig.TeamConfig("Blue Team", Color.BLUE, 4),
-            new GameConfig.TeamConfig("Red Team", Color.RED, 4)),
-            Duration.ofSeconds(2), "Blue Team", "maps/ctf_turbine.json");
+            new GameConfig.TeamConfig("Blue Team", Color.BLUE, List.of(
+                new GameConfig.PlayerConfig(0, false, "Player"),
+                new GameConfig.PlayerConfig(null, false, "Bert"),
+                new GameConfig.PlayerConfig(null, true, "Jenny"),
+                new GameConfig.PlayerConfig(null, true, "John")
+            )),
+            new GameConfig.TeamConfig("Red Team", Color.RED, List.of(
+                new GameConfig.PlayerConfig(null, false, "Gwendel"),
+                new GameConfig.PlayerConfig(null, false, "Berta"),
+                new GameConfig.PlayerConfig(null, true, "Jil"),
+                new GameConfig.PlayerConfig(null, true, "Helena")
+            ))),
+            Duration.ofSeconds(2), "maps/ctf_turbine.json");
 
         screwBox.keyboard()
             .bindAlias(DefaultControlSet.UP, Key.W)
