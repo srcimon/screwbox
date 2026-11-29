@@ -55,7 +55,7 @@ public class AiObjectiveSystem implements EntitySystem {
         }
         if (!candidates.isEmpty()) {
             candidates.sort(Comparator.comparing(Candiate::priority).thenComparing(Candiate::distance));//TODO speed up or simply skip distance?
-            var winner = candidates.getFirst();
+            var winner = candidates.getLast();
             config.activeObjective = winner.source;
             bot.get(PathMovementComponent.class).targetId = winner.target.forceId();
         } else {

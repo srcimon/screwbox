@@ -17,7 +17,10 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.core.utils.ListUtil;
 import dev.screwbox.playground.game.GameConfig;
+import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
 import dev.screwbox.playground.game.prototype.objectives.BringEnemyFlagHomeObjective;
+import dev.screwbox.playground.game.prototype.objectives.CaptureEnemyFlagObjective;
+import dev.screwbox.playground.game.prototype.objectives.ProtectFlagCarrierObjective;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
@@ -25,8 +28,6 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
-import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
-import dev.screwbox.playground.game.prototype.objectives.CaptureEnemyFlagObjective;
 import dev.screwbox.tiled.Map;
 import dev.screwbox.tiled.Properties;
 
@@ -84,7 +85,11 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
 
                 } else {
                     player.add(new AiObjectiveComponent(), config -> {
-                       config.objectives = List.of(new CaptureEnemyFlagObjective(), new BringEnemyFlagHomeObjective());//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
+                        config.objectives = List.of(
+                            new CaptureEnemyFlagObjective(),
+                            new BringEnemyFlagHomeObjective(),
+                            new ProtectFlagCarrierObjective()
+                        );//TODO Reflections.findImplementationsWithinPackage("name", Demo.class);
                     });
                     player.add(new BotComponent());
                 }
