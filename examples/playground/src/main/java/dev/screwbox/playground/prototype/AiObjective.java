@@ -7,9 +7,12 @@ import dev.screwbox.core.environment.Entity;
 
 public interface AiObjective {
 
+    //TODO config methods using annotations?
     Archetype targets();
 
-    boolean matches(Entity aiEntity, Entity goal, Engine engine);//TODO need engine?
+    boolean matches(Entity bot, Entity target, Engine engine);//TODO need engine?
 
-    Percent priority(Entity goal);
+    int priority();
+
+    int stickynessBonus();
 }
