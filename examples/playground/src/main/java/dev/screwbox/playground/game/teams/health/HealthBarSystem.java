@@ -17,13 +17,13 @@ public class HealthBarSystem implements EntitySystem {
 
     @Override
     public void update(Engine engine) {
-        for(final var living : engine.environment().fetchAll(LIVING)) {
-            Percent health = living.get(HealthComponent.class).health;
-            var pos = living.bounds().position();
-            var distance = health.rangeValue(0, 8);
-            Vector start = pos.add(-4, 8);
-            engine.graphics().world().drawLine(start, start.addX(8), LineDrawOptions.color(Color.GREY).strokeWidth(2.0));
-            engine.graphics().world().drawLine(start, start.addX(distance), LineDrawOptions.color(Color.RED).strokeWidth(2.0));
-        }
+//        for(final var living : engine.environment().fetchAll(LIVING)) {
+//            Percent health = living.get(HealthComponent.class).health;
+//            var pos = living.bounds().position();
+//            var distance = health.rangeValue(0, 8);
+//            Vector start = pos.add(-4, 8);
+//            engine.graphics().world().drawLine(start, start.addX(8), LineDrawOptions.color(Color.GREY).strokeWidth(2.0));
+//            engine.graphics().world().drawLine(start, start.addX(distance), LineDrawOptions.color(Color.RED).strokeWidth(2.0));
+//        }
     }
 }

@@ -13,8 +13,11 @@ import java.util.Random;
 
 public class AiObjectiveSystem implements EntitySystem {
 
-    private static final Random RANDOM = new Random();
+    private record Candiate(Entity target, int priority, double distance, AiObjective source) {
 
+    }
+
+    private static final Random RANDOM = new Random();
     private static final Archetype BOTS = Archetype.ofSpacial(AiObjectiveComponent.class);
 
     @Override
@@ -30,11 +33,36 @@ public class AiObjectiveSystem implements EntitySystem {
         }
     }
 
-    record Candiate(Entity target, int priority, double distance, AiObjective source) {
 
-    }
 
     private void updateObjective(Entity bot, AiObjectiveComponent config, Engine engine) {
+        List<Candiate> candidates = identifyCandidates(bot, config, engine);
+        Candiate bestCandidate = selectBestCandidate(candidates);
+
+        if (bestCandidate == null) {
+            config.activeObjective = null;
+            bot.get(PathMovementComponent.class).targetId = null;
+        } else {
+            config.activeObjective = bestCandidate.source;
+            bot.get(PathMovementComponent.class).targetId = bestCandidate.target.forceId();
+        }
+    }
+
+    private static Candiate selectBestCandidate(List<Candiate> candidates) {
+        Candiate bestCandidate = null;
+        for (final var candidate : candidates) {
+            if (bestCandidate == null) {
+                bestCandidate = candidate;
+            } else if (candidate.priority > bestCandidate.priority) {
+                bestCandidate = candidate;
+            } else if (candidate.priority == bestCandidate.priority && candidate.distance < bestCandidate.distance) {
+                bestCandidate = candidate;
+            }
+        }
+        return bestCandidate;
+    }
+
+    private static List<Candiate> identifyCandidates(Entity bot, AiObjectiveComponent config, Engine engine) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickynessBonus();
 
@@ -51,23 +79,6 @@ public class AiObjectiveSystem implements EntitySystem {
                 }
             }
         }
-        Candiate bestCandidate = null;
-        for (final var candidate : candidates) {
-            if (bestCandidate == null) {
-                bestCandidate = candidate;
-            } else if (candidate.priority > bestCandidate.priority) {
-                bestCandidate = candidate;
-            } else if (candidate.priority == bestCandidate.priority && candidate.distance < bestCandidate.distance) {
-                bestCandidate = candidate;
-            }
-        }
-
-        if (bestCandidate == null) {
-            config.activeObjective = null;
-            bot.get(PathMovementComponent.class).targetId = null;
-        } else {
-            config.activeObjective = bestCandidate.source;
-            bot.get(PathMovementComponent.class).targetId = bestCandidate.target.forceId();
-        }
+        return candidates;
     }
 }
