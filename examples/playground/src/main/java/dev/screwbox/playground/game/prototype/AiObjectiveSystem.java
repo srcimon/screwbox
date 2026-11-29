@@ -65,4 +65,5 @@ public class AiObjectiveSystem implements EntitySystem {
             bot.get(PathMovementComponent.class).targetId = null;
         }
     }
+    //TODO make distance more important?
 }
