@@ -82,7 +82,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                 } else {
                     player.add(new BotComponent());
                 }
-                if(player.hasComponent(HumanComponent.class)) {
+                if (player.hasComponent(HumanComponent.class)) {
                     viewportId++;
                 }
                 heaven.deadPlayers.add(player);
@@ -95,6 +95,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
 
     private static void addTeamSpecificProperties(final Set<Properties> mapProperties, final int entityId, final TeamInfoComponent teamInfo) {
         final var targetTeam = String.valueOf(teamInfo.index);
+        final var teamName = String.valueOf(teamInfo.name);
         final var teamId = String.valueOf(entityId);
         final var teamColor = teamInfo.color.hex();
 
@@ -104,6 +105,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                 .ifPresent(sourceValue -> {
                     properties.add("team-id", teamId);
                     properties.add("team-color", teamColor);
+                    properties.add("team-name", teamName);
                 });
         }
     }
