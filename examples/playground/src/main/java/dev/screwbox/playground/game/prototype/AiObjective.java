@@ -12,7 +12,7 @@ public interface AiObjective {
 
     boolean matches(Entity bot, Entity target, Engine engine);//TODO need engine?
 
-    int priority();
+    int priority(boolean isNearby);
 
     int stickynessBonus();
 }

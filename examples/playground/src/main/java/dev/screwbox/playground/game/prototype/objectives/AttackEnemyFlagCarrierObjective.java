@@ -22,8 +22,8 @@ public class AttackEnemyFlagCarrierObjective implements AiObjective {
     }
 
     @Override
-    public int priority() {
-        return 60;
+    public int priority(boolean isNearby) {
+        return isNearby ? 80 : 60;
     }
 
     @Override

@@ -23,7 +23,7 @@ public class BringEnemyFlagHomeObjective implements AiObjective {
     }
 
     @Override
-    public int priority() {
+    public int priority(boolean isNearby) {
         return 100;
     }
 

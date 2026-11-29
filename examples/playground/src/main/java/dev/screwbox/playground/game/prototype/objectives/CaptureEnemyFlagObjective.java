@@ -24,7 +24,7 @@ public class CaptureEnemyFlagObjective implements AiObjective {
     }
 
     @Override
-    public int priority() {
+    public int priority(boolean isNearby) {
         return 10;
     }
 

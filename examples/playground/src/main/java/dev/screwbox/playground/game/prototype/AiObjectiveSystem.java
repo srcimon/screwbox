@@ -46,8 +46,9 @@ public class AiObjectiveSystem implements EntitySystem {
             for (final var target : targets) {
                 if (objective.matches(bot, target, engine)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
-
-                    candidates.add(new Candiate(target, objective.priority() + bonus + random, -1 * /*sorting*/ target.position().distanceTo(bot.position()), objective));
+                    double distance = target.position().distanceTo(bot.position());
+                    boolean isNearby = distance < config.neighbourhoodRange;
+                    candidates.add(new Candiate(target, objective.priority(isNearby) + bonus + random, -1 * /*sorting*/ distance, objective));
                 }
             }
         }

@@ -20,7 +20,7 @@ public class DefendAlliedBaseObjective implements AiObjective {
     }
 
     @Override
-    public int priority() {
+    public int priority(boolean isNearby) {
         return 10;
     }
 
