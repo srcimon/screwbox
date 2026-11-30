@@ -50,14 +50,15 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
             addTeamSpecificProperties(map.allProperties(), teamId, teamInfo);
             entities.add(new Entity(teamId).add(teamInfo));
 
-            addPlayers(idPool, team, teamId, playerDrawOrder, heaven);
+            heaven.deadPlayers.addAll(createTeamPlayers(idPool, team, teamId, playerDrawOrder));
             teamIndex++;
         }
         entities.add(new Entity().add(heaven));
         return entities;
     }
 
-    private static void addPlayers(IdPool idPool, GameConfig.TeamConfig team, int teamId, int playerDrawOrder, HeavenComponent heaven) {
+    private static List<Entity> createTeamPlayers(IdPool idPool, GameConfig.TeamConfig team, int teamId, int playerDrawOrder) {
+        List<Entity> entities = new ArrayList<>();
         for (final var playerConfig : team.players()) {
             var player = new Entity(idPool.allocateId());
             player
@@ -93,8 +94,9 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                     playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG));
                 player.add(new BotComponent());
             }
-            heaven.deadPlayers.add(player);
+            entities.add(player);
         }
+        return entities;
     }
 
     private static void addTeamSpecificProperties(final Set<Properties> mapProperties, final int entityId, final TeamInfoComponent teamInfo) {
