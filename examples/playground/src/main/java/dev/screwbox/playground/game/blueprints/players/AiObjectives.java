@@ -1,12 +1,14 @@
-package dev.screwbox.playground.game.prototype;
+package dev.screwbox.playground.game.blueprints.players;
 
 import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
+import dev.screwbox.playground.game.prototype.AiObjective;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.ai.DefenseSpotComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
+@Deprecated
 public class AiObjectives {
 
     public static AiObjective ATTACK_ENEMY_FLAG_CARRIER = AiObjective

@@ -17,7 +17,6 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
-import dev.screwbox.playground.game.prototype.AiObjectives;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
