@@ -76,15 +76,13 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                         .add(new CameraTargetComponent(playerConfig.humanPlayerId(), 2));
 
                 } else {
-                    player.add(new AiObjectiveComponent(), config -> {
-                        config.objectives = List.of(
-                            AiObjectives.BRING_ENEMY_FLAG_HOME,
-                            AiObjectives.RESCUE_ALLIED_FLAG_OBJECTIVE,
-                            AiObjectives.ATTACK_ENEMY_FLAG_CARRIER,
-                            AiObjectives.ATTACK_NEARBY_WOUNDED_ENEMY,
-                            AiObjectives.DEFEND_ALLIED_FLAG_CARRIERS_OBJECTIVE,
-                            playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG);
-                    });
+                    player.add(new AiObjectiveComponent(), config -> config.objectives = List.of(
+                        AiObjectives.BRING_ENEMY_FLAG_HOME,
+                        AiObjectives.RESCUE_ALLIED_FLAG_OBJECTIVE,
+                        AiObjectives.ATTACK_ENEMY_FLAG_CARRIER,
+                        AiObjectives.ATTACK_NEARBY_WOUNDED_ENEMY,
+                        AiObjectives.DEFEND_ALLIED_FLAG_CARRIERS_OBJECTIVE,
+                        playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG));
                     player.add(new BotComponent());
                 }
                 heaven.deadPlayers.add(player);
