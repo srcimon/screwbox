@@ -12,7 +12,7 @@ public class AiObjectiveComponent implements Component {
     public AiObjective activeObjective = null;
 
     public Scheduler scheduler = Scheduler.ofMillis(100);
-    public double nearbyRange = 128;
+    public double closeRangeRadius = 128;
     public int priorityRandomness = 5;
 
 }
