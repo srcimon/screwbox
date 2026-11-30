@@ -12,9 +12,13 @@ import dev.screwbox.playground.game.blueprints.*;
 import dev.screwbox.playground.game.blueprints.Pickup;
 import dev.screwbox.playground.game.blueprints.players.TeamsAndPlayers;
 import dev.screwbox.playground.game.map.MapConfig;
+import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Map;
+import dev.screwbox.tiled.Properties;
 import dev.screwbox.tiled.Tile;
+
+import java.util.Set;
 
 import static dev.screwbox.core.environment.importing.ImportCondition.allOf;
 import static dev.screwbox.core.environment.importing.ImportCondition.index;
@@ -58,8 +62,11 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .importSource(source(map)
                 .make(new MapConfig())
                 .makeComplex(new TeamsAndPlayers(gameConfig))
-            )
+            );
 
+        enrichMapPropertiesWithTeamInfos(environment, map);
+
+        environment
             .importSource(indexedSources(map.tiles(), Tile::type)
                 .assign("floor", new Floor())
                 .assign("wall-base", new WallBase())
@@ -77,6 +84,28 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign("light", new Light())
                 .assign(index("pickup"), new Pickup())
             );
+    }
+
+    private static void enrichMapPropertiesWithTeamInfos(Environment environment, Map map) {
+        for(final var team : environment.fetchAllHaving(TeamInfoComponent.class)) {
+            final Set<Properties> mapProperties = map.allProperties();
+            final int entityId = team.forceId();
+            final TeamInfoComponent teamInfo = team.get(TeamInfoComponent.class);
+            final var targetTeam = String.valueOf(teamInfo.index);
+            final var teamName = String.valueOf(teamInfo.name);
+            final var teamId = String.valueOf(entityId);
+            final var teamColor = teamInfo.color.hex();
+
+            for (final var properties : mapProperties) {
+                properties.tryGetString("team")
+                    .filter(value -> value.equals(targetTeam))
+                    .ifPresent(sourceValue -> {
+                        properties.add("team-id", teamId);
+                        properties.add("team-color", teamColor);
+                        properties.add("team-name", teamName);
+                    });
+            }
+        }
     }
 
     private static ImportCondition<GameObject, String> hasTeamId() {

@@ -28,7 +28,6 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
             teamInfo.index = teamIndex;
 
             int teamId = idPool.allocateId();
-            addTeamSpecificProperties(map.allProperties(), teamId, teamInfo);
             entities.add(new Entity(teamId).add(teamInfo));
 
             for (final var playerConfig : team.players()) {
@@ -38,22 +37,5 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
         }
         entities.add(new Entity().add(heaven));
         return entities;
-    }
-
-    private static void addTeamSpecificProperties(final Set<Properties> mapProperties, final int entityId, final TeamInfoComponent teamInfo) {
-        final var targetTeam = String.valueOf(teamInfo.index);
-        final var teamName = String.valueOf(teamInfo.name);
-        final var teamId = String.valueOf(entityId);
-        final var teamColor = teamInfo.color.hex();
-
-        for (final var properties : mapProperties) {
-            properties.tryGetString("team")
-                .filter(value -> value.equals(targetTeam))
-                .ifPresent(sourceValue -> {
-                    properties.add("team-id", teamId);
-                    properties.add("team-color", teamColor);
-                    properties.add("team-name", teamName);
-                });
-        }
     }
 }
