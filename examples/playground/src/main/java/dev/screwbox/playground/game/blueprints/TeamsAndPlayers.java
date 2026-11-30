@@ -57,6 +57,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
         return entities;
     }
 
+    //TODO make custom blueprint
     private static List<Entity> createTeamPlayers(IdPool idPool, GameConfig.TeamConfig team, int teamId, int playerDrawOrder) {
         List<Entity> entities = new ArrayList<>();
         for (final var playerConfig : team.players()) {
