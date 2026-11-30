@@ -4,6 +4,7 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
+import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.ai.PathMovementComponent;
 
 import java.util.ArrayList;
@@ -27,16 +28,14 @@ public class AiObjectiveSystem implements EntitySystem {
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
-                (config.activeObjective != null && !config.activeObjective.matches(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId), engine))) {
-                updateObjective(bot, config, engine);
+                (config.activeObjective != null && !config.activeObjective.matches(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
+                updateObjective(bot, config, engine.environment());
             }
         }
     }
 
-
-
-    private void updateObjective(Entity bot, AiObjectiveComponent config, Engine engine) {
-        List<Candiate> candidates = identifyCandidates(bot, config, engine);
+    private void updateObjective(Entity bot, AiObjectiveComponent config, Environment environment) {
+        List<Candiate> candidates = identifyCandidates(bot, config, environment);
         Candiate bestCandidate = selectBestCandidate(candidates);
 
         if (bestCandidate == null) {
@@ -62,16 +61,16 @@ public class AiObjectiveSystem implements EntitySystem {
         return bestCandidate;
     }
 
-    private static List<Candiate> identifyCandidates(Entity bot, AiObjectiveComponent config, Engine engine) {
+    private static List<Candiate> identifyCandidates(Entity bot, AiObjectiveComponent config, Environment environment) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickynessBonus();
 
         List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
             int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
-            var targets = engine.environment().fetchAll(objective.candidateIdentifier());
+            var targets = environment.fetchAll(objective.candidateIdentifier());
             for (final var target : targets) {
-                if (objective.matches(bot, target, engine)) {
+                if (objective.matches(bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
                     double distance = target.position().distanceTo(bot.position());
                     boolean isNearby = distance < config.nearbyRange;
