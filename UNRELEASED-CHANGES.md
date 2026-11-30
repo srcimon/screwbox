@@ -4,6 +4,7 @@
 - Add new values to `Properties` after beeing loaded from map
 - Use tile type / class for matching tiles
 - Retrieve all properties from a Tiles `Map`
+- New color constant `DARK_RED`
 
 ### 🪛 Bug Fixes
 

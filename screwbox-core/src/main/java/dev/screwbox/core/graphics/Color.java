@@ -47,6 +47,13 @@ public final class Color implements Serializable {
     public static final Color RED = Color.rgb(MAX, 0, 0);
 
     /**
+     * The color dark red.
+     *
+     * @since 4.42.0
+     */
+    public static final Color DARK_RED = Color.rgb(139, 0, 0);
+
+    /**
      * The color green.
      */
     public static final Color GREEN = Color.rgb(0, MAX, 0);
