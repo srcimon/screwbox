@@ -3,6 +3,7 @@ package dev.screwbox.playground.game;
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
+import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
 import dev.screwbox.core.environment.importing.ImportCondition;
@@ -18,6 +19,7 @@ import dev.screwbox.tiled.Map;
 import dev.screwbox.tiled.Properties;
 import dev.screwbox.tiled.Tile;
 
+import java.util.List;
 import java.util.Set;
 
 import static dev.screwbox.core.environment.importing.ImportCondition.allOf;
@@ -64,7 +66,8 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .makeComplex(new TeamsAndPlayers(gameConfig))
             );
 
-        enrichMapPropertiesWithTeamInfos(environment, map);
+        final var teamInfos = environment.fetchAllHaving(TeamInfoComponent.class);
+        enrichMapPropertiesWithTeamInfos(map, teamInfos);
 
         environment
             .importSource(indexedSources(map.tiles(), Tile::type)
@@ -86,8 +89,8 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             );
     }
 
-    private static void enrichMapPropertiesWithTeamInfos(Environment environment, Map map) {
-        for(final var team : environment.fetchAllHaving(TeamInfoComponent.class)) {
+    private static void enrichMapPropertiesWithTeamInfos(Map map, List<Entity> teamInfos) {
+        for(final var team : teamInfos) {
             final Set<Properties> mapProperties = map.allProperties();
             final int entityId = team.forceId();
             final TeamInfoComponent teamInfo = team.get(TeamInfoComponent.class);
