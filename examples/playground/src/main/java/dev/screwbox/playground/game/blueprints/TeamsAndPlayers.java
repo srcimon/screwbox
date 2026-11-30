@@ -17,8 +17,7 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
-import dev.screwbox.playground.game.prototype.objectives.DefendAlliedFlagCarrierObjective;
-import dev.screwbox.playground.game.prototype.objectives.RescueAlliedFlagObjective;
+import dev.screwbox.playground.game.prototype.AiObjectives;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
@@ -51,7 +50,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
             addTeamSpecificProperties(map.allProperties(), entityId, teamInfo);
             entities.add(new Entity(entityId).add(teamInfo));
 
-            for(final var playerConfig : team.players()) {
+            for (final var playerConfig : team.players()) {
                 var player = new Entity(idPool.allocateId());
                 player
                     .add(new PlayerComponent(), config -> {
@@ -69,7 +68,7 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                     })
                     .add(new PhysicsComponent(), config -> config.friction = 10)
                     .add(new AttackComponent());
-                if(playerConfig.humanPlayerId() != null) {
+                if (playerConfig.humanPlayerId() != null) {
                     player
                         .add(new HumanComponent(playerConfig.humanPlayerId()))
                         .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
@@ -79,13 +78,12 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
                 } else {
                     player.add(new AiObjectiveComponent(), config -> {
                         config.objectives = List.of(
-                            new BringEnemyFlagHomeObjective(),
-                            new DefendAlliedFlagCarrierObjective(),
-                            new AttackEnemyFlagCarrierObjective(),
-                            playerConfig.isDefensive() ? new DefendAlliedBaseObjective() : new CaptureEnemyFlagObjective(),
-                            new RescueAlliedFlagObjective(),
-                            new AttackNearbyWoundedEnemyObjective()
-                        );
+                            AiObjectives.BRING_ENEMY_FLAG_HOME,
+                            AiObjectives.RESCUE_ALLIED_FLAG_OBJECTIVE,
+                            AiObjectives.ATTACK_ENEMY_FLAG_CARRIER,
+                            AiObjectives.ATTACK_NEARBY_WOUNDED_ENEMY,
+                            AiObjectives.DEFEND_ALLIED_FLAG_CARRIERS_OBJECTIVE,
+                            playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG);
                     });
                     player.add(new BotComponent());
                 }
