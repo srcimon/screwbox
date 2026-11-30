@@ -28,7 +28,7 @@ public class AiObjectiveSystem implements EntitySystem {
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
-                (config.activeObjective != null && !config.activeObjective.matches(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
+                (config.activeObjective != null && !isMatch(config.activeObjective,bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
                 updateObjective(bot, config, engine.environment());
             }
         }
@@ -63,21 +63,31 @@ public class AiObjectiveSystem implements EntitySystem {
 
     private static List<Candiate> identifyCandidates(Entity bot, AiObjectiveComponent config, Environment environment) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
-        int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickynessBonus();
+        int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
 
         List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
             int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
-            var targets = environment.fetchAll(objective.candidateIdentifier());
+            var targets = environment.fetchAll(objective.target());
             for (final var target : targets) {
-                if (objective.matches(bot, target)) {
+
+                if (isMatch(objective, bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
                     double distance = target.position().distanceTo(bot.position());
                     boolean isWithinCloseRange = distance < config.closeRangeRadius;
-                    candidates.add(new Candiate(target, objective.priority(isWithinCloseRange) + bonus + random, distance, objective));
+                    candidates.add(new Candiate(target, (isWithinCloseRange ? objective.closeRangePriority() : objective.longRangePriority()) + bonus + random, distance, objective));
                 }
             }
         }
         return candidates;
+    }
+
+    private static boolean isMatch(AiObjective objective, Entity bot, Entity target) {
+        for(final var filter : objective.filters()) {
+            if(!filter.test(bot, target)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

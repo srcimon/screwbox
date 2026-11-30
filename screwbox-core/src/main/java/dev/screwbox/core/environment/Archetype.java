@@ -41,7 +41,7 @@ public class Archetype implements Serializable {
         final var components = new ArrayList<>(List.of(componentClasses));
         components.add(TransformComponent.class);
         return new Archetype(components);
-    }
+    }//TODO Test duplicate class mentions!
 
     private Archetype(final List<Class<? extends Component>> componentClasses) {
         this.componentClasses = componentClasses;

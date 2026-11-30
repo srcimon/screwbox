@@ -1,18 +1,45 @@
 package dev.screwbox.playground.game.prototype;
 
-import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
+import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.environment.Entity;
 
-import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiPredicate;
 
-public interface AiObjective extends Serializable {
+public record AiObjective(
+    Archetype target,
+    int longRangePriority,
+    int closeRangePriority,
+    int stickyness,
+    List<BiPredicate<Entity, Entity>> filters) {
+//TODO add name
 
-    Archetype candidateIdentifier();
+    @SafeVarargs
+    public static AiObjective targetClasses(final Class<? extends Component>... targetClasses) {
+        return new AiObjective(Archetype.of(targetClasses), 0,0, 0, new ArrayList<>());
+    }
 
-    boolean matches(Entity bot, Entity target);
+    public AiObjective longRangePriority(int longRangePriority) {
+        return new AiObjective(target, longRangePriority, closeRangePriority, stickyness, filters);
+    }
 
-    int priority(boolean isNearby);
+    public AiObjective closeRangePriority(int closeRangePriority) {
+        return new AiObjective(target, longRangePriority, closeRangePriority, stickyness, filters);
+    }
 
-    int stickynessBonus();
+    public AiObjective stickyness(int stickyness) {
+        return new AiObjective(target, longRangePriority, closeRangePriority, stickyness, filters);
+    }
+
+    public AiObjective priority(int priority) {
+        return new AiObjective(target, priority, priority, stickyness, filters);
+    }
+
+    public AiObjective where(BiPredicate<Entity, Entity> filter) {
+        filters.add(filter);
+        return this;
+    }
+
 }
