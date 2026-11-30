@@ -46,15 +46,15 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
             teamInfo.name = team.name();
             teamInfo.index = teamIndex;
 
-            int entityId = idPool.allocateId();
-            addTeamSpecificProperties(map.allProperties(), entityId, teamInfo);
-            entities.add(new Entity(entityId).add(teamInfo));
+            int teamId = idPool.allocateId();
+            addTeamSpecificProperties(map.allProperties(), teamId, teamInfo);
+            entities.add(new Entity(teamId).add(teamInfo));
 
             for (final var playerConfig : team.players()) {
                 var player = new Entity(idPool.allocateId());
                 player
                     .add(new PlayerComponent(), config -> {
-                        config.teamId = entityId;
+                        config.teamId = teamId;
                         config.name = playerConfig.name();
                     })
                     .bounds(Bounds.$$(0, 0, 10, 10))
