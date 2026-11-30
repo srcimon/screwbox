@@ -50,47 +50,51 @@ public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint
             addTeamSpecificProperties(map.allProperties(), teamId, teamInfo);
             entities.add(new Entity(teamId).add(teamInfo));
 
-            for (final var playerConfig : team.players()) {
-                var player = new Entity(idPool.allocateId());
-                player
-                    .add(new PlayerComponent(), config -> {
-                        config.teamId = teamId;
-                        config.name = playerConfig.name();
-                    })
-                    .bounds(Bounds.$$(0, 0, 10, 10))
-                    .add(new AvoidanceComponent())
-                    .add(new OccluderComponent(false))
-                    .add(new HealthComponent())
-                    .add(new PathMovementComponent(70, 2000))
-                    .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config -> {
-                        config.options = SpriteDrawOptions.originalSize().drawOrder(playerDrawOrder);
-                        config.isSortOrthographic = true;
-                    })
-                    .add(new PhysicsComponent(), config -> config.friction = 10)
-                    .add(new AttackComponent());
-                if (playerConfig.humanPlayerId() != null) {
-                    player
-                        .add(new HumanComponent(playerConfig.humanPlayerId()))
-                        .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
-                        .add(new CameraLeadComponent())
-                        .add(new CameraTargetComponent(playerConfig.humanPlayerId(), 2));
-
-                } else {
-                    player.add(new AiObjectiveComponent(), config -> config.objectives = List.of(
-                        AiObjectives.BRING_ENEMY_FLAG_HOME,
-                        AiObjectives.RESCUE_ALLIED_FLAG_OBJECTIVE,
-                        AiObjectives.ATTACK_ENEMY_FLAG_CARRIER,
-                        AiObjectives.ATTACK_NEARBY_WOUNDED_ENEMY,
-                        AiObjectives.DEFEND_ALLIED_FLAG_CARRIERS_OBJECTIVE,
-                        playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG));
-                    player.add(new BotComponent());
-                }
-                heaven.deadPlayers.add(player);
-            }
+            addPlayers(idPool, team, teamId, playerDrawOrder, heaven);
             teamIndex++;
         }
         entities.add(new Entity().add(heaven));
         return entities;
+    }
+
+    private static void addPlayers(IdPool idPool, GameConfig.TeamConfig team, int teamId, int playerDrawOrder, HeavenComponent heaven) {
+        for (final var playerConfig : team.players()) {
+            var player = new Entity(idPool.allocateId());
+            player
+                .add(new PlayerComponent(), config -> {
+                    config.teamId = teamId;
+                    config.name = playerConfig.name();
+                })
+                .bounds(Bounds.$$(0, 0, 10, 10))
+                .add(new AvoidanceComponent())
+                .add(new OccluderComponent(false))
+                .add(new HealthComponent())
+                .add(new PathMovementComponent(70, 2000))
+                .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config -> {
+                    config.options = SpriteDrawOptions.originalSize().drawOrder(playerDrawOrder);
+                    config.isSortOrthographic = true;
+                })
+                .add(new PhysicsComponent(), config -> config.friction = 10)
+                .add(new AttackComponent());
+            if (playerConfig.humanPlayerId() != null) {
+                player
+                    .add(new HumanComponent(playerConfig.humanPlayerId()))
+                    .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
+                    .add(new CameraLeadComponent())
+                    .add(new CameraTargetComponent(playerConfig.humanPlayerId(), 2));
+
+            } else {
+                player.add(new AiObjectiveComponent(), config -> config.objectives = List.of(
+                    AiObjectives.BRING_ENEMY_FLAG_HOME,
+                    AiObjectives.RESCUE_ALLIED_FLAG_OBJECTIVE,
+                    AiObjectives.ATTACK_ENEMY_FLAG_CARRIER,
+                    AiObjectives.ATTACK_NEARBY_WOUNDED_ENEMY,
+                    AiObjectives.DEFEND_ALLIED_FLAG_CARRIERS_OBJECTIVE,
+                    playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG));
+                player.add(new BotComponent());
+            }
+            heaven.deadPlayers.add(player);
+        }
     }
 
     private static void addTeamSpecificProperties(final Set<Properties> mapProperties, final int entityId, final TeamInfoComponent teamInfo) {
