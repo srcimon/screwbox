@@ -17,7 +17,7 @@ public class AttackNearbyWoundedEnemyObjective implements AiObjective {
     }
 
     @Override
-    public boolean matches(Entity bot, Entity target, Engine engine) {
+    public boolean matches(Entity bot, Entity target) {
         return target.get(HealthComponent.class).health.value() <= 0.3
                && target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId;
     }

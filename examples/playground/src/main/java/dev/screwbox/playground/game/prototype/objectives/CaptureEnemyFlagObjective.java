@@ -18,7 +18,7 @@ public class CaptureEnemyFlagObjective implements AiObjective {
     }
 
     @Override
-    public boolean matches(Entity bot, Entity target, Engine engine) {
+    public boolean matches(Entity bot, Entity target) {
         final var flag = target.get(FlagComponent.class);
         return !bot.hasComponent(FlagCarrierComponent.class)
                && flag.teamId != bot.get(PlayerComponent.class).teamId

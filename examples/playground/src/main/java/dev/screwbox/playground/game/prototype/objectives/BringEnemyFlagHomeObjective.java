@@ -18,7 +18,7 @@ public class BringEnemyFlagHomeObjective implements AiObjective {
     }
 
     @Override
-    public boolean matches(Entity bot, Entity target, Engine engine) {
+    public boolean matches(Entity bot, Entity target) {
         return bot.hasComponent(FlagCarrierComponent.class)
                && target.get(CaptureZoneComponent.class).teamId == bot.get(PlayerComponent.class).teamId;
     }

@@ -4,11 +4,13 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 
-public interface AiObjective {
+import java.io.Serializable;
+
+public interface AiObjective extends Serializable {
 
     Archetype candidateIdentifier();
 
-    boolean matches(Entity bot, Entity target, Engine engine);//TODO need engine?
+    boolean matches(Entity bot, Entity target);
 
     int priority(boolean isNearby);
 

@@ -17,7 +17,7 @@ public class DefendAlliedBaseObjective implements AiObjective {
     }
 
     @Override
-    public boolean matches(Entity bot, Entity target, Engine engine) {
+    public boolean matches(Entity bot, Entity target) {
         Integer occupantId = target.get(DefenseSpotComponent.class).occupantId;
         return bot.get(PlayerComponent.class).teamId == target.get(DefenseSpotComponent.class).teamId
                && (occupantId == null || occupantId == bot.forceId());

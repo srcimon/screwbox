@@ -18,7 +18,7 @@ public class RescueAlliedFlagObjective implements AiObjective {
     }
 
     @Override
-    public boolean matches(Entity bot, Entity target, Engine engine) {
+    public boolean matches(Entity bot, Entity target) {
         final FlagComponent flag = target.get(FlagComponent.class);
         return !bot.hasComponent(FlagCarrierComponent.class)
                && flag.teamId == bot.get(PlayerComponent.class).teamId
