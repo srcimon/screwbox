@@ -9,4 +9,5 @@ public class TeamInfoComponent implements Component {
     public String name;
     public int index;
     public int score;
+    public int size;
 }

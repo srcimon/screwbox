@@ -160,4 +160,5 @@ public class Properties {
         Validate.isFalse(hasProperty(name), "property '%s' already exists".formatted(name));
         propertyList.add(new Property(name, value));
     }
+    //TODO support adding different types
 }
