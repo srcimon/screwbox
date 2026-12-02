@@ -1,7 +1,7 @@
 ### 🚀 Features & improvements
 
 - Added property existence check in `GameObject` and `Properties`
-- Add new values to `Properties` after beeing loaded from map
+- Add new synthetic values to `Properties` after beeing loaded from map
 - Use tile type / class for matching tiles
 - Retrieve all properties from a Tiles `Map`
 - New color constant `DARK_RED`
