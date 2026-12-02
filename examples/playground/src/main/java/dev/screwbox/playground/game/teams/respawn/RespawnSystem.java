@@ -36,7 +36,7 @@ public class RespawnSystem implements EntitySystem {
         for (final var heavenEntity : engine.environment().fetchAll(HEAVENS)) {
             HeavenComponent heaven = heavenEntity.get(HeavenComponent.class);
             final List<Entity> revivedPlayer = new ArrayList<>();
-            for (final var player : heaven.deadPlayers) {
+            for (final var player : heaven.players) {
                 var config = player.get(PlayerComponent.class);
                 Time respawnTime = respawnConfig.respawnTimeout.addTo(config.deathTime);
                 if (respawnTime.isBefore(engine.loop().time())) {
@@ -53,7 +53,7 @@ public class RespawnSystem implements EntitySystem {
                     }
                 }
             }
-            heaven.deadPlayers.removeAll(revivedPlayer);
+            heaven.players.removeAll(revivedPlayer);
         }
     }
 
