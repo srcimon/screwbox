@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.blueprints.players;
+package dev.screwbox.playground.game.setup.blueprints;
 
 import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;
@@ -8,7 +8,7 @@ import dev.screwbox.core.environment.importing.IdPool;
 import dev.screwbox.core.environment.light.OccluderComponent;
 import dev.screwbox.core.environment.navigation.AvoidanceComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
-import dev.screwbox.playground.game.GameConfig;
+import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;

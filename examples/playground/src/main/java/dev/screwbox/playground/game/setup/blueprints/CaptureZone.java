@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.blueprints;
+package dev.screwbox.playground.game.setup.blueprints;
 
 import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;

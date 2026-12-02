@@ -53,7 +53,7 @@ public class FlagScoreSystem implements EntitySystem {
                 if (areHallAtHome(carrierTeamId, allFlags)) {
                     carrierTeam.score++;
                     retrieveFlag(engine, flagEntity, flag);
-                    engine.ui().showNotification(text("team %s captured the enemy teams flag".formatted(InGameNotificationDesign.colorCode(carrierTeam.name, carrierTeam.index))));
+                    engine.ui().showNotification(text("%s captured flag".formatted(InGameNotificationDesign.colorCode(carrierTeam.name, carrierTeam.index))));
                 }
             }
         }
@@ -74,7 +74,7 @@ public class FlagScoreSystem implements EntitySystem {
             if (player.touches(flagEntity)) {
                 if (!player.hasComponent(FlagCarrierComponent.class) && player.get(PlayerComponent.class).teamId != flag.teamId) {
                     var teamInfo = engine.environment().fetchById(flag.teamId).get(TeamInfoComponent.class);
-                    engine.ui().showNotification(text("flag of team %s was stolen".formatted(InGameNotificationDesign.colorCode(teamInfo.name, teamInfo.index))));
+                    engine.ui().showNotification(text("flag of %s stolen".formatted(InGameNotificationDesign.colorCode(teamInfo.name, teamInfo.index))));
                     flag.carriedById = player.forceId();
                     flag.isStolen = true;
                     player.add(new FlagCarrierComponent());
@@ -88,7 +88,7 @@ public class FlagScoreSystem implements EntitySystem {
         for (final var player : players) {
             if (flag.isStolen && player.touches(flagEntity) && player.get(PlayerComponent.class).teamId == flag.teamId) {
                 var teamInfo = engine.environment().fetchById(flag.teamId).get(TeamInfoComponent.class);
-                engine.ui().showNotification(text("flag of team %s was rescued".formatted(InGameNotificationDesign.colorCode(teamInfo.name, teamInfo.index))));
+                engine.ui().showNotification(text("flag of %s rescued".formatted(InGameNotificationDesign.colorCode(teamInfo.name, teamInfo.index))));
                 retrieveFlag(engine, flagEntity, flag);
             }
         }

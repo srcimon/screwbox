@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game;
+package dev.screwbox.playground.game.setup;
 
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.graphics.Color;

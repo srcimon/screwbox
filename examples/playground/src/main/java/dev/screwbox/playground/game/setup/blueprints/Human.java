@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.blueprints.players;
+package dev.screwbox.playground.game.setup.blueprints;
 
 import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;
@@ -10,12 +10,12 @@ import dev.screwbox.core.environment.navigation.AvoidanceComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.CameraLeadComponent;
 import dev.screwbox.core.environment.rendering.CameraTargetComponent;
-import dev.screwbox.playground.game.GameConfig;
+import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
-public class HumanPlayer implements AdvancedBlueprint<GameConfig.PlayerConfig> {
+public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
 
     @Override
     public Entity assembleFrom(final GameConfig.PlayerConfig playerConfig, final IdPool idPool) {

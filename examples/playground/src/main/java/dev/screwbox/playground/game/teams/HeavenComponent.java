@@ -7,5 +7,6 @@ import java.util.List;
 
 public class HeavenComponent implements Component {
 
+    public int teamId;
     public List<Entity> players;
 }

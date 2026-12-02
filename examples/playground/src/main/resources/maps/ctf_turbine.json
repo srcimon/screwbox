@@ -833,7 +833,7 @@
                 {
                  "height":0,
                  "id":71,
-                 "name":"base",
+                 "name":"team",
                  "opacity":1,
                  "point":true,
                  "properties":[
@@ -852,7 +852,7 @@
                 {
                  "height":0,
                  "id":73,
-                 "name":"base",
+                 "name":"team",
                  "opacity":1,
                  "point":true,
                  "properties":[
