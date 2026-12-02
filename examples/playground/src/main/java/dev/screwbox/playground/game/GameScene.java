@@ -48,7 +48,6 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setLightQuality(Percent.of(0.4))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6);
-
     }
 
     @Override
@@ -100,7 +99,6 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             final var teamName = String.valueOf(teamInfo.name);
             final var teamId = String.valueOf(entityId);
             final var teamColor = teamInfo.color.hex();
-            final var teamSize = String.valueOf(teamInfo.size);
 
             for (final var properties : mapProperties) {
                 properties.tryGetString("team")
@@ -109,7 +107,6 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                         properties.add("team-id", teamId);
                         properties.add("team-color", teamColor);
                         properties.add("team-name", teamName);
-                        properties.add("team-size", teamSize);//TODO directly import different types
                     });
             }
         }
