@@ -16,8 +16,7 @@ public record Team(GameConfig gameConfig) implements ComplexBlueprint<Map> {
     @Override
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
         List<Entity> entities = new ArrayList<>();
-        final int playerDrawOrder = map.layerWithName("objects").orElseThrow().order();
-        HeavenComponent heaven = new HeavenComponent();
+        final int playerDrawOrder = map.layerWithName("objects").orElseThrow().order();//TODO ugly
         int teamIndex = 0;
         for (final var team : gameConfig.teams()) {
             final var teamInfo = new TeamInfoComponent();
@@ -26,14 +25,19 @@ public record Team(GameConfig gameConfig) implements ComplexBlueprint<Map> {
             teamInfo.index = teamIndex;
 
             int teamId = idPool.allocateId();
-            entities.add(new Entity(teamId).add(teamInfo));
+            var players = new ArrayList<Entity>();
+            team.players().stream()
+                .map(playerConfig -> new Player(team, teamId, playerDrawOrder).assembleFrom(playerConfig, idPool))
+                .forEach(players::add);
 
-            for (final var playerConfig : team.players()) {
-                heaven.deadPlayers.add(new Player(team, teamId, playerDrawOrder).assembleFrom(playerConfig, idPool));
-            }
+            entities.add(new Entity(teamId)
+                .name("team (%s)".formatted(team.name()))
+                .add(teamInfo)
+                .add(new HeavenComponent(), heaven -> heaven.deadPlayers = players));
+
+
             teamIndex++;
         }
-        entities.add(new Entity().add(heaven));
         return entities;
     }
 }

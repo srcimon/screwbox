@@ -8,5 +8,5 @@ import java.util.List;
 
 public class HeavenComponent implements Component {
 
-    public List<Entity> deadPlayers = new ArrayList<>();
+    public List<Entity> deadPlayers;
 }

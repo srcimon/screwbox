@@ -26,32 +26,35 @@ import java.util.Objects;
 public class RespawnSystem implements EntitySystem {
 
     private static final Archetype RESPAWN_AREAS = Archetype.ofSpacial(RespawnAreaComponent.class);
+    private static final Archetype HEAVENS = Archetype.of(HeavenComponent.class);
 
     @Override
     public void update(Engine engine) {
         final var respawnConfig = engine.environment().fetchSingletonComponent(RespawnConfigComponent.class);
 
         final var respawnAreas = engine.environment().fetchAll(RESPAWN_AREAS);
-        HeavenComponent heaven = engine.environment().fetchSingletonComponent(HeavenComponent.class);
-        final List<Entity> revivedPlayer = new ArrayList<>();
-        for (final var player : heaven.deadPlayers) {
-            var config = player.get(PlayerComponent.class);
-            Time respawnTime = respawnConfig.respawnTimeout.addTo(config.deathTime);
-            if (respawnTime.isBefore(engine.loop().time())) {
-                var availableAreas = respawnAreas.stream().filter(area -> area.get(RespawnAreaComponent.class).team ==config.teamId).toList();
-                player.moveTo(ListUtil.pickRandom(availableAreas).bounds().randomPosition());
-                engine.environment().addEntity(player);
-                player.get(HealthComponent.class).health = Percent.max();
-                revivedPlayer.add(player);
-            } else {
-                var human = player.get(HumanComponent.class);
-                if (Objects.nonNull(human)) {
-                    engine.graphics().viewport(human.viewportId).ifPresent(viewport -> viewport.canvas().fillWith(Color.BLACK.opacity(0.8))
-                        .drawText(viewport.canvas().center(), String.valueOf(Duration.between(respawnTime, engine.loop().time()).seconds() + 1), TextDrawOptions.font(FontBundle.BOLDZILLA).scale(10).alignCenter()));
+        for (final var heavenEntity : engine.environment().fetchAll(HEAVENS)) {
+            HeavenComponent heaven = heavenEntity.get(HeavenComponent.class);
+            final List<Entity> revivedPlayer = new ArrayList<>();
+            for (final var player : heaven.deadPlayers) {
+                var config = player.get(PlayerComponent.class);
+                Time respawnTime = respawnConfig.respawnTimeout.addTo(config.deathTime);
+                if (respawnTime.isBefore(engine.loop().time())) {
+                    var availableAreas = respawnAreas.stream().filter(area -> area.get(RespawnAreaComponent.class).team == config.teamId).toList();
+                    player.moveTo(ListUtil.pickRandom(availableAreas).bounds().randomPosition());
+                    engine.environment().addEntity(player);
+                    player.get(HealthComponent.class).health = Percent.max();
+                    revivedPlayer.add(player);
+                } else {
+                    var human = player.get(HumanComponent.class);
+                    if (Objects.nonNull(human)) {
+                        engine.graphics().viewport(human.viewportId).ifPresent(viewport -> viewport.canvas().fillWith(Color.BLACK.opacity(0.8))
+                            .drawText(viewport.canvas().center(), String.valueOf(Duration.between(respawnTime, engine.loop().time()).seconds() + 1), TextDrawOptions.font(FontBundle.BOLDZILLA).scale(10).alignCenter()));
+                    }
                 }
             }
+            heaven.deadPlayers.removeAll(revivedPlayer);
         }
-        heaven.deadPlayers.removeAll(revivedPlayer);
     }
 
 }
