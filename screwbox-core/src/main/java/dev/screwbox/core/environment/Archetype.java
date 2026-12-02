@@ -6,8 +6,12 @@ import dev.screwbox.core.environment.rendering.ReflectionComponent;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Describes a specific type of {@link Entity} by its {@link Component}s. E.g. an {@link Entity} containing {@link ReflectionComponent} and {@link TransformComponent}
@@ -28,7 +32,7 @@ public class Archetype implements Serializable {
      */
     @SafeVarargs
     public static Archetype of(final Class<? extends Component>... componentClasses) {
-        return new Archetype(List.of(componentClasses));
+        return new Archetype(Set.of(componentClasses));
     }
 
     /**
@@ -38,12 +42,13 @@ public class Archetype implements Serializable {
      */
     @SafeVarargs
     public static Archetype ofSpacial(final Class<? extends Component>... componentClasses) {
-        final var components = new ArrayList<>(List.of(componentClasses));
+        final var components = HashSet.<Class<? extends Component>>newHashSet(componentClasses.length + 1);
+        Collections.addAll(components, componentClasses);
         components.add(TransformComponent.class);
         return new Archetype(components);
-    }//TODO Test duplicate class mentions!
+    }
 
-    private Archetype(final List<Class<? extends Component>> componentClasses) {
+    private Archetype(final Set<Class<? extends Component>> componentClasses) {
         this.componentClasses = componentClasses;
         this.hash = calculateHash(componentClasses);
     }
@@ -65,9 +70,9 @@ public class Archetype implements Serializable {
         return other.hash == this.hash;
     }
 
-    private int calculateHash(final List<Class<? extends Component>> componentClasses) {
+    private int calculateHash(final Set<Class<? extends Component>> componentClasses) {
         if (componentClasses.size() == 1) {
-            return List.of(componentClasses.getFirst().getName()).hashCode();
+            return List.of(componentClasses.iterator().next().getName()).hashCode();
         }
         final List<String> names = new ArrayList<>();
         for (final var componentClass : componentClasses) {

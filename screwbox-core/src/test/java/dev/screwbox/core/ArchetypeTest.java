@@ -9,6 +9,7 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ArchetypeTest {
 
@@ -75,6 +76,16 @@ class ArchetypeTest {
     void toString_containsComponentNames() {
         var archetype = Archetype.ofSpacial(PhysicsComponent.class);
 
-        assertThat(archetype).hasToString("Archetype [components=[class dev.screwbox.core.environment.physics.PhysicsComponent, class dev.screwbox.core.environment.core.TransformComponent]]");
+        assertThat(archetype.toString())
+            .contains("Archetype [components=")
+            .contains("dev.screwbox.core.environment.core.TransformComponent")
+            .contains("dev.screwbox.core.environment.physics.PhysicsComponent");
+    }
+
+    @Test
+    void newInstance_duplicateComponent_throwsExcpetion() {
+        assertThatThrownBy(() -> Archetype.of(PhysicsComponent.class, PhysicsComponent.class))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("duplicate element: class dev.screwbox.core.environment.physics.PhysicsComponent");
     }
 }

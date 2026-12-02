@@ -15,6 +15,7 @@
 - Removed unused `ImageOperation` method
 - Hide non public `Tileset.addTilesToTileset()`
 - No more audio line reservation for silent sounds
+- Throw exception on duplicate class entry in `Archetype`
 
 ### 📦 Dependency updates
 
