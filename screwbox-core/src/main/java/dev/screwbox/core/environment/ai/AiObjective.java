@@ -1,9 +1,11 @@
-package dev.screwbox.playground.game.prototype;
+package dev.screwbox.core.environment.ai;
 
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.environment.Entity;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiPredicate;
@@ -13,8 +15,16 @@ public record AiObjective(
     int longRangePriority,
     int closeRangePriority,
     int stickyness,
-    List<BiPredicate<Entity, Entity>> filters) {
+    List<Filter> filters) implements Serializable {
 //TODO add name
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public interface Filter extends BiPredicate<Entity, Entity>, Serializable {
+        @Override
+        boolean test(Entity bot, Entity target);
+    }
 
     @SafeVarargs
     public static AiObjective targetClasses(final Class<? extends Component>... targetClasses) {
@@ -37,7 +47,7 @@ public record AiObjective(
         return new AiObjective(target, priority, priority, stickyness, filters);
     }
 
-    public AiObjective where(BiPredicate<Entity, Entity> filter) {
+    public AiObjective where(Filter filter) {
         filters.add(filter);
         return this;
     }

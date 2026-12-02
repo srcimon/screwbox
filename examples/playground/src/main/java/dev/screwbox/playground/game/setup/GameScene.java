@@ -58,7 +58,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .importSource(indexedSources(map.objects(), GameObject::name)
                 .assign("team", new Team(gameConfig)));
 
-        SyntheticProperties.enrichMapPropertiesWithTeamInfos( environment, map);
+        SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, map);
 
         environment
             .importSource(indexedSources(map.tiles(), Tile::type)

@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.prototype;
+package dev.screwbox.core.environment.ai;
 
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.utils.Scheduler;

@@ -1,17 +1,17 @@
-package dev.screwbox.playground.game.prototype;
+package dev.screwbox.core.environment.ai;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.Environment;
-import dev.screwbox.core.environment.ai.PathMovementComponent;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+//TODO add to enabbleAi()
 public class AiObjectiveSystem implements EntitySystem {
 
     private record Candiate(Entity target, int priority, double distance, AiObjective source) {

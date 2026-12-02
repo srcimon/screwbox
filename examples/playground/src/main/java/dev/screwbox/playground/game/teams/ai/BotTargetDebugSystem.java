@@ -3,17 +3,8 @@ package dev.screwbox.playground.game.teams.ai;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
-import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.ai.PathMovementComponent;
-import dev.screwbox.core.graphics.Color;
-import dev.screwbox.core.graphics.options.LineDrawOptions;
-import dev.screwbox.core.graphics.options.SystemTextDrawOptions;
-import dev.screwbox.core.graphics.options.TextDrawOptions;
-import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
-import dev.screwbox.playground.game.teams.PlayerComponent;
-import dev.screwbox.playground.game.teams.TeamInfoComponent;
-
-import static java.util.Objects.nonNull;
+import dev.screwbox.core.environment.ai.AiObjectiveComponent;
 
 public class BotTargetDebugSystem implements EntitySystem {
 
