@@ -27,7 +27,7 @@ public record Team(GameConfig gameConfig) implements AdvancedBlueprint<GameObjec
 
         return new Entity(teamId)
             .name("base (%s)".formatted(team.name()))
-            .add( new TeamInfoComponent(), teamInfo -> {
+            .add(new TeamInfoComponent(), teamInfo -> {
                 teamInfo.color = team.color();
                 teamInfo.name = team.name();
                 teamInfo.index = teamIndex;
@@ -35,9 +35,8 @@ public record Team(GameConfig gameConfig) implements AdvancedBlueprint<GameObjec
             .add(new HeavenComponent(), heaven -> {
                 var players = new ArrayList<Entity>();
                 for (final var playerConfig : team.players()) {
-                    var player = isNull(playerConfig.humanPlayerId())
-                        ? new Bot().assembleFrom(playerConfig, idPool)
-                        : new Human().assembleFrom(playerConfig, idPool);
+                    final var bluprint = isNull(playerConfig.humanPlayerId()) ? new Bot() : new Human();
+                    var player = bluprint.assembleFrom(playerConfig, idPool);
 
                     player.add(new PlayerComponent(), config -> {
                             config.teamId = teamId;
