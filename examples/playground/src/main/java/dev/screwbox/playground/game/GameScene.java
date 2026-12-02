@@ -89,6 +89,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             );
     }
 
+    //TODO Move into MapPropertiesSupport
     private static void enrichMapPropertiesWithTeamInfos(Map map, List<Entity> teamInfos) {
         for(final var team : teamInfos) {
             final Set<Properties> mapProperties = map.allProperties();
@@ -113,6 +114,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         }
     }
 
+    //TODO Move into MapPropertiesSupport
     private static ImportCondition<GameObject, String> hasTeamId() {
         return sourceMatches(object -> object.hasProperty("team-id"));
     }
