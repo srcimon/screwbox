@@ -829,6 +829,44 @@
                  "width":0,
                  "x":713,
                  "y":519
+                }, 
+                {
+                 "height":0,
+                 "id":71,
+                 "name":"base",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"team",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":842,
+                 "y":336
+                }, 
+                {
+                 "height":0,
+                 "id":73,
+                 "name":"base",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"team",
+                         "type":"int",
+                         "value":1
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":172,
+                 "y":263
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -837,7 +875,7 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":71,
+ "nextobjectid":74,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",

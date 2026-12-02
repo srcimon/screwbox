@@ -10,8 +10,7 @@ import dev.screwbox.core.environment.importing.ImportCondition;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.blueprints.*;
-import dev.screwbox.playground.game.blueprints.Pickup;
-import dev.screwbox.playground.game.blueprints.players.Team;
+import dev.screwbox.playground.game.blueprints.players.Base;
 import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.GameObject;
@@ -55,6 +54,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
     @Override
     public void populate(Environment environment) {
         final var map = Map.fromJson(gameConfig.map());
+//TODO validate number of homebases
 
         environment
             .enableAllFeatures()
@@ -62,9 +62,10 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .addSystemsFromPackage("dev.screwbox.playground.game")
 
             .importSource(source(map)
-                .make(new MapConfig())
-                .makeComplex(new Team(gameConfig))
-            );
+                .make(new MapConfig()))
+
+            .importSource(indexedSources(map.objects(), GameObject::name)
+                .assign("base", new Base(gameConfig)));
 
         final var teamInfos = environment.fetchAllHaving(TeamInfoComponent.class);
         enrichMapPropertiesWithTeamInfos(map, teamInfos);
@@ -91,7 +92,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
     //TODO Move into MapPropertiesSupport
     private static void enrichMapPropertiesWithTeamInfos(Map map, List<Entity> teamInfos) {
-        for(final var team : teamInfos) {
+        for (final var team : teamInfos) {
             final Set<Properties> mapProperties = map.allProperties();
             final int entityId = team.forceId();
             final TeamInfoComponent teamInfo = team.get(TeamInfoComponent.class);

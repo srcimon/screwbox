@@ -30,7 +30,8 @@ import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.List;
 
-public record Player(GameConfig.TeamConfig team, int teamId, int playerDrawOrder) implements AdvancedBlueprint<GameConfig.PlayerConfig> {
+public record Player(GameConfig.TeamConfig team, int teamId, int drawOrder) implements AdvancedBlueprint<GameConfig.PlayerConfig> {
+
     @Override
     public Entity assembleFrom(GameConfig.PlayerConfig playerConfig, IdPool idPool) {
         var player = new Entity(idPool.allocateId());
@@ -45,7 +46,7 @@ public record Player(GameConfig.TeamConfig team, int teamId, int playerDrawOrder
             .add(new HealthComponent())
             .add(new PathMovementComponent(70, 2000))
             .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config -> {
-                config.options = SpriteDrawOptions.originalSize().drawOrder(playerDrawOrder);
+                config.options = SpriteDrawOptions.originalSize().drawOrder(drawOrder);
                 config.isSortOrthographic = true;
             })
             .add(new PhysicsComponent(), config -> config.friction = 10)
