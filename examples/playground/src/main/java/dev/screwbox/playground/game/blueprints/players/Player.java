@@ -16,11 +16,16 @@ import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.playground.game.GameConfig;
+import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
+import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
+import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
+import dev.screwbox.playground.game.prototype.AiObjective;
 import dev.screwbox.playground.game.prototype.AiObjectiveComponent;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
+import dev.screwbox.playground.game.teams.ai.DefenseSpotComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.List;
@@ -53,15 +58,90 @@ public record Player(GameConfig.TeamConfig team, int teamId, int playerDrawOrder
                 .add(new CameraTargetComponent(playerConfig.humanPlayerId(), 2));
 
         } else {
+            player.add(new BotComponent(), bot -> bot.isDefensive = playerConfig.isDefensive());
             player.add(new AiObjectiveComponent(), config -> config.objectives = List.of(
-                AiObjectives.BRING_ENEMY_FLAG_HOME,
-                AiObjectives.RESCUE_ALLIED_FLAG_OBJECTIVE,
-                AiObjectives.ATTACK_ENEMY_FLAG_CARRIER,
-                AiObjectives.ATTACK_NEARBY_WOUNDED_ENEMY,
-                AiObjectives.DEFEND_ALLIED_FLAG_CARRIERS_OBJECTIVE,
-                playerConfig.isDefensive() ? AiObjectives.DEFEND_ALLIED_BASE : AiObjectives.CAPTURE_ENEMY_FLAG));
-            player.add(new BotComponent());
+                returnWithEnemeyFlagObjective(),
+                rescueAlliedFlagObjective(),
+                attackEnemyFlagCarrierObjective(),
+                attackNearbyWoundedEnemies(),
+                defendAlliedFlagCarriersObjective(),
+                defendAlliedBaseObjective(),
+                captureEnemyFlagObjective()));
         }
         return player;
     }
+
+    private static AiObjective attackEnemyFlagCarrierObjective() {
+        return AiObjective
+            .targetClasses(FlagCarrierComponent.class)
+            .closeRangePriority(80)
+            .longRangePriority(60)
+            .stickyness(10)
+            .where((bot, target) -> target.hasComponent(FlagCarrierComponent.class))
+            .where((bot, target) -> target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId);
+    }
+
+    private static AiObjective attackNearbyWoundedEnemies() {
+        return AiObjective
+            .targetClasses(PlayerComponent.class, HealthComponent.class)
+            .closeRangePriority(20)
+            .longRangePriority(0)
+            .stickyness(30)
+            .where((bot, target) -> target.get(HealthComponent.class).health.value() <= 0.3)
+            .where((bot, target) -> target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId);
+    }
+
+    private static AiObjective returnWithEnemeyFlagObjective() {
+        return AiObjective
+            .targetClasses(CaptureZoneComponent.class)
+            .priority(100)
+            .stickyness(30)
+            .where((bot, target) -> bot.hasComponent(FlagCarrierComponent.class))
+            .where((bot, target) -> target.get(CaptureZoneComponent.class).teamId == bot.get(PlayerComponent.class).teamId);
+    }
+
+    private static AiObjective captureEnemyFlagObjective() {
+        return AiObjective
+            .targetClasses(FlagComponent.class)
+            .closeRangePriority(50)
+            .longRangePriority(10)
+            .stickyness(10)
+            .where((bot, target) -> !bot.get(BotComponent.class).isDefensive)
+            .where((bot, target) -> !bot.hasComponent(FlagCarrierComponent.class))
+            .where((bot, target) -> !target.get(FlagComponent.class).isStolen)
+            .where((bot, target) -> target.get(FlagComponent.class).teamId != bot.get(PlayerComponent.class).teamId);
+    }
+
+    private static AiObjective defendAlliedBaseObjective() {
+        return AiObjective
+            .targetClasses(DefenseSpotComponent.class)
+            .priority(10)
+            .stickyness(10)
+            .where((bot, target) -> bot.get(BotComponent.class).isDefensive)
+            .where((bot, target) -> bot.get(PlayerComponent.class).teamId == target.get(DefenseSpotComponent.class).teamId)
+            .where((bot, target) -> target.get(DefenseSpotComponent.class).occupantId == null || target.get(DefenseSpotComponent.class).occupantId == bot.forceId());
+    }
+
+    private static AiObjective defendAlliedFlagCarriersObjective() {
+        return AiObjective
+            .targetClasses(FlagCarrierComponent.class)
+            .closeRangePriority(80)
+            .longRangePriority(60)
+            .stickyness(10)
+            .where((bot, target) -> target.hasComponent(FlagCarrierComponent.class))
+            .where((bot, target) -> target.get(PlayerComponent.class).teamId == bot.get(PlayerComponent.class).teamId);
+    }
+
+    private static AiObjective rescueAlliedFlagObjective() {
+        return AiObjective
+            .targetClasses(FlagComponent.class)
+            .closeRangePriority(100)
+            .longRangePriority(80)
+            .stickyness(10)
+            .where((bot, target) -> !bot.hasComponent(FlagCarrierComponent.class))
+            .where((bot, target) -> target.get(FlagComponent.class).isStolen)
+            .where((bot, target) -> target.get(FlagComponent.class).carriedById == null)
+            .where((bot, target) -> target.get(FlagComponent.class).teamId == bot.get(PlayerComponent.class).teamId);
+    }
+
 }

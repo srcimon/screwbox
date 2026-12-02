@@ -11,7 +11,7 @@ import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.blueprints.*;
 import dev.screwbox.playground.game.blueprints.Pickup;
-import dev.screwbox.playground.game.blueprints.players.TeamsAndPlayers;
+import dev.screwbox.playground.game.blueprints.players.Team;
 import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.GameObject;
@@ -63,7 +63,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
             .importSource(source(map)
                 .make(new MapConfig())
-                .makeComplex(new TeamsAndPlayers(gameConfig))
+                .makeComplex(new Team(gameConfig))
             );
 
         final var teamInfos = environment.fetchAllHaving(TeamInfoComponent.class);

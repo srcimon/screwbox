@@ -7,13 +7,11 @@ import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.Map;
-import dev.screwbox.tiled.Properties;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
-public record TeamsAndPlayers(GameConfig gameConfig) implements ComplexBlueprint<Map> {
+public record Team(GameConfig gameConfig) implements ComplexBlueprint<Map> {
 
     @Override
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
