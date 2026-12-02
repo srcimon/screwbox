@@ -18,7 +18,7 @@ public record AiObjective(
 
     @SafeVarargs
     public static AiObjective targetClasses(final Class<? extends Component>... targetClasses) {
-        return new AiObjective(Archetype.of(targetClasses), 0,0, 0, new ArrayList<>());
+        return new AiObjective(Archetype.of(targetClasses), 0, 0, 0, new ArrayList<>());
     }
 
     public AiObjective longRangePriority(int longRangePriority) {
@@ -42,4 +42,12 @@ public record AiObjective(
         return this;
     }
 
+    public boolean isMatch(final Entity bot, final Entity target) {
+        for (final var filter : filters) {
+            if (!filter.test(bot, target)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

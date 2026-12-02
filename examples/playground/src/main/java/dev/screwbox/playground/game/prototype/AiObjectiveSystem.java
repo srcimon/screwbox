@@ -28,7 +28,7 @@ public class AiObjectiveSystem implements EntitySystem {
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
-                (config.activeObjective != null && !isMatch(config.activeObjective,bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
+                (config.activeObjective != null && !config.activeObjective.isMatch(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
                 updateObjective(bot, config, engine.environment());
             }
         }
@@ -71,7 +71,7 @@ public class AiObjectiveSystem implements EntitySystem {
             var targets = environment.fetchAll(objective.target());
             for (final var target : targets) {
 
-                if (isMatch(objective, bot, target)) {
+                if (objective.isMatch( bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
                     double distance = target.position().distanceTo(bot.position());
                     boolean isWithinCloseRange = distance < config.closeRangeRadius;
@@ -80,14 +80,5 @@ public class AiObjectiveSystem implements EntitySystem {
             }
         }
         return candidates;
-    }
-
-    private static boolean isMatch(AiObjective objective, Entity bot, Entity target) {
-        for(final var filter : objective.filters()) {
-            if(!filter.test(bot, target)) {
-                return false;
-            }
-        }
-        return true;
     }
 }
