@@ -8,10 +8,9 @@ import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
 import dev.screwbox.core.environment.importing.ImportCondition;
 import dev.screwbox.core.scenes.Scene;
+import dev.screwbox.core.utils.Validate;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.blueprints.*;
-import dev.screwbox.playground.game.blueprints.Pickup;
-import dev.screwbox.playground.game.blueprints.players.TeamsAndPlayers;
 import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.GameObject;
@@ -56,14 +55,17 @@ public record GameScene(GameConfig gameConfig) implements Scene {
     public void populate(Environment environment) {
         final var map = Map.fromJson(gameConfig.map());
 
+        //TODO validate every team has a homebase
+
         environment
             .enableAllFeatures()
             .addSystem(new LogFpsSystem())
             .addSystemsFromPackage("dev.screwbox.playground.game")
-
+            .importSource(indexedSources(map.objects(), GameObject::name)
+                .assign("homebase", new Homebase(gameConfig)))
             .importSource(source(map)
                 .make(new MapConfig())
-                .makeComplex(new TeamsAndPlayers(gameConfig))
+//                .makeComplex(new TeamsAndPlayers(gameConfig))
             );
 
         final var teamInfos = environment.fetchAllHaving(TeamInfoComponent.class);
@@ -91,7 +93,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
     //TODO Move into MapPropertiesSupport
     private static void enrichMapPropertiesWithTeamInfos(Map map, List<Entity> teamInfos) {
-        for(final var team : teamInfos) {
+        for (final var team : teamInfos) {
             final Set<Properties> mapProperties = map.allProperties();
             final int entityId = team.forceId();
             final TeamInfoComponent teamInfo = team.get(TeamInfoComponent.class);
