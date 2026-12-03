@@ -1,6 +1,7 @@
 ### 🚀 Features & improvements
 
 - Added property existence check in `GameObject` and `Properties`
+- Automate objective based bot movement using `ObjectivePathingComponent`
 - Add new synthetic values to `Properties` after beeing loaded from map
 - Use tile type / class for matching tiles
 - Retrieve all properties from a Tiles `Map`
