@@ -13,9 +13,9 @@ import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.utils.ListUtil;
-import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
+import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.ArrayList;
@@ -26,7 +26,7 @@ import java.util.Objects;
 public class RespawnSystem implements EntitySystem {
 
     private static final Archetype RESPAWN_AREAS = Archetype.ofSpacial(RespawnAreaComponent.class);
-    private static final Archetype HEAVENS = Archetype.of(HeavenComponent.class);
+    private static final Archetype HEAVENS = Archetype.of(TeamInfoComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -34,9 +34,9 @@ public class RespawnSystem implements EntitySystem {
 
         final var respawnAreas = engine.environment().fetchAll(RESPAWN_AREAS);
         for (final var heavenEntity : engine.environment().fetchAll(HEAVENS)) {
-            HeavenComponent heaven = heavenEntity.get(HeavenComponent.class);
+            TeamInfoComponent teamInfo = heavenEntity.get(TeamInfoComponent.class);
             final List<Entity> revivedPlayer = new ArrayList<>();
-            for (final var player : heaven.players) {
+            for (final var player : teamInfo.deadPlayers) {
                 var config = player.get(PlayerComponent.class);
                 Time respawnTime = respawnConfig.respawnTimeout.addTo(config.deathTime);
                 if (respawnTime.isBefore(engine.loop().time())) {
@@ -53,7 +53,7 @@ public class RespawnSystem implements EntitySystem {
                     }
                 }
             }
-            heaven.players.removeAll(revivedPlayer);
+            teamInfo.deadPlayers.removeAll(revivedPlayer);
         }
     }
 

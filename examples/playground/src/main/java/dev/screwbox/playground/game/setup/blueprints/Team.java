@@ -8,12 +8,9 @@ import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.playground.game.setup.GameConfig;
-import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.GameObject;
-
-import java.util.ArrayList;
 
 import static java.util.Objects.isNull;
 
@@ -28,12 +25,6 @@ public record Team(GameConfig gameConfig) implements AdvancedBlueprint<GameObjec
         return new Entity(teamId)
             .name("base (%s)".formatted(team.name()))
             .add(new TeamInfoComponent(), teamInfo -> {
-                teamInfo.color = team.color();
-                teamInfo.name = team.name();
-                teamInfo.index = teamIndex;
-            })
-            .add(new HeavenComponent(), heaven -> {
-                var players = new ArrayList<Entity>();
                 for (final var playerConfig : team.players()) {
                     final var bluprint = isNull(playerConfig.humanPlayerId()) ? new Bot() : new Human();
                     var player = bluprint.assembleFrom(playerConfig, idPool);
@@ -46,10 +37,12 @@ public record Team(GameConfig gameConfig) implements AdvancedBlueprint<GameObjec
                             config.options = SpriteDrawOptions.originalSize().drawOrder(object.layer().order());
                             config.isSortOrthographic = true;
                         });
-                    players.add(player);
+                    teamInfo.deadPlayers.add(player);
                 }
-                heaven.players = players;
-                heaven.teamId = teamId;
+
+                teamInfo.color = team.color();
+                teamInfo.name = team.name();
+                teamInfo.index = teamIndex;
             });
     }
 

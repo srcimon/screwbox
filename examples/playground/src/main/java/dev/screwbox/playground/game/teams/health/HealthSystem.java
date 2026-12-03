@@ -8,14 +8,13 @@ import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.ui.NotificationDetails;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
-import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 
 public class HealthSystem implements EntitySystem {
 
     private static final Archetype LIVING = Archetype.of(HealthComponent.class, PlayerComponent.class);
-    private static final Archetype HEAVENS = Archetype.of(HeavenComponent.class);
+    private static final Archetype TEAM_INFOS = Archetype.of(TeamInfoComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -37,10 +36,10 @@ public class HealthSystem implements EntitySystem {
     }
 
     private static void addToHeaven(Engine engine, Entity beeing, PlayerComponent player) {
-        for (final var heavenEntity : engine.environment().fetchAll(HEAVENS)) {
-            var heaven = heavenEntity.get(HeavenComponent.class);
-            if (heaven.teamId == player.teamId) {
-                heaven.players.add(beeing);
+        for (final var teamInfoEntity : engine.environment().fetchAll(TEAM_INFOS)) {
+            var teamInfo = teamInfoEntity.get(TeamInfoComponent.class);
+            if (teamInfoEntity.forceId() == player.teamId) {
+                teamInfo.deadPlayers.add(beeing);
                 return;
             }
         }
