@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Random;
 
 import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 
 /**
  * Processes all {@link Entity entities} with an {@link ObjectivePathingComponent} and a {@link PathMovementComponent}.
@@ -33,7 +34,7 @@ public class ObjectivePathingSystem implements EntitySystem {
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = isNull(target) || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
-                (config.activeObjective != null && !config.activeObjective.isMatch(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
+                (nonNull(config.activeObjective) && !config.activeObjective.isMatch(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
                 updateObjective(bot, config, engine.environment());
             }
         }
