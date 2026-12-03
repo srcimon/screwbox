@@ -4,7 +4,6 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
-import dev.screwbox.core.ui.NotificationDetails;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
@@ -40,7 +39,6 @@ public class FlagScoreSystem implements EntitySystem {
             }
         }
     }
-
 
     private static void checkAndHandleFlagScore(Engine engine, Entity flagEntity, FlagComponent
         flag, List<Entity> allFlags) {
