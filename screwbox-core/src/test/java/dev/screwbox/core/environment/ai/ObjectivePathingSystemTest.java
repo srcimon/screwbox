@@ -90,8 +90,13 @@ class ObjectivePathingSystemTest {
     void update_twoObjectivesThatDoNotMatch_doesNotChangeTarget(DefaultEnvironment environment) {
         final var objectivePathingComponent = new ObjectivePathingComponent();
         final var pathMovement = new PathMovementComponent(100, 100);
-        Objective primaryObjective = Objective.targetClasses(RenderComponent.class).priority(100);
-        Objective secondaryObjective = Objective.targetClasses(RenderComponent.class).priority(50);
+
+        Objective primaryObjective = Objective.targetClasses(RenderComponent.class)
+            .priority(100);
+
+        Objective secondaryObjective = Objective.targetClasses(PhysicsComponent.class)
+            .priority(50)
+            .where((bot, target) -> bot.position().distanceTo(target.position()) > 5000.0);
 
         objectivePathingComponent.objectives = List.of(primaryObjective, secondaryObjective);
         environment
