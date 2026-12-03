@@ -154,10 +154,52 @@ public class Properties {
      * Adds a new key value pair to the properties.
      *
      * @throws IllegalArgumentException if the properties is already present
+     * @see #add(String, int)
+     * @see #add(String, boolean)
+     * @see #add(String, double)
      * @since 3.42.0
      */
     public void add(final String name, final String value) {
         Validate.isFalse(hasProperty(name), "property '%s' already exists".formatted(name));
         propertyList.add(new Property(name, value));
+    }
+
+    /**
+     * Adds a new key value pair to the properties.
+     *
+     * @throws IllegalArgumentException if the properties is already present
+     * @see #add(String, String)
+     * @see #add(String, boolean)
+     * @see #add(String, double)
+     * @since 3.42.0
+     */
+    public void add(final String name, final int value) {
+        add(name, Integer.toString(value));
+    }
+
+    /**
+     * Adds a new key value pair to the properties.
+     *
+     * @throws IllegalArgumentException if the properties is already present
+     * @see #add(String, String)
+     * @see #add(String, int)
+     * @see #add(String, double)
+     * @since 3.42.0
+     */
+    public void add(final String name, final boolean value) {
+        add(name, Boolean.toString(value));
+    }
+
+    /**
+     * Adds a new key value pair to the properties.
+     *
+     * @throws IllegalArgumentException if the properties is already present
+     * @see #add(String, String)
+     * @see #add(String, int)
+     * @see #add(String, boolean)
+     * @since 3.42.0
+     */
+    public void add(final String name, final double value) {
+        add(name, Double.toString(value));
     }
 }

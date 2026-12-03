@@ -12,6 +12,7 @@ import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.navigation.internal.EntityHasComponentFilter;
 import dev.screwbox.core.navigation.internal.EntityIsInRaycastFilter;
 import dev.screwbox.core.navigation.internal.EntityNotInRangeFilter;
+import dev.screwbox.core.utils.Validate;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,9 +38,7 @@ public final class RaycastBuilder {
     }
 
     public RaycastBuilder checkingFor(final Archetype archetype) {
-        if (!archetype.contains(TransformComponent.class)) {
-            throw new IllegalArgumentException("cannot raycast for Archetypes without TransformComponent");
-        }
+        Validate.isTrue(archetype.contains(TransformComponent.class), "cannot raycast for Archetypes without TransformComponent");
         this.archetype = archetype;
         return this;
     }

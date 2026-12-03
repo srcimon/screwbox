@@ -1,0 +1,49 @@
+package dev.screwbox.playground.game.setup.blueprints;
+
+import dev.screwbox.core.environment.Entity;
+import dev.screwbox.core.environment.importing.AdvancedBlueprint;
+import dev.screwbox.core.environment.importing.IdPool;
+import dev.screwbox.core.environment.rendering.RenderComponent;
+import dev.screwbox.core.graphics.Size;
+import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.graphics.options.SpriteDrawOptions;
+import dev.screwbox.playground.game.setup.GameConfig;
+import dev.screwbox.playground.game.teams.PlayerComponent;
+import dev.screwbox.playground.game.teams.TeamInfoComponent;
+import dev.screwbox.tiled.GameObject;
+
+import static java.util.Objects.isNull;
+
+public record Team(GameConfig gameConfig) implements AdvancedBlueprint<GameObject> {
+
+    @Override
+    public Entity assembleFrom(final GameObject object, final IdPool idPool) {
+        var teamIndex = object.properties().getInt("team");
+        var team = gameConfig.teams().get(teamIndex);
+        int teamId = idPool.allocateId();
+
+        return new Entity(teamId)
+            .name("base (%s)".formatted(team.name()))
+            .add(new TeamInfoComponent(), teamInfo -> {
+                for (final var playerConfig : team.players()) {
+                    final var bluprint = isNull(playerConfig.humanPlayerId()) ? new Bot() : new Human();
+                    var player = bluprint.assembleFrom(playerConfig, idPool);
+
+                    player.add(new PlayerComponent(), config -> {
+                            config.teamId = teamId;
+                            config.name = playerConfig.name();
+                        })
+                        .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config -> {
+                            config.options = SpriteDrawOptions.originalSize().drawOrder(object.layer().order());
+                            config.isSortOrthographic = true;
+                        });
+                    teamInfo.deadPlayers.add(player);
+                }
+
+                teamInfo.color = team.color();
+                teamInfo.name = team.name();
+                teamInfo.index = teamIndex;
+            });
+    }
+
+}

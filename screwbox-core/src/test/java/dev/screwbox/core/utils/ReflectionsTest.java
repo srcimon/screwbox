@@ -20,12 +20,11 @@ class ReflectionsTest {
             .isInstanceOf(NullPointerException.class)
             .hasMessage("packageName must not be null");
     }
-
     @Test
     void createInstancesFromPackage_packageContainsClassesWithDefaultConstructor_returnsInstances() {
         var instances = Reflections.createInstancesFromPackage("dev.screwbox.core.environment.ai", EntitySystem.class);
 
-        assertThat(instances).hasSize(6).anyMatch(instance -> instance.getClass().equals(PathMovementSystem.class));
+        assertThat(instances).hasSize(7).anyMatch(instance -> instance.getClass().equals(PathMovementSystem.class));
     }
 
     @Test

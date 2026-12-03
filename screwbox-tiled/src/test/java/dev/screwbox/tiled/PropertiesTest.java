@@ -140,10 +140,31 @@ class PropertiesTest {
     }
 
     @Test
-    void add_newProperty_addsProperty() {
+    void add_newStringProperty_addsProperty() {
         properties.add("smoothness", "ultra");
 
         assertThat(properties.getString("smoothness")).isEqualTo("ultra");
+    }
+
+    @Test
+    void add_newIntProperty_addsProperty() {
+        properties.add("smoothness", 4);
+
+        assertThat(properties.getInt("smoothness")).isEqualTo(4);
+    }
+
+    @Test
+    void add_newDoubleProperty_addsProperty() {
+        properties.add("smoothness", 4.5);
+
+        assertThat(properties.getDouble("smoothness")).isEqualTo(4.5);
+    }
+
+    @Test
+    void add_newBooleanProperty_addsProperty() {
+        properties.add("isSmooth", true);
+
+        assertThat(properties.getBoolean("isSmooth")).isTrue();
     }
 
     @Test

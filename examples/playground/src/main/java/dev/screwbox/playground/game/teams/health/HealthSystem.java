@@ -2,18 +2,19 @@ package dev.screwbox.playground.game.teams.health;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
+import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.ui.NotificationDetails;
-import dev.screwbox.playground.design.NotificationDesign;
+import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
-import dev.screwbox.playground.game.teams.HeavenComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 
 public class HealthSystem implements EntitySystem {
 
     private static final Archetype LIVING = Archetype.of(HealthComponent.class, PlayerComponent.class);
+    private static final Archetype TEAM_INFOS = Archetype.of(TeamInfoComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -25,11 +26,21 @@ public class HealthSystem implements EntitySystem {
                 int teamIndex = environment.fetchById(player.teamId).get(TeamInfoComponent.class).index;
                 player.deathTime = engine.loop().time();
                 beeing.remove(FlagCarrierComponent.class);
-                environment.fetchSingletonComponent(HeavenComponent.class).deadPlayers.add(beeing);
+                addToHeaven(engine, beeing, player);
                 environment.remove(beeing);
 
                 engine.ui().showNotification(NotificationDetails.text("%s has been killed".formatted(
-                    NotificationDesign.colorCode(player.name, teamIndex))));
+                    InGameNotificationDesign.colorCode(player.name, teamIndex))));
+            }
+        }
+    }
+
+    private static void addToHeaven(Engine engine, Entity beeing, PlayerComponent player) {
+        for (final var teamInfoEntity : engine.environment().fetchAll(TEAM_INFOS)) {
+            var teamInfo = teamInfoEntity.get(TeamInfoComponent.class);
+            if (teamInfoEntity.forceId() == player.teamId) {
+                teamInfo.deadPlayers.add(beeing);
+                return;
             }
         }
     }

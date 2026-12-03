@@ -1,24 +1,23 @@
-package dev.screwbox.playground.game;
+package dev.screwbox.playground.game.setup;
 
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
-import dev.screwbox.core.environment.importing.ImportCondition;
 import dev.screwbox.core.scenes.Scene;
-import dev.screwbox.playground.design.NotificationDesign;
-import dev.screwbox.playground.game.blueprints.*;
+import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.map.MapConfig;
+import dev.screwbox.playground.game.setup.blueprints.*;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Map;
 import dev.screwbox.tiled.Tile;
 
 import static dev.screwbox.core.environment.importing.ImportCondition.allOf;
 import static dev.screwbox.core.environment.importing.ImportCondition.index;
-import static dev.screwbox.core.environment.importing.ImportCondition.sourceMatches;
 import static dev.screwbox.core.environment.importing.ImportOptions.indexedSources;
 import static dev.screwbox.core.environment.importing.ImportOptions.source;
+import static dev.screwbox.playground.game.setup.SyntheticProperties.hasSyntheticProperties;
 
 public record GameScene(GameConfig gameConfig) implements Scene {
 
@@ -31,7 +30,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         engine.ui()
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
-            .setNotificationDesign(new NotificationDesign(gameConfig.teams()));
+            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
 
         engine.graphics().configuration()
             .setIndirectLightIntensity(Percent.quarter())
@@ -41,12 +40,12 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setLightQuality(Percent.of(0.4))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6);
-
     }
 
     @Override
     public void populate(Environment environment) {
         final var map = Map.fromJson(gameConfig.map());
+        //TODO validate number of homebases
 
         environment
             .enableAllFeatures()
@@ -54,10 +53,14 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .addSystemsFromPackage("dev.screwbox.playground.game")
 
             .importSource(source(map)
-                .make(new MapConfig())
-                .makeComplex(new TeamsAndPlayers(gameConfig))
-            )
+                .make(new MapConfig()))
 
+            .importSource(indexedSources(map.objects(), GameObject::name)
+                .assign("team", new Team(gameConfig)));
+
+        SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, map);
+
+        environment
             .importSource(indexedSources(map.tiles(), Tile::type)
                 .assign("floor", new Floor())
                 .assign("wall-base", new WallBase())
@@ -68,14 +71,13 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign("decor", new Decor())
             )
             .importSource(indexedSources(map.objects(), GameObject::name)
-                .assign(allOf(index("respawn-area"), hasTeamId()), new RespawnArea())
-                .assign(allOf(index("flag"), hasTeamId()), new Flag())
-                .assign(allOf(index("flag"), hasTeamId()), new CaptureZone())
+                .assign(allOf(index("respawn-area"), hasSyntheticProperties()), new RespawnArea())
+                .assign(allOf(index("defense-spot"), hasSyntheticProperties()), new DefenseSpot())
+                .assign(allOf(index("flag"), hasSyntheticProperties()), new Flag())
+                .assign(allOf(index("flag"), hasSyntheticProperties()), new CaptureZone())
                 .assign("light", new Light())
+                .assign(index("pickup"), new Pickup())
             );
     }
 
-    private static ImportCondition<GameObject, String> hasTeamId() {
-        return sourceMatches(object -> object.hasProperty("team-id"));
-    }
 }
