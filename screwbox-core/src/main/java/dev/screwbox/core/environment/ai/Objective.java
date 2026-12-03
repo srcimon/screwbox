@@ -78,6 +78,14 @@ public record Objective(
         return new Objective(target, priority, priority, stickyness, name, filters);
     }
 
+
+    /**
+     * Sets the name of the {@link Objective}.
+     */
+    public Objective name(String name) {
+        return new Objective(target, longRangePriority, closeRangePriority, stickyness, name, filters);
+    }
+
     /**
      * Adds a filter that filters {@link Entity entities} that should not be targeted.
      */
