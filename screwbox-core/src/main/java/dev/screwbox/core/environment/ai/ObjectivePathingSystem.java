@@ -39,8 +39,8 @@ public class ObjectivePathingSystem implements EntitySystem {
         }
     }
 
-    private void updateObjective(Entity bot, ObjectivePathingComponent config, Environment environment) {
-        List<Candiate> candidates = identifyCandidates(bot, config, environment);
+    private void updateObjective(final Entity bot, final ObjectivePathingComponent config, final Environment environment) {
+        List<Candiate> candidates = fetchCandidates(bot, config, environment);
         Candiate bestCandidate = selectBestCandidate(candidates);
 
         if (bestCandidate == null) {
@@ -52,7 +52,7 @@ public class ObjectivePathingSystem implements EntitySystem {
         }
     }
 
-    private static Candiate selectBestCandidate(List<Candiate> candidates) {
+    private static Candiate selectBestCandidate(final List<Candiate> candidates) {
         Candiate bestCandidate = null;
         for (final var candidate : candidates) {
             if (bestCandidate == null || candidate.priority > bestCandidate.priority) {
@@ -64,7 +64,7 @@ public class ObjectivePathingSystem implements EntitySystem {
         return bestCandidate;
     }
 
-    private static List<Candiate> identifyCandidates(Entity bot, ObjectivePathingComponent config, Environment environment) {
+    private static List<Candiate> fetchCandidates(final Entity bot, final ObjectivePathingComponent config, final Environment environment) {
         boolean hasActiveObjective = isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
 
