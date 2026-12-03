@@ -65,24 +65,26 @@ public class ObjectivePathingSystem implements EntitySystem {
     }
 
     private static List<Candiate> fetchCandidates(final Entity bot, final ObjectivePathingComponent config, final Environment environment) {
-        boolean hasActiveObjective = isNull(config.activeObjective);
-        int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
+        final boolean hasActiveObjective = isNull(config.activeObjective);
+        final int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
 
         final List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
-            int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
-            var targets = environment.fetchAll(objective.target());
-            for (final var target : targets) {
-
+            final int randomBonus = calculateRandomBonus(config);
+            for (final var target : environment.fetchAll(objective.target())) {
                 if (objective.isMatch(bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
                     final double distance = target.position().distanceTo(bot.position());
                     final boolean isWithinCloseRange = distance < config.closeRangeRadius;
-                    final int priority = (isWithinCloseRange ? objective.closeRangePriority() : objective.longRangePriority()) + bonus + random;
+                    final int priority = (isWithinCloseRange ? objective.closeRangePriority() : objective.longRangePriority()) + bonus + randomBonus;
                     candidates.add(new Candiate(target, priority, distance, objective));
                 }
             }
         }
         return candidates;
+    }
+
+    private static int calculateRandomBonus(ObjectivePathingComponent config) {
+        return config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
     }
 }
