@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Creates dynamic rule based bot movement by constatnly reevaluating {@link Objective objectives} to determin
+ * Creates dynamic rule based bot movement by constantly reevaluating {@link Objective objectives} to determin
  * the next best {@link PathMovementComponent#targetId target}.
  *
  * @since 3.42.0
