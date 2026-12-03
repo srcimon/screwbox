@@ -12,8 +12,8 @@ import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
-import dev.screwbox.core.environment.ai.AiObjective;
-import dev.screwbox.core.environment.ai.AiObjectiveComponent;
+import dev.screwbox.core.environment.ai.Objective;
+import dev.screwbox.core.environment.ai.ObjectiveComponent;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
@@ -35,7 +35,7 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new AttackComponent())
             .add(new BotComponent(), bot -> bot.isDefensive = playerConfig.isDefensive())
-            .add(new AiObjectiveComponent(), config -> config.objectives = List.of(
+            .add(new ObjectiveComponent(), config -> config.objectives = List.of(
                 returnWithEnemeyFlagObjective(),
                 rescueAlliedFlagObjective(),
                 attackEnemyFlagCarrierObjective(),
@@ -45,8 +45,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
                 captureEnemyFlagObjective()));
     }
 
-    private static AiObjective attackEnemyFlagCarrierObjective() {
-        return AiObjective
+    private static Objective attackEnemyFlagCarrierObjective() {
+        return Objective
             .targetClasses(FlagCarrierComponent.class)
             .closeRangePriority(80)
             .longRangePriority(60)
@@ -55,8 +55,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId);
     }
 
-    private static AiObjective attackNearbyWoundedEnemies() {
-        return AiObjective
+    private static Objective attackNearbyWoundedEnemies() {
+        return Objective
             .targetClasses(PlayerComponent.class, HealthComponent.class)
             .closeRangePriority(20)
             .longRangePriority(0)
@@ -65,8 +65,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(PlayerComponent.class).teamId != bot.get(PlayerComponent.class).teamId);
     }
 
-    private static AiObjective returnWithEnemeyFlagObjective() {
-        return AiObjective
+    private static Objective returnWithEnemeyFlagObjective() {
+        return Objective
             .targetClasses(CaptureZoneComponent.class)
             .priority(100)
             .stickyness(30)
@@ -74,8 +74,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(CaptureZoneComponent.class).teamId == bot.get(PlayerComponent.class).teamId);
     }
 
-    private static AiObjective captureEnemyFlagObjective() {
-        return AiObjective
+    private static Objective captureEnemyFlagObjective() {
+        return Objective
             .targetClasses(FlagComponent.class)
             .closeRangePriority(50)
             .longRangePriority(10)
@@ -86,8 +86,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(FlagComponent.class).teamId != bot.get(PlayerComponent.class).teamId);
     }
 
-    private static AiObjective defendAlliedBaseObjective() {
-        return AiObjective
+    private static Objective defendAlliedBaseObjective() {
+        return Objective
             .targetClasses(DefenseSpotComponent.class)
             .priority(10)
             .stickyness(10)
@@ -96,8 +96,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(DefenseSpotComponent.class).occupantId == null || target.get(DefenseSpotComponent.class).occupantId == bot.forceId());
     }
 
-    private static AiObjective defendAlliedFlagCarriersObjective() {
-        return AiObjective
+    private static Objective defendAlliedFlagCarriersObjective() {
+        return Objective
             .targetClasses(FlagCarrierComponent.class)
             .closeRangePriority(80)
             .longRangePriority(60)
@@ -106,8 +106,8 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(PlayerComponent.class).teamId == bot.get(PlayerComponent.class).teamId);
     }
 
-    private static AiObjective rescueAlliedFlagObjective() {
-        return AiObjective
+    private static Objective rescueAlliedFlagObjective() {
+        return Objective
             .targetClasses(FlagComponent.class)
             .closeRangePriority(100)
             .longRangePriority(80)

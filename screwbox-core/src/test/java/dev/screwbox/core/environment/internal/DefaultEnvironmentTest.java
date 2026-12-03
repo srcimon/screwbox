@@ -7,6 +7,7 @@ import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.ai.BoidSystem;
+import dev.screwbox.core.environment.ai.ObjectiveSystem;
 import dev.screwbox.core.environment.ai.PathMovementSystem;
 import dev.screwbox.core.environment.ai.PatrolMovementSystem;
 import dev.screwbox.core.environment.ai.TargetLockSystem;
@@ -46,7 +47,6 @@ import dev.screwbox.core.test.TestSupport;
 import dev.screwbox.core.utils.Cache;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -378,11 +378,12 @@ class DefaultEnvironmentTest {
     void enableAi_addsLogicSystems() {
         environment.enableAi();
 
-        assertThat(environment.systems()).hasSize(5)
+        assertThat(environment.systems()).hasSize(6)
             .anyMatch(system -> system.getClass().equals(PathMovementSystem.class))
             .anyMatch(system -> system.getClass().equals(TargetMovementSystem.class))
             .anyMatch(system -> system.getClass().equals(TargetLockSystem.class))
             .anyMatch(system -> system.getClass().equals(BoidSystem.class))
+            .anyMatch(system -> system.getClass().equals(ObjectiveSystem.class))
             .anyMatch(system -> system.getClass().equals(PatrolMovementSystem.class));
     }
 
@@ -659,15 +660,16 @@ class DefaultEnvironmentTest {
     void enableAllFeatures_noSystemPresent_addsAllSystems() {
         environment.enableAllFeatures();
 
-        assertThat(environment.systems()).hasSize(66)
+        assertThat(environment.systems()).hasSize(67)
             .anyMatch(system -> system.getClass().equals(PhysicsSystem.class));
     }
-    @Disabled //TODO re-enable
+
     @Test
     void addSystemsFromPackage_packageContainsSystems_addsSystem() {
         environment.addSystemsFromPackage("dev.screwbox.core.environment.ai");
 
-        assertThat(environment.systems()).hasSize(6);
+        assertThat(environment.systems()).hasSize(7)
+            .anyMatch(system -> system.getClass().equals(ObjectiveSystem.class));
     }
 
     @Test

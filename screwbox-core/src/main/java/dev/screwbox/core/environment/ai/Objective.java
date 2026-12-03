@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiPredicate;
 
-public record AiObjective(
+public record Objective(
     Archetype target,
     int longRangePriority,
     int closeRangePriority,
@@ -27,27 +27,27 @@ public record AiObjective(
     }
 
     @SafeVarargs
-    public static AiObjective targetClasses(final Class<? extends Component>... targetClasses) {
-        return new AiObjective(Archetype.of(targetClasses), 0, 0, 0, new ArrayList<>());
+    public static Objective targetClasses(final Class<? extends Component>... targetClasses) {
+        return new Objective(Archetype.of(targetClasses), 0, 0, 0, new ArrayList<>());
     }
 
-    public AiObjective longRangePriority(int longRangePriority) {
-        return new AiObjective(target, longRangePriority, closeRangePriority, stickyness, filters);
+    public Objective longRangePriority(int longRangePriority) {
+        return new Objective(target, longRangePriority, closeRangePriority, stickyness, filters);
     }
 
-    public AiObjective closeRangePriority(int closeRangePriority) {
-        return new AiObjective(target, longRangePriority, closeRangePriority, stickyness, filters);
+    public Objective closeRangePriority(int closeRangePriority) {
+        return new Objective(target, longRangePriority, closeRangePriority, stickyness, filters);
     }
 
-    public AiObjective stickyness(int stickyness) {
-        return new AiObjective(target, longRangePriority, closeRangePriority, stickyness, filters);
+    public Objective stickyness(int stickyness) {
+        return new Objective(target, longRangePriority, closeRangePriority, stickyness, filters);
     }
 
-    public AiObjective priority(int priority) {
-        return new AiObjective(target, priority, priority, stickyness, filters);
+    public Objective priority(int priority) {
+        return new Objective(target, priority, priority, stickyness, filters);
     }
 
-    public AiObjective where(Filter filter) {
+    public Objective where(Filter filter) {
         filters.add(filter);
         return this;
     }

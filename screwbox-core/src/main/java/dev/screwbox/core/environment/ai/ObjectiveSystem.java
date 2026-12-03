@@ -12,19 +12,19 @@ import java.util.Objects;
 import java.util.Random;
 
 //TODO add to enabbleAi()
-public class AiObjectiveSystem implements EntitySystem {
+public class ObjectiveSystem implements EntitySystem {
 
-    private record Candiate(Entity target, int priority, double distance, AiObjective source) {
+    private record Candiate(Entity target, int priority, double distance, Objective source) {
 
     }
 
     private static final Random RANDOM = new Random();
-    private static final Archetype BOTS = Archetype.ofSpacial(AiObjectiveComponent.class);
+    private static final Archetype BOTS = Archetype.ofSpacial(ObjectiveComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var bot : engine.environment().fetchAll(BOTS)) {
-            final var config = bot.get(AiObjectiveComponent.class);
+            final var config = bot.get(ObjectiveComponent.class);
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
@@ -34,7 +34,7 @@ public class AiObjectiveSystem implements EntitySystem {
         }
     }
 
-    private void updateObjective(Entity bot, AiObjectiveComponent config, Environment environment) {
+    private void updateObjective(Entity bot, ObjectiveComponent config, Environment environment) {
         List<Candiate> candidates = identifyCandidates(bot, config, environment);
         Candiate bestCandidate = selectBestCandidate(candidates);
 
@@ -61,7 +61,7 @@ public class AiObjectiveSystem implements EntitySystem {
         return bestCandidate;
     }
 
-    private static List<Candiate> identifyCandidates(Entity bot, AiObjectiveComponent config, Environment environment) {
+    private static List<Candiate> identifyCandidates(Entity bot, ObjectiveComponent config, Environment environment) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
 
