@@ -56,9 +56,7 @@ public class ObjectivePathingSystem implements EntitySystem {
     private static Candiate selectBestCandidate(final List<Candiate> candidates) {
         Candiate bestCandidate = null;
         for (final var candidate : candidates) {
-            if (bestCandidate == null || candidate.priority > bestCandidate.priority) {
-                bestCandidate = candidate;
-            } else if (candidate.priority == bestCandidate.priority && candidate.distance < bestCandidate.distance) {
+            if (bestCandidate == null || candidate.priority > bestCandidate.priority || (candidate.priority == bestCandidate.priority && candidate.distance < bestCandidate.distance)) {
                 bestCandidate = candidate;
             }
         }
