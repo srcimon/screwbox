@@ -2,6 +2,7 @@ package dev.screwbox.core.environment;
 
 import dev.screwbox.core.environment.core.TransformComponent;
 import dev.screwbox.core.environment.rendering.ReflectionComponent;
+import dev.screwbox.core.utils.Validate;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -49,6 +50,7 @@ public class Archetype implements Serializable {
     }
 
     private Archetype(final Set<Class<? extends Component>> componentClasses) {
+        Validate.isFalse(componentClasses.isEmpty(), "component classes must not be empty");
         this.componentClasses = componentClasses;
         this.hash = calculateHash(componentClasses);
     }

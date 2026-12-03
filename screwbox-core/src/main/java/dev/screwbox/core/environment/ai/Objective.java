@@ -10,6 +10,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiPredicate;
 
+/**
+ * Will be evaluated when deciding where to set the next movement goal.
+ *
+ * @param target             target archetype that will be searched for
+ * @param longRangePriority  priority of the objective when target entity is out of {@link ObjectivePathingComponent#closeRangeRadius close range}
+ * @param closeRangePriority priority of the objective when target entity is within {@link ObjectivePathingComponent#closeRangeRadius close range}
+ * @param stickyness         bonus for the {@link ObjectivePathingComponent#activeObjective} when deciding what to do next
+ * @param filters            filters {@link Entity entities} of the target archetyped that should be ignored
+ * @since 4.42.0
+ */
 public record Objective(
     Archetype target,
     int longRangePriority,
