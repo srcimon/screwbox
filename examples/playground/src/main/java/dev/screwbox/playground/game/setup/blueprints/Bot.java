@@ -13,7 +13,7 @@ import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
 import dev.screwbox.core.environment.ai.Objective;
-import dev.screwbox.core.environment.ai.ObjectiveComponent;
+import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
@@ -35,7 +35,7 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new AttackComponent())
             .add(new BotComponent(), bot -> bot.isDefensive = playerConfig.isDefensive())
-            .add(new ObjectiveComponent(), config -> config.objectives = List.of(
+            .add(new ObjectivePathingComponent(), config -> config.objectives = List.of(
                 returnWithEnemeyFlagObjective(),
                 rescueAlliedFlagObjective(),
                 attackEnemyFlagCarrierObjective(),

@@ -2,7 +2,7 @@ package dev.screwbox.core.environment.internal;
 
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ai.BoidSystem;
-import dev.screwbox.core.environment.ai.ObjectiveSystem;
+import dev.screwbox.core.environment.ai.ObjectivePathingSystem;
 import dev.screwbox.core.environment.ai.PathMovementSystem;
 import dev.screwbox.core.environment.ai.PatrolMovementSystem;
 import dev.screwbox.core.environment.ai.TargetLockSystem;
@@ -57,7 +57,7 @@ public enum Feature {
         new PathMovementSystem(),
         new TargetLockSystem(),
         new BoidSystem(),
-        new ObjectiveSystem(),
+        new ObjectivePathingSystem(),
         new TargetMovementSystem()
     ),
 

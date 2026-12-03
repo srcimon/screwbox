@@ -4,11 +4,11 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ai.PathMovementComponent;
-import dev.screwbox.core.environment.ai.ObjectiveComponent;
+import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
 
 public class BotTargetDebugSystem implements EntitySystem {
 
-    private static final Archetype BOTS = Archetype.ofSpacial(PathMovementComponent.class, ObjectiveComponent.class);
+    private static final Archetype BOTS = Archetype.ofSpacial(PathMovementComponent.class, ObjectivePathingComponent.class);
 
     @Override
     public void update(Engine engine) {

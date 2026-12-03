@@ -11,20 +11,24 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-//TODO add to enabbleAi()
-public class ObjectiveSystem implements EntitySystem {
+/**
+ * Processes all {@link Entity entities} with an {@link ObjectivePathingComponent} and a {@link PathMovementComponent}.
+ *
+ * @since 4.42.0
+ */
+public class ObjectivePathingSystem implements EntitySystem {
 
-    private record Candiate(Entity target, int priority, double distance, Objective source) {
+    private record Candiate(Entity target, int priority, double distance, Objective objective) {
 
     }
 
     private static final Random RANDOM = new Random();
-    private static final Archetype BOTS = Archetype.ofSpacial(ObjectiveComponent.class);
+    private static final Archetype BOTS = Archetype.ofSpacial(ObjectivePathingComponent.class, PathMovementComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var bot : engine.environment().fetchAll(BOTS)) {
-            final var config = bot.get(ObjectiveComponent.class);
+            final var config = bot.get(ObjectivePathingComponent.class);
             final var target = bot.get(PathMovementComponent.class).targetId;
             final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
@@ -34,7 +38,7 @@ public class ObjectiveSystem implements EntitySystem {
         }
     }
 
-    private void updateObjective(Entity bot, ObjectiveComponent config, Environment environment) {
+    private void updateObjective(Entity bot, ObjectivePathingComponent config, Environment environment) {
         List<Candiate> candidates = identifyCandidates(bot, config, environment);
         Candiate bestCandidate = selectBestCandidate(candidates);
 
@@ -42,7 +46,7 @@ public class ObjectiveSystem implements EntitySystem {
             config.activeObjective = null;
             bot.get(PathMovementComponent.class).targetId = null;
         } else {
-            config.activeObjective = bestCandidate.source;
+            config.activeObjective = bestCandidate.objective;
             bot.get(PathMovementComponent.class).targetId = bestCandidate.target.forceId();
         }
     }
@@ -61,7 +65,7 @@ public class ObjectiveSystem implements EntitySystem {
         return bestCandidate;
     }
 
-    private static List<Candiate> identifyCandidates(Entity bot, ObjectiveComponent config, Environment environment) {
+    private static List<Candiate> identifyCandidates(Entity bot, ObjectivePathingComponent config, Environment environment) {
         boolean hasActiveObjective = Objects.isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
 
@@ -71,7 +75,7 @@ public class ObjectiveSystem implements EntitySystem {
             var targets = environment.fetchAll(objective.target());
             for (final var target : targets) {
 
-                if (objective.isMatch( bot, target)) {
+                if (objective.isMatch(bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
                     double distance = target.position().distanceTo(bot.position());
                     boolean isWithinCloseRange = distance < config.closeRangeRadius;

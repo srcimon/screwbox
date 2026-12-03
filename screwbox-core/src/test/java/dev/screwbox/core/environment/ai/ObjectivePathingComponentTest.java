@@ -8,11 +8,11 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class ObjectiveComponentTest {
+class ObjectivePathingComponentTest {
 
     @Test
     void testSerializationRoundtrip() {
-        var component = new ObjectiveComponent();
+        var component = new ObjectivePathingComponent();
         Objective objective = Objective.targetClasses(TransformComponent.class)
             .where((bot, target) -> bot.position().distanceTo(target.position()) < 10);
 

@@ -7,7 +7,7 @@ import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.ai.BoidSystem;
-import dev.screwbox.core.environment.ai.ObjectiveSystem;
+import dev.screwbox.core.environment.ai.ObjectivePathingSystem;
 import dev.screwbox.core.environment.ai.PathMovementSystem;
 import dev.screwbox.core.environment.ai.PatrolMovementSystem;
 import dev.screwbox.core.environment.ai.TargetLockSystem;
@@ -383,7 +383,7 @@ class DefaultEnvironmentTest {
             .anyMatch(system -> system.getClass().equals(TargetMovementSystem.class))
             .anyMatch(system -> system.getClass().equals(TargetLockSystem.class))
             .anyMatch(system -> system.getClass().equals(BoidSystem.class))
-            .anyMatch(system -> system.getClass().equals(ObjectiveSystem.class))
+            .anyMatch(system -> system.getClass().equals(ObjectivePathingSystem.class))
             .anyMatch(system -> system.getClass().equals(PatrolMovementSystem.class));
     }
 
@@ -669,7 +669,7 @@ class DefaultEnvironmentTest {
         environment.addSystemsFromPackage("dev.screwbox.core.environment.ai");
 
         assertThat(environment.systems()).hasSize(7)
-            .anyMatch(system -> system.getClass().equals(ObjectiveSystem.class));
+            .anyMatch(system -> system.getClass().equals(ObjectivePathingSystem.class));
     }
 
     @Test

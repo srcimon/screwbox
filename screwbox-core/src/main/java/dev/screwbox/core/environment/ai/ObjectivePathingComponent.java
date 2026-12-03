@@ -10,7 +10,7 @@ import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ObjectiveComponent implements Component {
+public class ObjectivePathingComponent implements Component {
 
     @Serial
     private static final long serialVersionUID = 1L;
