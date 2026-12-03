@@ -57,4 +57,31 @@ class ObjectivePathingSystemTest {
         assertThat(objectivePathingComponent.activeObjective).isNull();
         assertThat(pathMovement.targetId).isNull();
     }
+
+    @Test
+    void update_twoMatchingObjectives_usesThePrioritizedOneToTheNearestTarget(DefaultEnvironment environment) {
+        final var objectivePathingComponent = new ObjectivePathingComponent();
+        final var pathMovement = new PathMovementComponent(100, 100);
+        Objective primaryObjective = Objective.targetClasses(PhysicsComponent.class).priority(100);
+        Objective secondaryObjective = Objective.targetClasses(PhysicsComponent.class).priority(50);
+
+        objectivePathingComponent.objectives = List.of(primaryObjective, secondaryObjective);
+        environment
+            .addEntity(new Entity(1).name("target")
+                .bounds($$(10, 20, 16, 16))
+                .add(new PhysicsComponent()))
+            .addEntity(new Entity(2).name("further away target")
+                .bounds($$(1000, 20, 16, 16))
+                .add(new PhysicsComponent()))
+            .addEntity(new Entity(3).name("seeker")
+                .bounds($$(10, 20, 16, 16))
+                .add(pathMovement)
+                .add(objectivePathingComponent))
+            .addSystem(new ObjectivePathingSystem());
+
+        environment.update();
+
+        assertThat(objectivePathingComponent.activeObjective).isEqualTo(primaryObjective);
+        assertThat(pathMovement.targetId).isEqualTo(1);
+    }
 }
