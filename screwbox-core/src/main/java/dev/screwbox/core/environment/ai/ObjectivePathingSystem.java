@@ -8,8 +8,9 @@ import dev.screwbox.core.environment.Environment;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
+
+import static java.util.Objects.isNull;
 
 /**
  * Processes all {@link Entity entities} with an {@link ObjectivePathingComponent} and a {@link PathMovementComponent}.
@@ -30,7 +31,7 @@ public class ObjectivePathingSystem implements EntitySystem {
         for (final var bot : engine.environment().fetchAll(BOTS)) {
             final var config = bot.get(ObjectivePathingComponent.class);
             final var target = bot.get(PathMovementComponent.class).targetId;
-            final boolean isMissingTarget = target == null || !engine.environment().hasId(target);
+            final boolean isMissingTarget = isNull(target) || !engine.environment().hasId(target);
             if (isMissingTarget || config.scheduler.isTick(engine.loop().time()) ||
                 (config.activeObjective != null && !config.activeObjective.isMatch(bot, engine.environment().fetchById(bot.get(PathMovementComponent.class).targetId)))) {
                 updateObjective(bot, config, engine.environment());
@@ -66,10 +67,10 @@ public class ObjectivePathingSystem implements EntitySystem {
     }
 
     private static List<Candiate> identifyCandidates(Entity bot, ObjectivePathingComponent config, Environment environment) {
-        boolean hasActiveObjective = Objects.isNull(config.activeObjective);
+        boolean hasActiveObjective = isNull(config.activeObjective);
         int stickynessBonus = hasActiveObjective ? 0 : config.activeObjective.stickyness();
 
-        List<Candiate> candidates = new ArrayList<>();
+        final List<Candiate> candidates = new ArrayList<>();
         for (final var objective : config.objectives) {
             int random = config.priorityRandomness == 0 ? 0 : RANDOM.nextInt(-config.priorityRandomness, config.priorityRandomness);
             var targets = environment.fetchAll(objective.target());
@@ -77,9 +78,10 @@ public class ObjectivePathingSystem implements EntitySystem {
 
                 if (objective.isMatch(bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
-                    double distance = target.position().distanceTo(bot.position());
-                    boolean isWithinCloseRange = distance < config.closeRangeRadius;
-                    candidates.add(new Candiate(target, (isWithinCloseRange ? objective.closeRangePriority() : objective.longRangePriority()) + bonus + random, distance, objective));
+                    final double distance = target.position().distanceTo(bot.position());
+                    final boolean isWithinCloseRange = distance < config.closeRangeRadius;
+                    final int priority = (isWithinCloseRange ? objective.closeRangePriority() : objective.longRangePriority()) + bonus + random;
+                    candidates.add(new Candiate(target, priority, distance, objective));
                 }
             }
         }
