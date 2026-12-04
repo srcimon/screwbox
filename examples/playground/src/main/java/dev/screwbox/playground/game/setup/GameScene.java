@@ -45,7 +45,6 @@ public record GameScene(GameConfig gameConfig) implements Scene {
     @Override
     public void populate(Environment environment) {
         final var map = Map.fromJson(gameConfig.map());
-        //TODO validate number of homebases
 
         environment
             .enableAllFeatures()
@@ -53,10 +52,8 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .addSystemsFromPackage("dev.screwbox.playground.game")
 
             .importSource(source(map)
-                .make(new MapConfig()))
-
-            .importSource(indexedSources(map.objects(), GameObject::name)
-                .assign("team", new Team(gameConfig)));
+                .make(new MapConfig())
+                .makeComplex(new Teams(gameConfig)));
 
         SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, map);
 

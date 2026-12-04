@@ -11,6 +11,9 @@ public class RespawnArea implements Blueprint<GameObject> {
     public Entity assembleFrom(GameObject object) {
         return new Entity(object.id())
             .bounds(object.bounds())
-            .add(new RespawnAreaComponent(), config -> config.team = object.properties().getInt("team-id"));
+            .add(new RespawnAreaComponent(), config -> {
+                config.team = object.properties().getInt("team-id");
+                config.order = object.layer().order();
+            });
     }
 }

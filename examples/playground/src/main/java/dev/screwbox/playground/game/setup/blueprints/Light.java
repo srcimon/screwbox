@@ -10,9 +10,8 @@ import dev.screwbox.tiled.GameObject;
 public class Light implements Blueprint<GameObject> {
     @Override
     public Entity assembleFrom(GameObject object) {
-        final Color color = object.properties().tryGetColor("color").orElse(Color.BLACK);
         final int radius = object.properties().getInt("radius");
-
+        final Color color = object.properties().tryGetColor("team-color").orElse(object.properties().tryGetColor("color").orElse(Color.BLACK));
         return new Entity()
             .bounds(object.bounds())
             .add(new PointLightComponent(radius, color))
