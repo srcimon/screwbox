@@ -82,7 +82,7 @@ public record Objective(
     /**
      * Sets the name of the {@link Objective}.
      */
-    public Objective name(String name) {
+    public Objective name(final String name) {//TODO make this the static constructor
         return new Objective(target, longRangePriority, closeRangePriority, stickyness, name, filters);
     }
 

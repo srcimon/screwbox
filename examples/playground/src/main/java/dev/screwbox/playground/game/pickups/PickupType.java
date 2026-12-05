@@ -6,6 +6,7 @@ import dev.screwbox.playground.game.teams.health.HealthComponent;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+//TODO make record(condition, effect, sound, onPickupEffect, onRespawnEffect)
 public enum PickupType {
 
     HEALTH(

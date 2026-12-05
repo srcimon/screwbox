@@ -326,8 +326,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1192,
-                 "y":199
+                 "x":1066,
+                 "y":256
                 }, 
                 {
                  "height":0,
@@ -562,6 +562,63 @@
                  "width":0,
                  "x":1224,
                  "y":217
+                }, 
+                {
+                 "height":0,
+                 "id":85,
+                 "name":"defense-spot",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"team",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1059,
+                 "y":410
+                }, 
+                {
+                 "height":0,
+                 "id":86,
+                 "name":"defense-spot",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"team",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1120,
+                 "y":302
+                }, 
+                {
+                 "height":0,
+                 "id":87,
+                 "name":"defense-spot",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"team",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1117,
+                 "y":351
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -570,7 +627,7 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":85,
+ "nextobjectid":92,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",

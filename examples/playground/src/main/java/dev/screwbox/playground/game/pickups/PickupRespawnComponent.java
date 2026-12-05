@@ -8,5 +8,5 @@ import dev.screwbox.core.environment.Entity;
 public class PickupRespawnComponent implements Component {
 
     public Entity entity;
-    public Time respawnTime;
+    public Time activationTime;
 }

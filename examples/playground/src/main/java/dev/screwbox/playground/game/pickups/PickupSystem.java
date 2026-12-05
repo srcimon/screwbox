@@ -6,6 +6,8 @@ import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
+import java.util.List;
+
 //TODO generalize this into shippable feature
 public class PickupSystem implements EntitySystem {
 
@@ -19,27 +21,31 @@ public class PickupSystem implements EntitySystem {
 
         for (final var respawn : engine.environment().fetchAll(RESPAWNS)) {
             final var config = respawn.get(PickupRespawnComponent.class);
-            if (config.respawnTime.isAfter(engine.loop().time())) {
+            if (config.activationTime.isBefore(engine.loop().time())) {
                 engine.environment()
                     .addEntity(config.entity)
                     .remove(respawn);
             }
         }
         for (final var pickup : engine.environment().fetchAll(PICKUPS)) {
-            for (final var player : players) {
-                if (player.intersects(pickup)) {
-                    final var config = pickup.get(PickupComponent.class);
-                    if (config.type.canBePickedUpBy(player)) {
-                        config.type.getPickedUpBy(player);
-                        engine.environment()
-                            .addEntity(new Entity().add(new PickupRespawnComponent(), respawn -> {
-                                respawn.entity = pickup;
-                                respawn.respawnTime = config.respawnDuration.addTo(engine.loop().time());
-                            }))
-                            .remove(pickup);
-                    }
-                    //TODO break loop so no other player can pickup in same frame
+            processPickup(engine, pickup, players);
+        }
+    }
+
+    private static void processPickup(Engine engine, Entity pickup, List<Entity> players) {
+        for (final var player : players) {
+            if (player.intersects(pickup)) {
+                final var config = pickup.get(PickupComponent.class);
+                if (config.type.canBePickedUpBy(player)) {
+                    config.type.getPickedUpBy(player);
+                    engine.environment()
+                        .addEntity(new Entity().add(new PickupRespawnComponent(), respawn -> {
+                            respawn.entity = pickup;
+                            respawn.activationTime = config.respawnDuration.addTo(engine.loop().time());
+                        }))
+                        .remove(pickup);
                 }
+                return;
             }
         }
     }
