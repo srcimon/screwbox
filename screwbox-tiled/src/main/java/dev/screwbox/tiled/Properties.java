@@ -130,6 +130,14 @@ public class Properties {
         return tryGetColor(name).orElseThrow(() -> missingProperty(name));
     }
 
+    //TODO refine
+    //TODO tryGetEnum
+    public <T extends Enum<T>> T getEnum(final String name, final Class<T> type) {
+        Validate.isTrue(type.isEnum(), "%s must be an enum".formatted(type.getSimpleName()));
+        return Enum.valueOf(type, getString(name).toUpperCase());
+    }
+
+
     private Optional<Property> tryGet(final String name) {
         return propertyList.stream()
             .filter(property -> name.equals(property.name()))
