@@ -34,7 +34,7 @@ public class ObjectivePathingComponent implements Component {
     /**
      * {@link Scheduler} that triggers the reevaluation of the {@link PathMovementComponent#targetId target}.
      */
-    public Scheduler scheduler = Scheduler.ofMillis(100);
+    public Scheduler scheduler = Scheduler.ofMillis(50);
 
     /**
      * Radius that marks the border between {@link Objective#closeRangePriority()} and {@link Objective#longRangePriority()}.

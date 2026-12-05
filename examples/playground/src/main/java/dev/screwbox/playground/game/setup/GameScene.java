@@ -89,12 +89,12 @@ public class GameScene implements Scene {
             .setSmokeBlur(3)
             .setSmokeScale(4);
 
-        final var objectLayerOrder = map.layerWithName("objects")
+        final var objectLayerOrder = map.layerWithName("smoke")
             .map(Layer::order)
-            .orElseThrow();
+            .orElse(0);
 
         engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
             .opacity(Percent.of(0.75))
-            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder - 1)));
+            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder)));
     }
 }

@@ -252,6 +252,17 @@
         }, 
         {
          "draworder":"topdown",
+         "id":11,
+         "name":"smoke",
+         "objects":[],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
          "id":2,
          "name":"objects",
          "objects":[
@@ -746,7 +757,7 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":11,
+ "nextlayerid":12,
  "nextobjectid":101,
  "orientation":"orthogonal",
  "renderorder":"right-down",
