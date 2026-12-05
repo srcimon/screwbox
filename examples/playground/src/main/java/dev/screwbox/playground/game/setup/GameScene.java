@@ -91,7 +91,7 @@ public class GameScene implements Scene {
 
         final var objectLayerOrder = map.layerWithName("objects")
             .map(Layer::order)
-            .orElse(0);
+            .orElseThrow();
 
         engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
             .opacity(Percent.of(0.75))
