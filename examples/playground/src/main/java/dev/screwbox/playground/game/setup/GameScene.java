@@ -5,46 +5,35 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
+import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.playground.game.setup.blueprints.*;
 import dev.screwbox.tiled.GameObject;
+import dev.screwbox.tiled.Layer;
 import dev.screwbox.tiled.Map;
 import dev.screwbox.tiled.Tile;
 
+import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
 import static dev.screwbox.core.environment.importing.ImportCondition.allOf;
 import static dev.screwbox.core.environment.importing.ImportCondition.index;
 import static dev.screwbox.core.environment.importing.ImportOptions.indexedSources;
 import static dev.screwbox.core.environment.importing.ImportOptions.source;
 import static dev.screwbox.playground.game.setup.SyntheticProperties.hasSyntheticProperties;
 
-public record GameScene(GameConfig gameConfig) implements Scene {
+public class GameScene implements Scene {
 
-    @Override
-    public void onEnter(Engine engine) {
-        engine.graphics().camera().setZoom(4);
-        engine.graphics().light().setAmbientLight(Percent.of(0.2));
-        engine.audio().configuration().setSoundRange(128);
+    private final GameConfig gameConfig;
+    private Map map;
 
-        engine.ui()
-            .setNotificationSound(null)
-            .setNotificationTimeout(Duration.ofSeconds(3))
-            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
-
-        engine.graphics().configuration()
-            .setIndirectLightIntensity(Percent.quarter())
-            .setMaxLightBounces(1)
-            .setIndirectLightRaySpacing(4)
-            .setLightmapBlur(4)
-            .setLightQuality(Percent.of(0.4))
-            .setLightBounceLengthLoss(Percent.of(0.8))
-            .setIndirectLightDiameter(6);
+    public GameScene(GameConfig gameConfig) {
+        this.gameConfig = gameConfig;
     }
 
     @Override
     public void populate(Environment environment) {
-        final var map = Map.fromJson(gameConfig.map());
+        map = Map.fromJson(gameConfig.map());
 
         environment
             .enableAllFeatures()
@@ -77,4 +66,35 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             );
     }
 
+    @Override
+    public void onEnter(Engine engine) {
+        engine.graphics().camera().setZoom(4);
+        engine.graphics().light().setAmbientLight(Percent.of(0.2));
+        engine.audio().configuration().setSoundRange(128);
+        engine.loop().unlockFps();
+        engine.ui()
+            .setNotificationSound(null)
+            .setNotificationTimeout(Duration.ofSeconds(3))
+            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
+
+        engine.graphics().configuration()
+            .setIndirectLightIntensity(Percent.quarter())
+            .setMaxLightBounces(1)
+            .setIndirectLightRaySpacing(4)
+            .setLightmapBlur(4)
+            .setLightQuality(Percent.quarter())
+            .setLightBounceLengthLoss(Percent.of(0.8))
+            .setIndirectLightDiameter(6)
+            .setSmokeCellSize(3)
+            .setSmokeBlur(3)
+            .setSmokeScale(4);
+
+        final var objectLayerOrder = map.layerWithName("objects")
+            .map(Layer::order)
+            .orElse(0);
+
+        engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
+            .opacity(Percent.of(0.75))
+            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder - 1)));
+    }
 }
