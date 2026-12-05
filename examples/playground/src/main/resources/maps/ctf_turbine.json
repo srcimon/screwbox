@@ -524,6 +524,44 @@
                  "width":0,
                  "x":1389,
                  "y":169
+                }, 
+                {
+                 "height":0,
+                 "id":83,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"health"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1224,
+                 "y":239
+                }, 
+                {
+                 "height":0,
+                 "id":84,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"health"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1224,
+                 "y":217
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -532,7 +570,7 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":83,
+ "nextobjectid":85,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",
