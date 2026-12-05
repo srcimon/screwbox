@@ -75,7 +75,7 @@ public class GameScene implements Scene {
         engine.ui()
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
-            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
+            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));//TODO move map as asset into gameconfig
 
         engine.graphics().configuration()
             .setIndirectLightIntensity(Percent.quarter())
