@@ -1,6 +1,7 @@
 package dev.screwbox.playground.game.setup.blueprints;
 
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.Duration;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.Blueprint;
@@ -26,7 +27,10 @@ public class Pickup implements Blueprint<GameObject> {
         return new Entity(object.id()).name("pickup (%s)".formatted(type))
             .bounds(Bounds.atPosition(object.position(), 16, 16))
             .add(new PointLightComponent(40, Color.DARK_RED.opacity(0.5)))
-            .add(new PickupComponent(), pickup -> pickup.type = type)
+            .add(new PickupComponent(), pickup -> {
+                pickup.type = type;
+                pickup.respawnDuration = Duration.ofSeconds(5);//TODO longer!
+            })
             .add(new GlowComponent(20, Color.RED.opacity(0.3)))
             .add(new RenderComponent(SPRITE, object.layer().order()));
     }
