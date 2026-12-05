@@ -10,6 +10,7 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.playground.game.pickups.PickupComponent;
+import dev.screwbox.playground.game.pickups.PickupType;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Tileset;
 
@@ -20,7 +21,7 @@ public class Pickup implements Blueprint<GameObject> {
     //TODO handle pickup types
     @Override
     public Entity assembleFrom(GameObject object) {
-        final var type = object.properties().getEnum("type", PickupComponent.Type.class);
+        final var type = object.properties().getEnum("type", PickupType.class);
 
         return new Entity(object.id()).name("pickup (%s)".formatted(type))
             .bounds(Bounds.atPosition(object.position(), 16, 16))
