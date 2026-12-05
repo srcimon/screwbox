@@ -1,6 +1,7 @@
 package dev.screwbox.playground.game.pickups;
 
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.audio.SoundBundle;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
@@ -8,7 +9,7 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 
 import java.util.List;
 
-//TODO generalize this into shippable feature
+//TODO generalize respawning into shippable feature
 public class PickupSystem implements EntitySystem {
 
     private static final Archetype PICKUPS = Archetype.ofSpacial(PickupComponent.class);
@@ -38,6 +39,7 @@ public class PickupSystem implements EntitySystem {
                 final var config = pickup.get(PickupComponent.class);
                 if (config.type.canBePickedUpBy(player)) {
                     config.type.getPickedUpBy(player);
+                    engine.audio().playSound(SoundBundle.PLING);
                     engine.environment()
                         .addEntity(new Entity().add(new PickupRespawnComponent(), respawn -> {
                             respawn.entity = pickup;

@@ -19,7 +19,6 @@ public class Pickup implements Blueprint<GameObject> {
 
     private static final Asset<Sprite> SPRITE = Tileset.spriteAssetFromJson("tilesets/pickups.json", "health");
 
-    //TODO handle pickup types
     @Override
     public Entity assembleFrom(GameObject object) {
         final var type = object.properties().getEnum("type", PickupType.class);

@@ -619,6 +619,82 @@
                  "width":0,
                  "x":1117,
                  "y":351
+                }, 
+                {
+                 "height":0,
+                 "id":92,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"health"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1050,
+                 "y":229
+                }, 
+                {
+                 "height":0,
+                 "id":93,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"health"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1124,
+                 "y":232
+                }, 
+                {
+                 "height":0,
+                 "id":94,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"health"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1077,
+                 "y":228
+                }, 
+                {
+                 "height":0,
+                 "id":95,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"health"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1101,
+                 "y":228
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -627,7 +703,7 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":92,
+ "nextobjectid":96,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",

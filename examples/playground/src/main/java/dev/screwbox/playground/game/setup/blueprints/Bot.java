@@ -49,11 +49,11 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
 
     private static Objective fetchNearbyPickups() {
         return Objective.targetClasses(PickupComponent.class)
-            .name("fetch nearby pickups")
+            .name("fetch nearby valuable pickups")
             .closeRangePriority(70)
             .longRangePriority(0)
             .stickyness(5)
-            .where((bot, target) -> target.get(PickupComponent.class).type.canBePickedUpBy(bot));
+            .where((bot, target) -> target.get(PickupComponent.class).type.isValueableFor(bot));
 
     }
     private static Objective attackEnemyFlagCarrierObjective() {
