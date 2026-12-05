@@ -29,7 +29,7 @@ public class Pickup implements Blueprint<GameObject> {
             .add(new PointLightComponent(40, Color.DARK_RED.opacity(0.5)))
             .add(new PickupComponent(), pickup -> {
                 pickup.type = type;
-                pickup.respawnDuration = Duration.ofSeconds(30);
+                pickup.respawnDuration = Duration.ofSeconds(15);
             })
             .add(new GlowComponent(20, Color.RED.opacity(0.3)))
             .add(new RenderComponent(SPRITE, object.layer().order()));

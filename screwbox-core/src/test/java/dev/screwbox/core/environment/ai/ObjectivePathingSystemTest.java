@@ -20,7 +20,8 @@ class ObjectivePathingSystemTest {
     void update_onlyOneObjective_fetchesEntityByObjective(DefaultEnvironment environment) {
         final var objectivePathingComponent = new ObjectivePathingComponent();
         final var pathMovement = new PathMovementComponent(100, 100);
-        Objective objective = Objective.targetClasses(PhysicsComponent.class);
+        Objective objective = Objective.name("demo objective")
+            .targeting(PhysicsComponent.class);
 
         objectivePathingComponent.objectives = List.of(objective);
         environment
@@ -43,7 +44,7 @@ class ObjectivePathingSystemTest {
     void update_noTarget_doesNotChangeTarget(DefaultEnvironment environment) {
         final var objectivePathingComponent = new ObjectivePathingComponent();
         final var pathMovement = new PathMovementComponent(100, 100);
-        Objective objective = Objective.targetClasses(PhysicsComponent.class);
+        Objective objective = Objective.targeting(PhysicsComponent.class);
 
         objectivePathingComponent.objectives = List.of(objective);
         environment
@@ -63,8 +64,8 @@ class ObjectivePathingSystemTest {
     void update_twoMatchingObjectives_usesThePrioritizedOneToTheNearestTarget(DefaultEnvironment environment) {
         final var objectivePathingComponent = new ObjectivePathingComponent();
         final var pathMovement = new PathMovementComponent(100, 100);
-        Objective primaryObjective = Objective.targetClasses(PhysicsComponent.class).priority(100);
-        Objective secondaryObjective = Objective.targetClasses(PhysicsComponent.class).priority(50);
+        Objective primaryObjective = Objective.targeting(PhysicsComponent.class).priority(100);
+        Objective secondaryObjective = Objective.targeting(PhysicsComponent.class).priority(50);
 
         objectivePathingComponent.objectives = List.of(primaryObjective, secondaryObjective);
         environment
@@ -91,10 +92,10 @@ class ObjectivePathingSystemTest {
         final var objectivePathingComponent = new ObjectivePathingComponent();
         final var pathMovement = new PathMovementComponent(100, 100);
 
-        Objective primaryObjective = Objective.targetClasses(RenderComponent.class)
+        Objective primaryObjective = Objective.targeting(RenderComponent.class)
             .priority(100);
 
-        Objective secondaryObjective = Objective.targetClasses(PhysicsComponent.class)
+        Objective secondaryObjective = Objective.targeting(PhysicsComponent.class)
             .priority(50)
             .where((bot, target) -> bot.position().distanceTo(target.position()) > 5000.0);
 
@@ -122,8 +123,8 @@ class ObjectivePathingSystemTest {
     void update_hasAlreadyFoundObjective_prioritizesActiveObjective(DefaultEnvironment environment) {
         final var objectivePathingComponent = new ObjectivePathingComponent();
         final var pathMovement = new PathMovementComponent(100, 100);
-        Objective primaryObjective = Objective.targetClasses(PhysicsComponent.class).priority(50);
-        Objective secondaryObjective = Objective.targetClasses(PhysicsComponent.class).priority(10).stickyness(100);
+        Objective primaryObjective = Objective.targeting(PhysicsComponent.class).priority(50);
+        Objective secondaryObjective = Objective.targeting(PhysicsComponent.class).priority(10).stickyness(100);
 
         objectivePathingComponent.objectives = List.of(primaryObjective, secondaryObjective);
         objectivePathingComponent.activeObjective = secondaryObjective;
