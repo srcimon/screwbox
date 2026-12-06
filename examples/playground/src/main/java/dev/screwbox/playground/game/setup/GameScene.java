@@ -5,14 +5,16 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
+import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
 import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.playground.game.setup.blueprints.*;
 import dev.screwbox.tiled.GameObject;
-import dev.screwbox.tiled.Map;
+import dev.screwbox.tiled.Layer;
 import dev.screwbox.tiled.Tile;
 
+import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
 import static dev.screwbox.core.environment.importing.ImportCondition.allOf;
 import static dev.screwbox.core.environment.importing.ImportCondition.index;
 import static dev.screwbox.core.environment.importing.ImportOptions.indexedSources;
@@ -37,28 +39,37 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
             .setLightmapBlur(4)
-            .setLightQuality(Percent.of(0.4))
+            .setLightQuality(Percent.quarter())
             .setLightBounceLengthLoss(Percent.of(0.8))
-            .setIndirectLightDiameter(6);
+            .setIndirectLightDiameter(6)
+            .setSmokeCellSize(3)
+            .setSmokeBlur(3)
+            .setSmokeScale(4);
+
+        final var objectLayerOrder = gameConfig.map().layerWithName("smoke")
+            .map(Layer::order)
+            .orElse(0);
+
+        engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
+            .opacity(Percent.of(0.75))
+            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder)));
     }
 
     @Override
     public void populate(Environment environment) {
-        final var map = Map.fromJson(gameConfig.map());
-
         environment
             .enableAllFeatures()
             .addSystem(new LogFpsSystem())
             .addSystemsFromPackage("dev.screwbox.playground.game")
 
-            .importSource(source(map)
+            .importSource(source(gameConfig.map())
                 .make(new MapConfig())
                 .makeComplex(new Teams(gameConfig)));
 
-        SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, map);
+        SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, gameConfig.map());
 
         environment
-            .importSource(indexedSources(map.tiles(), Tile::type)
+            .importSource(indexedSources(gameConfig.map().tiles(), Tile::type)
                 .assign("floor", new Floor())
                 .assign("wall-base", new WallBase())
                 .assign("wall-mid", new WallMid())
@@ -67,7 +78,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign("wall-top-edge", new WallTopEdgeBase())
                 .assign("decor", new Decor())
             )
-            .importSource(indexedSources(map.objects(), GameObject::name)
+            .importSource(indexedSources(gameConfig.map().objects(), GameObject::name)
                 .assign(allOf(index("respawn-area"), hasSyntheticProperties()), new RespawnArea())
                 .assign(allOf(index("defense-spot"), hasSyntheticProperties()), new DefenseSpot())
                 .assign(allOf(index("flag"), hasSyntheticProperties()), new Flag())
@@ -76,5 +87,4 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign(index("pickup"), new Pickup())
             );
     }
-
 }

@@ -37,6 +37,16 @@ public class Properties {
     }
 
     /**
+     * Returns an enum value from property with specified name.
+     *
+     * @since 4.42.0
+     */
+    public <T extends Enum<?>> T getEnum(final String name, final Class<T> enumClazz) {
+        return tryGetEnum(name, enumClazz)
+            .orElseThrow(() -> new IllegalArgumentException("could not get enum property '%s' of enum '%s'".formatted(name, enumClazz.getSimpleName())));
+    }
+
+    /**
      * Try to get a string value with specified name.
      */
     public Optional<String> tryGetString(final String name) {

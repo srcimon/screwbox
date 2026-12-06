@@ -1,0 +1,10 @@
+package dev.screwbox.playground.game.pickups;
+
+import dev.screwbox.core.Duration;
+import dev.screwbox.core.environment.Component;
+
+public class PickupComponent implements Component {
+
+    public PickupType type;
+    public Duration respawnDuration;
+}

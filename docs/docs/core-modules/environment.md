@@ -130,8 +130,8 @@ can make use of the dedicated import API.
 This API allows mapping and conversion of any data to entities using blueprints.
 
 ``` java
-// loading a map from the Tiled editor
-Map map = Map.fromJson("my-map.json");
+// loading a mapAsset from the Tiled editor
+Map map = Map.fromJson("my-mapAsset.json");
    
 engine.environment().importSource(indexedSources(map.objects(), GameObject::name)
     // inline entity creation for each game object with name 'player'

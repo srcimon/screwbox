@@ -34,6 +34,18 @@ class PropertiesTest {
     }
 
     @Test
+    void getEnum_propertyFoundAndNameMatches_returnsValue() {
+        assertThat(properties.getEnum("border", Borders.class)).isEqualTo(Borders.TOP);
+    }
+
+    @Test
+    void getEnum_notFound_throwsException() {
+        assertThatThrownBy(() -> properties.getEnum("border-unknown", Borders.class))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("could not get enum property 'border-unknown' of enum 'Borders'");
+    }
+
+    @Test
     void tryGetEnum_propertyFoundAndNameMatches_returnsValue() {
         assertThat(properties.tryGetEnum("border", Borders.class)).contains(Borders.TOP);
     }
