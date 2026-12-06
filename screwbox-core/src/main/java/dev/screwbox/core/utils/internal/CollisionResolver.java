@@ -1,6 +1,5 @@
 package dev.screwbox.core.utils.internal;
 
-import com.sun.jdi.VoidValue;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.utils.MathUtil;
 
@@ -26,25 +25,25 @@ public final class CollisionResolver {
         final var entityBounds = check.physicsBounds();
 
         final boolean colliderBelowPhysics = abs(colliderBounds.maxY() - entityBounds.minY()) < abs(
-                colliderBounds.minY() - entityBounds.maxY());
+            colliderBounds.minY() - entityBounds.maxY());
 
         final double deltaY = colliderBelowPhysics
-                ? colliderBounds.maxY() - entityBounds.minY()
-                : colliderBounds.minY() - entityBounds.maxY();
+            ? colliderBounds.maxY() - entityBounds.minY()
+            : colliderBounds.minY() - entityBounds.maxY();
 
         final boolean colliderLeftOfPhysics = abs(colliderBounds.maxX() - entityBounds.minX()) < abs(
-                colliderBounds.minX() - entityBounds.maxX());
+            colliderBounds.minX() - entityBounds.maxX());
 
         final double deltaX = colliderLeftOfPhysics
-                ? colliderBounds.maxX() - entityBounds.minX()
-                : colliderBounds.minX() - entityBounds.maxX();
+            ? colliderBounds.maxX() - entityBounds.minX()
+            : colliderBounds.minX() - entityBounds.maxX();
 
         return abs(deltaY) < abs(deltaX)
-                ? Vector.y(deltaY)
-                : Vector.x(deltaX);
+            ? Vector.y(deltaY)
+            : Vector.x(deltaX);
     }
 
-    private static void reactOnHorizontalCollision(final CollisionCheck pair, final Vector correction, final  double delta) {
+    private static void reactOnHorizontalCollision(final CollisionCheck pair, final Vector correction, final double delta) {
         final var physicsBodyComponent = pair.physicsBodyComponent();
         final var colliderComponent = pair.colliderComponent();
         // prevents getting stuck when going off a cliff
@@ -52,23 +51,21 @@ public final class CollisionResolver {
             return;
         }
 
-        System.out.println(pair.overlapY());
-       if(pair.overlapY() > 0 && pair.overlapY() < 18) {
-           pair.getPhysics().moveBy(Vector.y(delta*100));
-       }
-          else  if(pair.overlapY() < 0 && pair.overlapY() > -18) {
-               pair.getPhysics().moveBy(Vector.y(-delta*100));
-           } else{
+        //TODO avoid multiple resolve witch results in jittering
+        if (pair.overlapY() > 0 && pair.overlapY() < 14) {
+            pair.getPhysics().moveBy(Vector.y(delta * 100));
+        } else if (pair.overlapY() < 0 && pair.overlapY() > -14) {
+            pair.getPhysics().moveBy(Vector.y(-delta * 100));
+        }
         physicsBodyComponent.velocity = physicsBodyComponent.velocity.replaceX(
-               physicsBodyComponent.velocity.x() * -1 * colliderComponent.bounce.value());
-       }
+            physicsBodyComponent.velocity.x() * -1 * colliderComponent.bounce.value());
     }
 
     private static void reactOnVerticalCollision(final CollisionCheck pair, final double updateFactor) {
         final var physicsBodyComponent = pair.physicsBodyComponent();
         final var colliderComponent = pair.colliderComponent();
         final Vector updatedVelocity = physicsBodyComponent.velocity.replaceY(
-                physicsBodyComponent.velocity.y() * -1 * colliderComponent.bounce.value());
+            physicsBodyComponent.velocity.y() * -1 * colliderComponent.bounce.value());
 
         final double absX = abs(updatedVelocity.x());
         final double friction = Math.min(absX, colliderComponent.friction * updateFactor);
