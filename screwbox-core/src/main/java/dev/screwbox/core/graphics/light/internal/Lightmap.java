@@ -1,8 +1,6 @@
 package dev.screwbox.core.graphics.light.internal;
 
-import dev.screwbox.core.Duration;
 import dev.screwbox.core.Percent;
-import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ScreenBounds;
@@ -161,10 +159,6 @@ final class Lightmap {
     }
 
     private void applyBackdropOccludersClip(final Offset lightPosition, final Rectangle2D.Double lightArea, final Area clip) {
-        if(backdropOccluders.isEmpty()) {
-            graphics.setClip(lightArea);
-            return;
-        }
         final var clipArea = new Area(lightArea);
         removeShadowAreasFromClip(lightPosition, lightArea, clipArea);
         addOccluderAreasToClip(lightArea, clipArea);
@@ -172,7 +166,6 @@ final class Lightmap {
             clipArea.intersect(clip);
         }
         graphics.setClip(clipArea);
-
     }
 
     private void addOccluderAreasToClip(final Rectangle2D.Double lightArea, final Area clipArea) {
