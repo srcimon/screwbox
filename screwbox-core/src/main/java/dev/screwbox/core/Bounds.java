@@ -444,23 +444,27 @@ public final class Bounds implements Serializable {
     public Optional<Bounds> tryMerge(final Bounds other) {
         final boolean sameVerticalLevel = other.height() == height() && other.maxY() == maxY();
         if (sameVerticalLevel) {
-            final boolean horizontallyNextToEachOther = other.maxX() == minX() || other.minX() == maxX();
-            if (horizontallyNextToEachOther) {
+            final boolean horizontallyTouchingOrOverlapping = other.maxX() >= minX() && other.minX() <= maxX();
+            if (horizontallyTouchingOrOverlapping) {
+                final double mergedMinX = Math.min(minX(), other.minX());
+                final double mergedMaxX = Math.max(maxX(), other.maxX());
                 return Optional.of(Bounds.atOrigin(
-                    Math.min(minX(), other.minX()),
+                    mergedMinX,
                     other.minY(),
-                    width() + other.width(),
+                    mergedMaxX - mergedMinX,
                     other.height()));
             }
         } else {
-            final boolean verticallyNextToEachOther = other.maxY() == minY() || other.minY() == maxY();
             final boolean sameHorizontalLevel = other.width() == width() && other.maxX() == maxX();
-            if (sameHorizontalLevel && verticallyNextToEachOther) {
+            final boolean verticallyTouchingOrOverlapping = other.maxY() >= minY() && other.minY() <= maxY();
+            if (sameHorizontalLevel && verticallyTouchingOrOverlapping) {
+                final double mergedMinY = Math.min(minY(), other.minY());
+                final double mergedMaxY = Math.max(maxY(), other.maxY());
                 return Optional.of(Bounds.atOrigin(
                     other.minX(),
-                    Math.min(minY(), other.minY()),
+                    mergedMinY,
                     other.width(),
-                    height() + other.height()));
+                    mergedMaxY - mergedMinY));
             }
         }
         return Optional.empty();

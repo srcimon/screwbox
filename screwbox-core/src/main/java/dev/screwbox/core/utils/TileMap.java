@@ -328,16 +328,19 @@ public final class TileMap<T> implements HasBounds {
 
     private void squashVerticallyAlignedBlocks() {
         final List<Block<T>> survivorBlocks = new ArrayList<>();
+
         while (!blocks.isEmpty()) {
-            final Block<T> current = blocks.getFirst();
+            final Block<T> current = blocks.removeFirst();
 
-            tryMerge(current).ifPresentOrElse(combined -> {
-                blocks.add(new Block<>(ListUtil.combine(current.tiles(), combined.tiles())));
-                blocks.remove(combined);
-            }, () -> survivorBlocks.add(current));
-            blocks.remove(current);
-
+            tryMerge(current).ifPresentOrElse(
+                partner -> {
+                    blocks.remove(partner);
+                    blocks.add(new Block<>(ListUtil.combine(current.tiles(), partner.tiles())));
+                },
+                () -> survivorBlocks.add(current)
+            );
         }
+
         blocks.addAll(survivorBlocks);
     }
 

@@ -28,7 +28,10 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new HumanComponent(playerConfig.humanPlayerId()))
             .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
-            .add(new CameraLeadComponent())
+            .add(new CameraLeadComponent(), config-> {
+                config.xModifier = 0.5;
+                config.yModifier = 0.5;
+            })
             .add(new CameraTargetComponent(playerConfig.humanPlayerId(), 2));
     }
 }
