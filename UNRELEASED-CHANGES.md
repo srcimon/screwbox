@@ -13,6 +13,7 @@
 
 - Merging `Bounds` handles overlapping `Bounds`
 - Baking no longer results in overlapping entities
+- Removed jitter around orthographic walls when moving the camera
 
 ### 🧽 Cleanup & refactoring
 

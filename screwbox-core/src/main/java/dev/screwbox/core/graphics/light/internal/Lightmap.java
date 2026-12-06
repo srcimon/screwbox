@@ -284,11 +284,12 @@ final class Lightmap {
     }
 
     private void renderOrthographicWall(final ScreenBounds orthographicWall) {
+        // clear smaller area to avoid jittering around area
         graphics.clearRect(
-            orthographicWall.x() / scale,
-            orthographicWall.y() / scale,
-            orthographicWall.width() / scale,
-            orthographicWall.height() / scale);
+            Math.floorDiv(orthographicWall.x(), scale),
+            Math.floorDiv(orthographicWall.y(), scale),
+            Math.floorDiv(orthographicWall.width(), scale),
+            Math.floorDiv(orthographicWall.height(), scale));
 
         final var clip = new Area(boundsToRectangle(orthographicWall));
 
