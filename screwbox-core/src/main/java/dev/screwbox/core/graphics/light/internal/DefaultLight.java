@@ -13,7 +13,6 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Viewport;
 import dev.screwbox.core.graphics.internal.ImageOperations;
 import dev.screwbox.core.graphics.internal.ViewportManager;
-import dev.screwbox.core.graphics.internal.filter.ExpandImageFilter;
 import dev.screwbox.core.graphics.light.LensFlareBundle;
 import dev.screwbox.core.graphics.light.Light;
 import dev.screwbox.core.graphics.light.ShadowOptions;
@@ -67,10 +66,10 @@ public class DefaultLight implements Light, Updatable {
 
     private void updatePostFilter() {
         postFilter = configuration.lightmapBlur() == 0
-            ? new ExpandImageFilter(1) // overdraw is needed to avoid issue with rotating screen
+            ? bufferedImage -> bufferedImage
             : bufferedImage -> {
             ImageOperations.blurImage(bufferedImage, configuration.lightmapBlur());
-            return new ExpandImageFilter(1).apply(bufferedImage);
+            return bufferedImage;
         };
     }
 
@@ -219,11 +218,9 @@ public class DefaultLight implements Light, Updatable {
         renderInProgress = true;
         if (configuration.isLightEnabled()) {
             for (final var lightRenderer : renderers) {
-                // Avoid flickering by overdraw at last by one pixel
                 if (!ambientLight.isMax()) {
-                    final var overlap = -lightRenderer.scale();
                     final var light = lightRenderer.renderLight();
-                    lightRenderer.canvas().drawSprite(light, Offset.at(overlap, overlap), scaled(lightRenderer.scale())
+                    lightRenderer.canvas().drawSprite(light, Offset.origin(), scaled(lightRenderer.scale())
                         .opacity(ambientLight.invert())
                         .ignoreOverlayShader());
                 }

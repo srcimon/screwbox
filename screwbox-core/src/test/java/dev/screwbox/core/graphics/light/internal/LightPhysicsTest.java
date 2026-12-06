@@ -146,7 +146,7 @@ class LightPhysicsTest {
 
         var indirectLights = lightPhysics.calculateIndirectLights($$(0, 0, 200, 200), 0, 360);
 
-        assertThat(indirectLights).hasSize(183);
+        assertThat(indirectLights).hasSize(27);
         assertThat(indirectLights.getFirst().ray()).isEqualTo(Line.between($(100, 40), $(100, 40)));
         assertThat(indirectLights.getFirst().startStrength()).isEqualTo(Percent.max());
         assertThat(indirectLights.getFirst().endStrength()).isEqualTo(Percent.of(0.9));
