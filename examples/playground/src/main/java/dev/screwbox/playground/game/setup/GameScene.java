@@ -12,7 +12,6 @@ import dev.screwbox.playground.game.map.MapConfig;
 import dev.screwbox.playground.game.setup.blueprints.*;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Layer;
-import dev.screwbox.tiled.Map;
 import dev.screwbox.tiled.Tile;
 
 import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
@@ -22,49 +21,7 @@ import static dev.screwbox.core.environment.importing.ImportOptions.indexedSourc
 import static dev.screwbox.core.environment.importing.ImportOptions.source;
 import static dev.screwbox.playground.game.setup.SyntheticProperties.hasSyntheticProperties;
 
-public class GameScene implements Scene {
-
-    private final GameConfig gameConfig;
-    private Map map;
-
-    public GameScene(GameConfig gameConfig) {
-        this.gameConfig = gameConfig;
-    }
-
-    @Override
-    public void populate(Environment environment) {
-        map = Map.fromJson(gameConfig.map());
-
-        environment
-            .enableAllFeatures()
-            .addSystem(new LogFpsSystem())
-            .addSystemsFromPackage("dev.screwbox.playground.game")
-
-            .importSource(source(map)
-                .make(new MapConfig())
-                .makeComplex(new Teams(gameConfig)));
-
-        SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, map);
-
-        environment
-            .importSource(indexedSources(map.tiles(), Tile::type)
-                .assign("floor", new Floor())
-                .assign("wall-base", new WallBase())
-                .assign("wall-mid", new WallMid())
-                .assign("wall-top", new WallTop())
-                .assign("wall-top-edge", new WallTopEdge())
-                .assign("wall-top-edge", new WallTopEdgeBase())
-                .assign("decor", new Decor())
-            )
-            .importSource(indexedSources(map.objects(), GameObject::name)
-                .assign(allOf(index("respawn-area"), hasSyntheticProperties()), new RespawnArea())
-                .assign(allOf(index("defense-spot"), hasSyntheticProperties()), new DefenseSpot())
-                .assign(allOf(index("flag"), hasSyntheticProperties()), new Flag())
-                .assign(allOf(index("flag"), hasSyntheticProperties()), new CaptureZone())
-                .assign("light", new Light())
-                .assign(index("pickup"), new Pickup())
-            );
-    }
+public record GameScene(GameConfig gameConfig) implements Scene {
 
     @Override
     public void onEnter(Engine engine) {
@@ -75,7 +32,7 @@ public class GameScene implements Scene {
         engine.ui()
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
-            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));//TODO move map as asset into gameconfig
+            .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
 
         engine.graphics().configuration()
             .setIndirectLightIntensity(Percent.quarter())
@@ -89,12 +46,45 @@ public class GameScene implements Scene {
             .setSmokeBlur(3)
             .setSmokeScale(4);
 
-        final var objectLayerOrder = map.layerWithName("smoke")
+        final var objectLayerOrder = gameConfig.map().layerWithName("smoke")
             .map(Layer::order)
             .orElse(0);
 
         engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
             .opacity(Percent.of(0.75))
             .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder)));
+    }
+
+    @Override
+    public void populate(Environment environment) {
+        environment
+            .enableAllFeatures()
+            .addSystem(new LogFpsSystem())
+            .addSystemsFromPackage("dev.screwbox.playground.game")
+
+            .importSource(source(gameConfig.map())
+                .make(new MapConfig())
+                .makeComplex(new Teams(gameConfig)));
+
+        SyntheticProperties.enrichMapPropertiesWithTeamInfos(environment, gameConfig.map());
+
+        environment
+            .importSource(indexedSources(gameConfig.map().tiles(), Tile::type)
+                .assign("floor", new Floor())
+                .assign("wall-base", new WallBase())
+                .assign("wall-mid", new WallMid())
+                .assign("wall-top", new WallTop())
+                .assign("wall-top-edge", new WallTopEdge())
+                .assign("wall-top-edge", new WallTopEdgeBase())
+                .assign("decor", new Decor())
+            )
+            .importSource(indexedSources(gameConfig.map().objects(), GameObject::name)
+                .assign(allOf(index("respawn-area"), hasSyntheticProperties()), new RespawnArea())
+                .assign(allOf(index("defense-spot"), hasSyntheticProperties()), new DefenseSpot())
+                .assign(allOf(index("flag"), hasSyntheticProperties()), new Flag())
+                .assign(allOf(index("flag"), hasSyntheticProperties()), new CaptureZone())
+                .assign("light", new Light())
+                .assign(index("pickup"), new Pickup())
+            );
     }
 }
