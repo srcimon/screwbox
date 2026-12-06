@@ -76,7 +76,6 @@ final class Lightmap {
         ImageOperations.applyHighPerformanceRenderingHints(this.graphics);
         this.graphics.setBackground(FADE_TO_COLOR);
         final double value = configuration.lightFalloff().invert().value();
-        //TODO configuration.indirectLightDiameter()
         this.indirectLightSourceStroke = new BasicStroke(configuration.indirectLightDiameter() / scale, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
         final float falloffValue = (float) Math.clamp(value, 0.1f, 0.99f);
         this.fractions = new float[]{falloffValue, 1f};
@@ -155,7 +154,6 @@ final class Lightmap {
             pointLight.radius * 2.0);
 
         applyBackdropOccludersClip(pointLight.position, lightArea, clip);
-
         applyOpacityConfig(pointLight.color());
         graphics.setPaint(radialPaint(pointLight.position(), pointLight.radius(), pointLight.color()));
         graphics.fillPolygon(pointLight.area);
