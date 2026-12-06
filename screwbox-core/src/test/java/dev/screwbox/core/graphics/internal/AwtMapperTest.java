@@ -5,7 +5,7 @@ import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Offset;
 import org.junit.jupiter.api.Test;
 
-import java.awt.geom.GeneralPath;
+import java.awt.geom.Path2D;
 import java.awt.geom.PathIterator;
 import java.util.List;
 
@@ -40,7 +40,7 @@ class AwtMapperTest {
 
     @Test
     void toPath_validPoint_createsPath() {
-        GeneralPath path = AwtMapper.toPath(List.of(Offset.at(10, 2), Offset.at(19, 2), Offset.at(21, 3)));
+        Path2D.Float path = AwtMapper.toPath(List.of(Offset.at(10, 2), Offset.at(19, 2), Offset.at(21, 3)));
 
         PathIterator iterator = path.getPathIterator(null);
         float[] coords = new float[6];
@@ -78,7 +78,7 @@ class AwtMapperTest {
 
     @Test
     void toSplinePath_closed_createsPath() {
-        GeneralPath path = AwtMapper.toSplinePath(List.of(Offset.at(10, 2), Offset.at(19, 2), Offset.at(10, 2)));
+        Path2D.Float path = AwtMapper.toSplinePath(List.of(Offset.at(10, 2), Offset.at(19, 2), Offset.at(10, 2)));
 
         PathIterator iterator = path.getPathIterator(null);
         float[] coords = new float[6];
@@ -117,7 +117,7 @@ class AwtMapperTest {
 
     @Test
     void toSplinePath_open_createsPath() {
-        GeneralPath path = AwtMapper.toSplinePath(List.of(Offset.at(10, 2), Offset.at(19, 2), Offset.at(50, 20)));
+        Path2D.Float path = AwtMapper.toSplinePath(List.of(Offset.at(10, 2), Offset.at(19, 2), Offset.at(50, 20)));
 
         PathIterator iterator = path.getPathIterator(null);
         float[] coords = new float[6];

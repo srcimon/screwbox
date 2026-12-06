@@ -173,7 +173,7 @@ final class Lightmap {
             if (!occluder.options.isAffectOccluder() && occluder.box.intersects(lightArea)) {
                 final var occluderArea = occluder.options.isRounded()
                     ? AwtMapper.toSplinePath(toOffsets(occluder.occluderArea))
-                    : new GeneralPath(occluder.occluderArea);
+                    : occluder.occluderArea;
                 clipArea.add(new Area(occluderArea));
             }
         }

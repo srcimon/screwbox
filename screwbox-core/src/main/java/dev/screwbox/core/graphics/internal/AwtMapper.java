@@ -6,6 +6,7 @@ import dev.screwbox.core.graphics.options.SystemTextDrawOptions;
 
 import java.awt.*;
 import java.awt.geom.GeneralPath;
+import java.awt.geom.Path2D;
 import java.util.List;
 
 public final class AwtMapper {
@@ -25,7 +26,7 @@ public final class AwtMapper {
         return new Font(options.fontName(), realValue, options.size());
     }
 
-    public static GeneralPath toPath(final List<Offset> nodes) {
+    public static Path2D.Float toPath(final List<Offset> nodes) {
         final var path = new GeneralPath();
         final Offset firstNode = nodes.getFirst();
         path.moveTo(firstNode.x(), firstNode.y());
@@ -35,7 +36,7 @@ public final class AwtMapper {
         return path;
     }
 
-    public static GeneralPath toSplinePath(final List<Offset> nodes) {
+    public static Path2D.Float toSplinePath(final List<Offset> nodes) {
         final var path = new GeneralPath();
         final Offset firstNode = nodes.getFirst();
         final boolean isCircular = nodes.getFirst().equals(nodes.getLast());
