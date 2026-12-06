@@ -2,6 +2,7 @@ package dev.screwbox.core.graphics.light.internal;
 
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.graphics.Color;
+import dev.screwbox.core.graphics.GraphicsConfiguration;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ScreenBounds;
 import dev.screwbox.core.graphics.Size;
@@ -39,7 +40,7 @@ final class Lightmap {
 
     }
 
-    public record IndirectLightSource(ScreenBounds box, List<LightRay> rays, float rayWidth) {
+    public record IndirectLightSource(ScreenBounds box, List<LightRay> rays) {
 
     }
 
@@ -60,12 +61,13 @@ final class Lightmap {
     private final List<ScreenBounds> orthographicWalls = new ArrayList<>();
     private final List<BackdropOccluder> backdropOccluders = new ArrayList<>();
     private final List<IndirectLightSource> indirectLightSources = new ArrayList<>();
+    private final BasicStroke indirectLightSourceStroke;
 
     public void addIndirectLightSource(final IndirectLightSource indirectLightSource) {
         this.indirectLightSources.add(indirectLightSource);
     }
 
-    public Lightmap(final Size size, final int scale, final Percent lightFalloff) {
+    public Lightmap(final Size size, final int scale, final GraphicsConfiguration configuration) {
         this.image = ImageOperations.createImage(
             Math.max(1, size.width() / scale),
             Math.max(1, size.height() / scale));
@@ -73,7 +75,8 @@ final class Lightmap {
         this.graphics = image.createGraphics();
         ImageOperations.applyHighPerformanceRenderingHints(this.graphics);
         this.graphics.setBackground(FADE_TO_COLOR);
-        final double value = lightFalloff.invert().value();
+        final double value = configuration.lightFalloff().invert().value();
+        this.indirectLightSourceStroke = new BasicStroke(configuration.indirectLightDiameter() / scale, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
         final float falloffValue = (float) Math.clamp(value, 0.1f, 0.99f);
         this.fractions = new float[]{falloffValue, 1f};
     }
@@ -151,7 +154,6 @@ final class Lightmap {
             pointLight.radius * 2.0);
 
         applyBackdropOccludersClip(pointLight.position, lightArea, clip);
-
         applyOpacityConfig(pointLight.color());
         graphics.setPaint(radialPaint(pointLight.position(), pointLight.radius(), pointLight.color()));
         graphics.fillPolygon(pointLight.area);
@@ -173,7 +175,7 @@ final class Lightmap {
             if (!occluder.options.isAffectOccluder() && occluder.box.intersects(lightArea)) {
                 final var occluderArea = occluder.options.isRounded()
                     ? AwtMapper.toSplinePath(toOffsets(occluder.occluderArea))
-                    : new GeneralPath(occluder.occluderArea);
+                    : occluder.occluderArea;
                 clipArea.add(new Area(occluderArea));
             }
         }
@@ -232,7 +234,7 @@ final class Lightmap {
     private void renderIndirectLightSource(final IndirectLightSource indirectLightSource) {
         graphics.setComposite(LIGHTMAP_BLEND_COMPOSITE);
 
-        graphics.setStroke(new BasicStroke(indirectLightSource.rayWidth() / scale, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        graphics.setStroke(indirectLightSourceStroke);
         applyBackdropOccludersClip(indirectLightSource.box.center(), boundsToRectangle(indirectLightSource.box()), null);
 
         for (final var ray : indirectLightSource.rays) {

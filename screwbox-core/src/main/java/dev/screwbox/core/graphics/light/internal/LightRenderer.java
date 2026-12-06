@@ -2,9 +2,11 @@ package dev.screwbox.core.graphics.light.internal;
 
 import dev.screwbox.core.Angle;
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.Duration;
 import dev.screwbox.core.Line;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.Polygon;
+import dev.screwbox.core.Time;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Canvas;
@@ -109,7 +111,7 @@ class LightRenderer {
                 final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
                 rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
             }
-            lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays, configuration.indirectLightDiameter()));
+            lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
         }
     }
 

@@ -26,6 +26,7 @@ import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.GeneralPath;
+import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
@@ -402,7 +403,7 @@ public class DefaultRenderer implements Renderer {
         return translatedNodes;
     }
 
-    private static GeneralPath createPolygonPath(final List<Offset> nodes, final PolygonDrawOptions.Smoothing smoothing) {
+    private static Path2D.Float createPolygonPath(final List<Offset> nodes, final PolygonDrawOptions.Smoothing smoothing) {
         return switch (smoothing) {
             case NONE -> AwtMapper.toPath(nodes);
             case SPLINE -> AwtMapper.toSplinePath(nodes);
