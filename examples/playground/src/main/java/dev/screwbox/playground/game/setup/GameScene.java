@@ -46,13 +46,13 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setSmokeBlur(3)
             .setSmokeScale(4);
 
-        final var objectLayerOrder = gameConfig.map().layerWithName("smoke")
+        final var smokeOrder = gameConfig.map().layerWithName("smoke")
             .map(Layer::order)
             .orElse(0);
 
         engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
             .opacity(Percent.of(0.85))
-            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder)));
+            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(smokeOrder)));
     }
 
     @Override
