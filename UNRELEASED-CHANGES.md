@@ -7,7 +7,6 @@
 - Retrieve all properties from a Tiles `Map`
 - New color constant `DARK_RED`
 - Get enum value from `Properties`
-- Improved point light rendering performance when not backdrop occluders are present
 
 ### 🪛 Bug Fixes
 
