@@ -5,7 +5,6 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
-import dev.screwbox.core.graphics.smoke.Smoke;
 import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
@@ -52,7 +51,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .orElse(0);
 
         engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
-            .opacity(Percent.of(0.75))
+            .opacity(Percent.of(0.85))
             .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(objectLayerOrder)));
     }
 
@@ -85,7 +84,6 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign(allOf(index("flag"), hasSyntheticProperties()), new Flag())
                 .assign(allOf(index("flag"), hasSyntheticProperties()), new CaptureZone())
                 .assign("light", new Light())
-                .assign("smoke-source", new SmokeSource())
                 .assign(index("pickup"), new Pickup())
             );
     }

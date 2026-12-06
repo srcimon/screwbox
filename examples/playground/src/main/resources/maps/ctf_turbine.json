@@ -753,32 +753,6 @@
                 }, 
                 {
                  "height":0,
-                 "id":101,
-                 "name":"smoke-source",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1207,
-                 "y":329
-                }, 
-                {
-                 "height":0,
-                 "id":102,
-                 "name":"smoke-source",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1208,
-                 "y":279
-                }, 
-                {
-                 "height":0,
                  "id":104,
                  "name":"light",
                  "opacity":1,
