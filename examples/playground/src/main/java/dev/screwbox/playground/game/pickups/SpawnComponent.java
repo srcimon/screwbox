@@ -4,7 +4,6 @@ import dev.screwbox.core.Time;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.environment.Entity;
 
-//TODO use for player respawn?
 public class SpawnComponent implements Component {
 
     public Entity entity;

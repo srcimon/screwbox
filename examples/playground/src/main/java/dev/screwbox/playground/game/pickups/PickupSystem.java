@@ -9,7 +9,6 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 
 import java.util.List;
 
-//TODO generalize respawning into shippable feature
 public class PickupSystem implements EntitySystem {
 
     private static final Archetype PICKUPS = Archetype.ofSpacial(PickupComponent.class);
