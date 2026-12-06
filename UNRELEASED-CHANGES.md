@@ -6,6 +6,7 @@
 - Use tile type / class for matching tiles
 - Retrieve all properties from a Tiles `Map`
 - New color constant `DARK_RED`
+- Get enum value from `Properties`
 
 ### 🪛 Bug Fixes
 
