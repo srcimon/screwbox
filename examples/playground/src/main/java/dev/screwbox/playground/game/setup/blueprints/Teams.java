@@ -33,11 +33,14 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                         final var bluprint = isNull(playerConfig.humanPlayerId()) ? new Bot() : new Human();
                         var player = bluprint.assembleFrom(playerConfig, idPool);
 
-                        player.add(new PlayerComponent(), config -> {
+                        player
+                            .add(new PlayerComponent(), config -> {
                                 config.teamId = teamId;
                                 config.name = playerConfig.name();
                             })
-                            .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config -> config.isSortOrthographic = true);
+                            .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config
+                                -> config.isSortOrthographic = true);
+
                         teamInfo.deadPlayers.add(player);
                     }
 
