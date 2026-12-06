@@ -27,7 +27,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
     public void onEnter(Engine engine) {
         engine.graphics().camera().setZoom(4);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
-        engine.audio().configuration().setSoundRange(128);
+        engine.audio().configuration().setSoundRange(196);
 
         engine.ui()
             .setNotificationSound(null)
