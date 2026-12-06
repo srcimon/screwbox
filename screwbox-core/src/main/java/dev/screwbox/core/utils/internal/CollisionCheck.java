@@ -86,4 +86,14 @@ public final class CollisionCheck implements Comparable<CollisionCheck> {
     public void movePhysics(final Vector movement) {
         physics.moveBy(movement);
     }
+
+    public double overlapY() {
+        return colliderBounds.position().y() < physicsBounds().position().y()
+            ? colliderBounds.maxY() - physicsBounds().minY()
+            : colliderBounds.minY() - physicsBounds().maxY();
+    }
+
+    public Entity getPhysics() {
+        return physics;
+    }
 }
