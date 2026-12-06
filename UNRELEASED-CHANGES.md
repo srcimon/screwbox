@@ -11,7 +11,8 @@
 
 ### 🪛 Bug Fixes
 
-- ...
+- Merging `Bounds` handles overlapping `Bounds`
+- Baking no longer results in overlapping entities
 
 ### 🧽 Cleanup & refactoring
 

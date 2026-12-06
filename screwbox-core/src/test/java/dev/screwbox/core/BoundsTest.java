@@ -390,6 +390,26 @@ class BoundsTest {
     }
 
     @Test
+    void tryMerge_horizontallyOverlapping_returnsCombined() {
+        Bounds wall = Bounds.atOrigin(0, 0, 10, 10);
+        Bounds door = Bounds.atOrigin(5, 0, 10, 10);
+
+        Optional<Bounds> result = wall.tryMerge(door);
+
+        assertThat(result).isEqualTo(Optional.of(Bounds.atOrigin(0, 0, 15, 10)));
+    }
+
+    @Test
+    void tryMerge_verticallyOverlapping_returnsCombined() {
+        Bounds wall = Bounds.atOrigin(0, 5, 10, 10);
+        Bounds door = Bounds.atOrigin(0, 0, 10, 10);
+
+        Optional<Bounds> result = wall.tryMerge(door);
+
+        assertThat(result).isEqualTo(Optional.of(Bounds.atOrigin(0, 0, 10, 15)));
+    }
+
+    @Test
     void tryMerge_alignedWithSameHeight_returnsCombined() {
         Bounds wall = Bounds.atOrigin(0, 0, 10, 10);
         Bounds door = Bounds.atOrigin(10, 0, 20, 10);
