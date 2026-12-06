@@ -88,6 +88,10 @@
         {
          "id":25,
          "type":"floor"
+        }, 
+        {
+         "id":26,
+         "type":"floor"
         }],
  "tilewidth":16,
  "type":"tileset",

@@ -5,6 +5,7 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
+import dev.screwbox.core.graphics.smoke.Smoke;
 import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
@@ -84,6 +85,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign(allOf(index("flag"), hasSyntheticProperties()), new Flag())
                 .assign(allOf(index("flag"), hasSyntheticProperties()), new CaptureZone())
                 .assign("light", new Light())
+                .assign("smoke-source", new SmokeSource())
                 .assign(index("pickup"), new Pickup())
             );
     }
