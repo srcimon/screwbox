@@ -166,7 +166,6 @@ class LightRenderer {
         if (isVisible(lightBox)) {
             final var options = RectangleDrawOptions.fading(color).curveRadius(viewport.toCanvas(radius));
             postDrawingTasks.add(() -> canvas().drawRectangle(viewport.toCanvas(lightBox), options));
-
             viewport.visibleArea().intersection(bounds).ifPresent(intersection -> {
                 if (configuration.isLensFlareEnabled() && nonNull(lensFlare)) {
                     postDrawingTasks.add(() -> lensFlare.render(intersection, radius, color, viewport));
