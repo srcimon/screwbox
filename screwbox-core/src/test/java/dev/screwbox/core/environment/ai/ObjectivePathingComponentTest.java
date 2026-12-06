@@ -13,7 +13,7 @@ class ObjectivePathingComponentTest {
     @Test
     void testSerializationRoundtrip() {
         var component = new ObjectivePathingComponent();
-        Objective objective = Objective.name("demo objective")
+        Objective objective = Objective.targetClasses(TransformComponent.class)
             .where((bot, target) -> bot.position().distanceTo(target.position()) < 10);
 
         component.objectives = List.of(objective);

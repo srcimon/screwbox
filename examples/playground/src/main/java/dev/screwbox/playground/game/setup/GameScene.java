@@ -28,7 +28,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         engine.graphics().camera().setZoom(4);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(128);
-        engine.loop().unlockFps();
+
         engine.ui()
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
