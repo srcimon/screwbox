@@ -255,7 +255,7 @@ public class DefaultLight implements Light, Updatable {
     }
 
     private LightRenderer createLightRender(final Viewport viewport) {
-        final var lightmap = new Lightmap(viewport.canvas().size(), scale, configuration.lightFalloff());
+        final var lightmap = new Lightmap(viewport.canvas().size(), scale, configuration);
         return new LightRenderer(lightPhysics, executor, viewport, configuration, lightmap, postFilter);
     }
 

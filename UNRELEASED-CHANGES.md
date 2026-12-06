@@ -7,6 +7,7 @@
 - Retrieve all properties from a Tiles `Map`
 - New color constant `DARK_RED`
 - Get enum value from `Properties`
+- Slightly improved light rendering performance
 
 ### 🪛 Bug Fixes
 

@@ -109,7 +109,7 @@ class LightRenderer {
                 final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
                 rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
             }
-            lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays, configuration.indirectLightDiameter()));
+            lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
         }
     }
 
