@@ -164,9 +164,6 @@ public class LightPhysics {
             final double rayLength = isNull(bounce) ? raycast.length() : raycast.start().distanceTo(bounce.start());
 
             if (depth > 0) {
-                if(nonNull(bounce) && raycast.start().equals(bounce.start())) {
-                    break;
-                }
                 final Line indirectLightRay = isNull(bounce) ? raycast : Line.between(raycast.start(), bounce.start());
 
                 final var rawStart = Percent.complement(0.0 / remainingRadius);
