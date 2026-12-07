@@ -50,6 +50,8 @@ public class DefaultCamera implements Camera, Updatable {
 
     @Override
     public Camera setZoomRestriction(final double min, final double max) {
+        //TODO validate
+        //TODO validate
         if (min <= 0) {
             throw new IllegalArgumentException("min zoom must be positive");
         }
