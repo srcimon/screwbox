@@ -291,11 +291,10 @@ final class Lightmap {
             Math.floorDiv(orthographicWall.width(), scale),
             Math.floorDiv(orthographicWall.height(), scale));
 
-        final var clip = new Area(boundsToRectangle(orthographicWall));
-
         final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
             if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
+                final var clip = new Area(boundsToRectangle(orthographicWall));
                 renderPointLight(light, clip);
             }
         }
