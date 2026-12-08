@@ -146,7 +146,7 @@ final class Lightmap {
         graphics.fillPolygon(directionalLight.area);
     }
 
-    private void renderPointLight(final PointLight pointLight, final Area clip) {
+    private void renderPointLight(final PointLight pointLight, final Shape clip) {
         final var lightArea = new Rectangle2D.Double(
             pointLight.position.x() / (double) scale - pointLight.radius,
             pointLight.position.y() / (double) scale - pointLight.radius,
@@ -160,12 +160,12 @@ final class Lightmap {
         graphics.setClip(null);
     }
 
-    private void applyBackdropOccludersClip(final Offset lightPosition, final Rectangle2D.Double lightArea, final Area clip) {
+    private void applyBackdropOccludersClip(final Offset lightPosition, final Rectangle2D.Double lightArea, final Shape clip) {
         final var clipArea = new Area(lightArea);
         removeShadowAreasFromClip(lightPosition, lightArea, clipArea);
         addOccluderAreasToClip(lightArea, clipArea);
         if (nonNull(clip)) {
-            clipArea.intersect(clip);
+            clipArea.intersect(new Area(clip));
         }
         graphics.setClip(clipArea);
     }
@@ -294,7 +294,7 @@ final class Lightmap {
         final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
             if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
-                final var clip = new Area(boundsToRectangle(orthographicWall));
+                final var clip = boundsToRectangle(orthographicWall);
                 renderPointLight(light, clip);
             }
         }
