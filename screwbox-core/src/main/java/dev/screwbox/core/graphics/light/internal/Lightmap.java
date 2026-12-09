@@ -48,7 +48,7 @@ final class Lightmap {
 
     }
 
-    private static final int PIXELPERFECT_COMPENSATION = 8;
+    private static final int PIXELPERFECT_COMPENSATION = 32;
     private static final Composite LIGHTMAP_BLEND_COMPOSITE = new LightmapBlendComposite(Percent.max());
     private static final java.awt.Color FADE_TO_COLOR = AwtMapper.toAwtColor(Color.TRANSPARENT);
     private final BufferedImage image;
@@ -285,17 +285,17 @@ final class Lightmap {
     }
 
     private void renderOrthographicWall(final ScreenBounds orthographicWall) {
-        // clear smaller area to avoid jittering around area
-        graphics.clearRect(
-            Math.floorDiv(orthographicWall.x(), scale),
-            Math.floorDiv(orthographicWall.y(), scale),
-            Math.floorDiv(orthographicWall.width(), scale),
-            Math.floorDiv(orthographicWall.height(), scale));
+        final int startX = Math.floorDiv(orthographicWall.x(), scale);
+        final int startY = Math.floorDiv(orthographicWall.y(), scale);
+        final int endX = Math.ceilDiv(orthographicWall.x() + orthographicWall.width(), scale);
+        final int endY = Math.ceilDiv(orthographicWall.y() + orthographicWall.height(), scale);
+
+        graphics.clearRect(startX, startY, endX - startX, endY - startY);
 
         final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
             if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
-                final var clip = boundsToRectangle(orthographicWall);
+                final var clip = new Rectangle2D.Double(startX, startY, endX - startX, endY - startY);
                 renderPointLight(light, clip);
             }
         }
