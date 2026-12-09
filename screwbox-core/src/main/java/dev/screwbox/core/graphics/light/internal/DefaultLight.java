@@ -11,6 +11,9 @@ import dev.screwbox.core.graphics.GraphicsConfiguration;
 import dev.screwbox.core.graphics.LensFlare;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Viewport;
+import dev.screwbox.core.graphics.internal.DefaultCamera;
+import dev.screwbox.core.graphics.internal.DefaultCanvas;
+import dev.screwbox.core.graphics.internal.DefaultViewport;
 import dev.screwbox.core.graphics.internal.ImageOperations;
 import dev.screwbox.core.graphics.internal.ViewportManager;
 import dev.screwbox.core.graphics.light.LensFlareBundle;
@@ -236,7 +239,12 @@ public class DefaultLight implements Light, Updatable {
         int i = 0;
         if(!renderers.isEmpty()) {
             for (final var viewport : viewportManager.viewports()) {
-                renderers.get(i).updateViewport(viewport);
+                var cam = new DefaultCamera(viewport.canvas());
+                cam.setZoom(viewport.camera().zoom());
+                cam.setPosition(viewport.camera().position());
+                cam.update();
+                var clone = new DefaultViewport((DefaultCanvas)viewport.canvas() , cam);
+                renderers.get(i).updateViewport(clone);
                 i++;
             }
         }
