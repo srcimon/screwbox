@@ -6,16 +6,13 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ScreenBounds;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Viewport;
-
-import static java.lang.Math.floor;
+import dev.screwbox.core.utils.Pixelperfect;
 
 public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implements Viewport {
 
     public void updateClip(final ScreenBounds clip) {
         this.canvas.updateClip(clip);
     }
-
-    private static final double ART_PIXEL_SCALE = 2.0;
 
     @Override
     public Offset toCanvas(final Vector position) {
@@ -24,28 +21,18 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
         return Offset.at(x, y);
     }
 
-    // Rastet auf das 4-Pixel-Raster ein, ohne die Skalierung selbst zu verändern
-    public static double snapToArtPixel(final double value, final double zoom) {
-        final double artZoom = zoom / ART_PIXEL_SCALE;
-        return Math.floor(value * artZoom) / artZoom;
-    }
-
     @Override
     public Offset pixeperfectCorrect() {
-        final double snappedX = snapToArtPixel(camera.focus().x(), camera.zoom());
-        final double snappedY = snapToArtPixel(camera.focus().y(), camera.zoom());
+        var pixelperfect = Pixelperfect.zoomedVector(camera.focus(), camera.zoom());
 
-        final double dx = camera.focus().x() - snappedX;
-        final double dy = camera.focus().y() - snappedY;
-
-        // Rest-Versatz in normalen Bildschirm-Pixeln (0 bis < 4 Pixel)
-        return Offset.at(-dx * camera.zoom(), -dy * camera.zoom());
+        final var delta = camera.focus().subtract(pixelperfect);
+        return Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
     }
 
     @Override
     public Offset toCanvasPixelperfect(final Vector position) {
-        final double snappedFocusX = snapToArtPixel(camera.focus().x(), camera.zoom());
-        final double snappedFocusY = snapToArtPixel(camera.focus().y(), camera.zoom());
+        final double snappedFocusX = Pixelperfect.zoomedValue(camera.focus().x(), camera.zoom());
+        final double snappedFocusY = Pixelperfect.zoomedValue(camera.focus().y(), camera.zoom());
 
         // Keine zusätzliche Skalierung – nur das gerastete Fokus-Zentrum
         final double x = (position.x() - snappedFocusX) * camera.zoom() + (canvas.width() / 2.0);

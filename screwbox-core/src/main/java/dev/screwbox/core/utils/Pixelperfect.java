@@ -11,15 +11,14 @@ public final class Pixelperfect {
     private Pixelperfect() {
     }
 
-    public static double scaledValue(final double value, final double scale) {
-        final double artZoom = scale / 2.0;
-        return floor(value * artZoom) / artZoom;
+    public static double zoomedValue(final double value, final double zoom) {
+        final double factor = zoom / 2.0;
+        return floor(value * factor) / factor;
     }
 
-    public static Vector scaledVector(final Vector vector, final double scale) {
-        return Vector.of(scaledValue(vector.x(), scale), scaledValue(vector.y(), scale));
+    public static Vector zoomedVector(final Vector vector, final double zoom) {
+        return Vector.of(zoomedValue(vector.x(), zoom), zoomedValue(vector.y(), zoom));
     }
-
 
     public static double value(final double value) {
         return floor(value * 16.0) / 16.0;
