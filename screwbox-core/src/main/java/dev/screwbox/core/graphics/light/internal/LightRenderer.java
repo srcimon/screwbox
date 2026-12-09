@@ -82,6 +82,9 @@ class LightRenderer {
         addPointLight(position, radius, color, 0, 360);
     }
 
+    record TranslatedIndirectLight(Offset start, Offset end, LightPhysics.IndirectLight light) {
+
+    }
     private void addPointLight(final Vector position, final double radius, final Color color, final double minAngle, final double maxAngle) {
         final Offset offset = viewport.toCanvas(position);
         final int screenRadius = viewport.toCanvas(radius);
@@ -93,22 +96,24 @@ class LightRenderer {
                 final var area = mapToLightMap(worldArea);
                 lightmap.addPointLight(new Lightmap.PointLight(offset, screenRadius, area, color));
                 if (configuration.isIndirectLightEnabled()) {
-                    final var indirectLights = lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle);
+                    List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
+                    for(final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
+                        final Offset start = viewport.toCanvas(indirectLight.ray().start());
+                        final Offset end = viewport.toCanvas(indirectLight.ray().end());
+                        indirectLights.add(new TranslatedIndirectLight(start, end, indirectLight));
+                    }
                     addIndirectLight(screenBox, color.opacity(), indirectLights);
                 }
             });
         }
     }
 
-    private void addIndirectLight(final ScreenBounds screenBox, final Percent opacity, List<LightPhysics.IndirectLight> indirectLights) {
+    private void addIndirectLight(final ScreenBounds screenBox, final Percent opacity, List<TranslatedIndirectLight> indirectLights) {
         final List<Lightmap.LightRay> rays = new ArrayList<>();
         for (final var indirectLight : indirectLights) {
-            final Offset start = viewport.toCanvas(indirectLight.ray().start());
-            final Offset end = viewport.toCanvas(indirectLight.ray().end());
-
-            final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
-            final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
-            rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
+            final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.light.startStrength().value()));
+            final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.light.endStrength().value()));
+            rays.add(new Lightmap.LightRay(indirectLight.start, indirectLight.end, startColor, endColor));
         }
         lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
     }
