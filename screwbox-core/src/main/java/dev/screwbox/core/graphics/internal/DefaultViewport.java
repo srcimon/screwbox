@@ -23,20 +23,19 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
 
     @Override
     public Offset pixeperfectOffset() {
-        var pixelperfect = Pixelperfect.zoomedVector(camera.focus(), camera.zoom());
+        final var perfectFocus = Pixelperfect.zoomedVector(camera.focus(), camera.zoom());
 
-        final var delta = camera.focus().subtract(pixelperfect);
+        final var delta = camera.focus().subtract(perfectFocus);
         return Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
     }
 
     @Override
     public Offset toCanvasPixelperfect(final Vector position) {
-        final double snappedFocusX = Pixelperfect.zoomedValue(camera.focus().x(), camera.zoom());
-        final double snappedFocusY = Pixelperfect.zoomedValue(camera.focus().y(), camera.zoom());
+        final double perfectX = Pixelperfect.zoomedValue(camera.focus().x(), camera.zoom());
+        final double perfectY = Pixelperfect.zoomedValue(camera.focus().y(), camera.zoom());
 
-        // Keine zusätzliche Skalierung – nur das gerastete Fokus-Zentrum
-        final double x = (position.x() - snappedFocusX) * camera.zoom() + (canvas.width() / 2.0);
-        final double y = (position.y() - snappedFocusY) * camera.zoom() + (canvas.height() / 2.0);
+        final double x = (position.x() - perfectX) * camera.zoom() + (canvas.width() / 2.0);
+        final double y = (position.y() - perfectY) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);
     }
 
