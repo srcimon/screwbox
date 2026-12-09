@@ -140,7 +140,7 @@ public class DefaultGraphics implements Graphics {
     }
 
     @Override
-    public Offset pixeperfectCorrect() {
+    public Offset pixeperfectOffset() {
         throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
     }
 

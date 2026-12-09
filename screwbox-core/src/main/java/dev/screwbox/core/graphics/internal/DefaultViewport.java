@@ -22,7 +22,7 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
     }
 
     @Override
-    public Offset pixeperfectCorrect() {
+    public Offset pixeperfectOffset() {
         var pixelperfect = Pixelperfect.zoomedVector(camera.focus(), camera.zoom());
 
         final var delta = camera.focus().subtract(pixelperfect);

@@ -216,13 +216,13 @@ public class DefaultLight implements Light, Updatable {
         if (renderInProgress) {
             throw new IllegalStateException("rendering lights is already in progress");
         }
-        updateViewports();
+        updateRendererWithStaticViewports(); // avoid camera motion in async rendering
         renderInProgress = true;
         if (configuration.isLightEnabled()) {
             for (final var lightRenderer : renderers) {
                 if (!ambientLight.isMax()) {
                     final var light = lightRenderer.renderLight();
-                    lightRenderer.canvas().drawSprite(light, lightRenderer.viewport.pixeperfectCorrect(), scaled(lightRenderer.scale())
+                    lightRenderer.canvas().drawSprite(light, lightRenderer.viewport.pixeperfectOffset(), scaled(lightRenderer.scale())
                         .opacity(ambientLight.invert())
                         .ignoreOverlayShader());
                 }
@@ -234,23 +234,24 @@ public class DefaultLight implements Light, Updatable {
         return this;
     }
 
-    private void updateViewports() {
-        int i = 0;
-        if (!renderers.isEmpty()) {
-            for (final var viewport : viewportManager.viewports()) {
-
-                var cam = new DefaultCamera(viewport.canvas());
-                cam.setZoomRestriction(viewport.camera().minZoom(), viewport.camera().maxZoom());
-                cam.setZoom(viewport.camera().zoom());
-                cam.setPosition(viewport.camera().position());
-                cam.update();
-                var clone = new DefaultViewport((DefaultCanvas) viewport.canvas(), cam);
-                if (renderers.size() > i) {
-                    renderers.get(i).updateViewport(clone);
-                }
-                i++;
+    private void updateRendererWithStaticViewports() {
+        int index = 0;
+        final List<Viewport> viewports = viewportManager.viewports();
+        for (final var renderer : renderers) {
+            if (viewports.size() > index) {
+                renderer.updateViewport(createStaticViewport(viewports.get(index)));
             }
+            index++;
         }
+    }
+
+    private Viewport createStaticViewport(final Viewport viewport) {
+        final var staticCamera = new DefaultCamera(viewport.canvas());
+        staticCamera.setZoomRestriction(viewport.camera().minZoom(), viewport.camera().maxZoom());
+        staticCamera.setZoom(viewport.camera().zoom());
+        staticCamera.setPosition(viewport.camera().position());
+        staticCamera.update();
+        return new DefaultViewport((DefaultCanvas) viewport.canvas(), staticCamera);
     }
 
     private void reinitializeRenderers() {

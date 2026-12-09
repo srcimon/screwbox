@@ -1,6 +1,7 @@
 ### 🚀 Features & improvements
 
 - Improved lighting stability with pixel-perfect rendering, eliminating camera-movement shimmer even at lower light resolutions
+- Added Pixel-perfect rendering support to current zoom in `Viewport`
 - Added property existence check in `GameObject` and `Properties`
 - Automate objective based bot movement using `ObjectivePathingComponent`
 - Add new synthetic values to `Properties` after beeing loaded from map
