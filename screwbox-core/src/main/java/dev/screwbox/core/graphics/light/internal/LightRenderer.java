@@ -87,7 +87,7 @@ class LightRenderer {
     }
 
     private void addPointLight(final Vector position, final double radius, final Color color, final double minAngle, final double maxAngle) {
-        final Offset offset = viewport.toCanvas(position);
+        final Offset offset = viewport.toCanvasPixelperfect(position);
         final int screenRadius = viewport.toCanvas(radius);
         final Bounds lightBox = createLightbox(position, radius);
 
@@ -98,7 +98,7 @@ class LightRenderer {
                 lightmap.addPointLight(new Lightmap.PointLight(offset, screenRadius, area, color));
             });
             if (configuration.isIndirectLightEnabled()) {
-                final var screenBox = viewport.toCanvas(lightBox);
+                final var screenBox = viewport.toCanvasPixelperfect(lightBox);
                 List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
                 for (final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
                     final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
