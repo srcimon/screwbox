@@ -31,7 +31,7 @@ class LightRenderer {
 
     private final List<Runnable> postDrawingTasks = new ArrayList<>();
     private final ExecutorService executor;
-    Viewport viewport; // try to avoid usage within async context because of camera motion
+    Viewport viewport; // do not use in async context to avoid flickering!
     private final LightPhysics lightPhysics;
     private final UnaryOperator<BufferedImage> postFilter;
     private final GraphicsConfiguration configuration;
@@ -85,26 +85,28 @@ class LightRenderer {
     record TranslatedIndirectLight(Offset start, Offset end, LightPhysics.IndirectLight light) {
 
     }
+
     private void addPointLight(final Vector position, final double radius, final Color color, final double minAngle, final double maxAngle) {
         final Offset offset = viewport.toCanvas(position);
         final int screenRadius = viewport.toCanvas(radius);
         final Bounds lightBox = createLightbox(position, radius);
-        final var screenBox = viewport.toCanvas(lightBox);
+
         if (isVisible(lightBox) && !lightPhysics.isOccluded(position)) {
             tasks.add(() -> {
                 final List<Vector> worldArea = lightPhysics.calculateArea(lightBox, minAngle, maxAngle);
                 final var area = mapToLightMap(worldArea);
                 lightmap.addPointLight(new Lightmap.PointLight(offset, screenRadius, area, color));
-                if (configuration.isIndirectLightEnabled()) {
-                    List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
-                    for(final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
-                        final Offset start = viewport.toCanvas(indirectLight.ray().start());
-                        final Offset end = viewport.toCanvas(indirectLight.ray().end());
-                        indirectLights.add(new TranslatedIndirectLight(start, end, indirectLight));
-                    }
-                    addIndirectLight(screenBox, color.opacity(), indirectLights);
-                }
             });
+            if (configuration.isIndirectLightEnabled()) {
+                final var screenBox = viewport.toCanvas(lightBox);
+                List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
+                for (final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
+                    final Offset start = viewport.toCanvas(indirectLight.ray().start());
+                    final Offset end = viewport.toCanvas(indirectLight.ray().end());
+                    indirectLights.add(new TranslatedIndirectLight(start, end, indirectLight));
+                }
+                tasks.add(() -> addIndirectLight(screenBox, color.opacity(), indirectLights));
+            }
         }
     }
 
