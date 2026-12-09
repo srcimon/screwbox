@@ -93,8 +93,8 @@ public class ViewportManager implements Updatable {
 
     public List<Viewport> viewports() {
         return isSplitscreenModeEnabled()
-                ? splitScreenViewportsCorrectType
-                : defaultViewports;
+            ? splitScreenViewportsCorrectType
+            : defaultViewports;
     }
 
     public Optional<Viewport> viewport(final int index) {
@@ -103,14 +103,14 @@ public class ViewportManager implements Updatable {
 
     public Viewport primaryViewport() {
         return isSplitscreenModeEnabled()
-                ? viewportMap.get(0)
-                : defaultViewport;
+            ? viewportMap.get(0)
+            : defaultViewport;
     }
 
     @Override
     public void update() {
         arrangeViewports();
-        for(final var viewport : splitScreenViewports) {
+        for (final var viewport : splitScreenViewports) {
             viewport.camera().update();
         }
     }

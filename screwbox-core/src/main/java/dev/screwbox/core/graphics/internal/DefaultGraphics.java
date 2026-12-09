@@ -140,6 +140,21 @@ public class DefaultGraphics implements Graphics {
     }
 
     @Override
+    public Offset pixeperfectOffset() {
+        return viewportManager.defaultViewport().pixeperfectOffset();
+    }
+
+    @Override
+    public Offset toCanvasPixelperfect(final Vector position) {
+        return viewportManager.defaultViewport().toCanvasPixelperfect(position);
+    }
+
+    @Override
+    public ScreenBounds toCanvasPixelperfect(final Bounds bounds) {
+        return viewportManager.defaultViewport().toCanvasPixelperfect(bounds);
+    }
+
+    @Override
     public List<String> availableFonts() {
         return Stream.of(GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts())
             .map(Font::getFontName)

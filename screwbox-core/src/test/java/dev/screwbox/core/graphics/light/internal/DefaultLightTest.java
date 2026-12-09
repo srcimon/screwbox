@@ -9,6 +9,7 @@ import dev.screwbox.core.RenderingApi;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.GraphicsConfiguration;
 import dev.screwbox.core.graphics.Size;
+import dev.screwbox.core.graphics.internal.DefaultCamera;
 import dev.screwbox.core.graphics.internal.DefaultCanvas;
 import dev.screwbox.core.graphics.internal.DefaultViewport;
 import dev.screwbox.core.graphics.internal.ViewportManager;
@@ -138,6 +139,7 @@ class DefaultLightTest {
         when(canvas.size()).thenReturn(Size.of(400, 300));
         when(viewport.canvas()).thenReturn(canvas);
         when(viewport.visibleArea()).thenReturn(Bounds.$$(0, 0, 1000, 1000));
+        when(viewport.camera()).thenReturn(new DefaultCamera(canvas));
 
         light.render();
         light.addConeGlow($(32, 32), Angle.degrees(30), Angle.degrees(20), 40, Color.WHITE);
@@ -152,6 +154,8 @@ class DefaultLightTest {
         DefaultCanvas canvas = mock(DefaultCanvas.class);
         when(canvas.size()).thenReturn(Size.of(400, 300));
         when(viewport.canvas()).thenReturn(canvas);
+        when(viewport.camera()).thenReturn(new DefaultCamera(canvas));
+        when(viewport.visibleArea()).thenReturn(Bounds.$$(0, 0, 1000, 1000));
         light.render();
         light.addOccluder($$(30, 30, 10, 500), true);
         light.addPointLight($(32, 32), 40, Color.BLACK);

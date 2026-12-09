@@ -48,6 +48,7 @@ final class Lightmap {
 
     }
 
+    private static final int PIXELPERFECT_COMPENSATION = 8;
     private static final Composite LIGHTMAP_BLEND_COMPOSITE = new LightmapBlendComposite(Percent.max());
     private static final java.awt.Color FADE_TO_COLOR = AwtMapper.toAwtColor(Color.TRANSPARENT);
     private final BufferedImage image;
@@ -69,8 +70,8 @@ final class Lightmap {
 
     public Lightmap(final Size size, final int scale, final GraphicsConfiguration configuration) {
         this.image = ImageOperations.createImage(
-            Math.max(1, size.width() / scale),
-            Math.max(1, size.height() / scale));
+            Math.max(1, size.width() / scale) + PIXELPERFECT_COMPENSATION,
+            Math.max(1, size.height() / scale) + PIXELPERFECT_COMPENSATION);
         this.scale = scale;
         this.graphics = image.createGraphics();
         ImageOperations.applyHighPerformanceRenderingHints(this.graphics);

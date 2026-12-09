@@ -17,6 +17,33 @@ public interface Viewport {
     Offset toCanvas(Vector position);
 
     /**
+     * Returns the pixelperfect {@link Offset} for projections that were created using {@link #toCanvasPixelperfect(Bounds)} or {@link #toCanvasPixelperfect(Vector)}.
+     *
+     * @since 4.42.0
+     */
+    Offset pixeperfectOffset();
+
+    /**
+     * Returns the {@link Offset} on the viewport of the specified {@link Vector} in the {@link World}.
+     * Snaps the {@link Offset} pixel perfect. Results should be drawn using {@link #pixeperfectOffset()}.
+     * Only usefull in edge cases where drawing a larger image with custom projections like a light map.
+     * Should be avoided otherwise
+     *
+     * @since 4.42.0
+     */
+    Offset toCanvasPixelperfect(Vector position);
+
+    /**
+     * Returns the {@link ScreenBounds} on the viewport of the specified {@link Bounds} in the {@link World}.
+     * Snaps the {@link ScreenBounds} pixel perfect. Results should be drawn using {@link #pixeperfectOffset()}.
+     * Only usefull in edge cases where drawing a larger image with custom projections like a light map.
+     * Should be avoided otherwise
+     *
+     * @since 4.42.0
+     */
+    ScreenBounds toCanvasPixelperfect(Bounds bounds);
+
+    /**
      * Returns the area in the {@link World} currently visible on the {@link Canvas}.
      */
     Bounds visibleArea();
