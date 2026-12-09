@@ -135,7 +135,7 @@ class LightRenderer {
     }
 
     public void addSpotLight(final Vector position, final double radius, final Color color) {
-        final Offset offset = viewport.toCanvas(position);
+        final Offset offset = viewport.toCanvasPixelperfect(position);
         final int distance = viewport.toCanvas(radius);
         tasks.add(() -> {
             final Bounds lightBox = createLightbox(position, radius);
