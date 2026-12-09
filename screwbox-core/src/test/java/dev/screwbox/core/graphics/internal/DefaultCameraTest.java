@@ -68,7 +68,7 @@ class DefaultCameraTest {
     void setZoomRestriction_minNegative_exception() {
         assertThatThrownBy(() -> camera.setZoomRestriction(-2, 1))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("min zoom must be positive");
+                .hasMessage("minimum must be positive (actual value: -2.0)");
     }
 
     @Test

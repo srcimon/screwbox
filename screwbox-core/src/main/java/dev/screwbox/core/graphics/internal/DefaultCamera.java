@@ -1,7 +1,7 @@
 package dev.screwbox.core.graphics.internal;
 
-import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Angle;
+import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Time;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.graphics.Camera;
@@ -9,6 +9,7 @@ import dev.screwbox.core.graphics.Canvas;
 import dev.screwbox.core.graphics.options.CameraShakeOptions;
 import dev.screwbox.core.loop.internal.Updatable;
 import dev.screwbox.core.utils.Pixelperfect;
+import dev.screwbox.core.utils.Validate;
 
 import static dev.screwbox.core.Vector.$;
 import static java.util.Objects.nonNull;
@@ -50,12 +51,8 @@ public class DefaultCamera implements Camera, Updatable {
 
     @Override
     public Camera setZoomRestriction(final double min, final double max) {
-        if (min <= 0) {
-            throw new IllegalArgumentException("min zoom must be positive");
-        }
-        if (min > max) {
-            throw new IllegalArgumentException("max zoom must not be lower than min zoom");
-        }
+        Validate.zeroOrPositive(min, "minimum must be positive");
+        Validate.isTrue(min <= max, "max zoom must not be lower than min zoom");
         this.minZoom = min;
         this.maxZoom = max;
         return this;
@@ -72,8 +69,8 @@ public class DefaultCamera implements Camera, Updatable {
     public Vector moveWithinVisualBounds(final Vector delta, final Bounds bounds) {
         final Bounds visibleArea = visibleArea();
         final var legalPositionArea = Bounds.atPosition(bounds.position(),
-                Math.max(1, bounds.width() - visibleArea.width()),
-                Math.max(1, bounds.height() - visibleArea.height()));
+            Math.max(1, bounds.width() - visibleArea.width()),
+            Math.max(1, bounds.height() - visibleArea.height()));
 
         final double movementX = Math.clamp(delta.x(), legalPositionArea.minX() - position().x(), legalPositionArea.maxX() - position().x());
 
@@ -85,8 +82,8 @@ public class DefaultCamera implements Camera, Updatable {
 
     private Bounds visibleArea() {
         return Bounds.atPosition(focus(),
-                canvas.width() / zoom(),
-                canvas.height() / zoom());
+            canvas.width() / zoom(),
+            canvas.height() / zoom());
     }
 
     @Override
