@@ -9,7 +9,6 @@ import dev.screwbox.core.Vector;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.GraphicsConfiguration;
 import dev.screwbox.core.graphics.LensFlare;
-import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Viewport;
 import dev.screwbox.core.graphics.internal.DefaultCamera;
 import dev.screwbox.core.graphics.internal.DefaultCanvas;
@@ -217,7 +216,7 @@ public class DefaultLight implements Light, Updatable {
         if (renderInProgress) {
             throw new IllegalStateException("rendering lights is already in progress");
         }
-    updateViewports();
+        updateViewports();
         renderInProgress = true;
         if (configuration.isLightEnabled()) {
             for (final var lightRenderer : renderers) {
@@ -237,15 +236,18 @@ public class DefaultLight implements Light, Updatable {
 
     private void updateViewports() {
         int i = 0;
-        if(!renderers.isEmpty()) {
+        if (!renderers.isEmpty()) {
             for (final var viewport : viewportManager.viewports()) {
+
                 var cam = new DefaultCamera(viewport.canvas());
                 cam.setZoomRestriction(viewport.camera().minZoom(), viewport.camera().maxZoom());
                 cam.setZoom(viewport.camera().zoom());
                 cam.setPosition(viewport.camera().position());
                 cam.update();
-                var clone = new DefaultViewport((DefaultCanvas)viewport.canvas() , cam);
-                renderers.get(i).updateViewport(clone);
+                var clone = new DefaultViewport((DefaultCanvas) viewport.canvas(), cam);
+                if (renderers.size() > i) {
+                    renderers.get(i).updateViewport(clone);
+                }
                 i++;
             }
         }
