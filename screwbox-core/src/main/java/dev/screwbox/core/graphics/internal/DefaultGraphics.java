@@ -140,8 +140,8 @@ public class DefaultGraphics implements Graphics {
     }
 
     @Override
-    public Offset pixeperfectOffset() {
-        return viewportManager.defaultViewport().pixeperfectOffset();
+    public Offset pixelperfectOffset() {
+        return viewportManager.defaultViewport().pixelperfectOffset();
     }
 
     @Override

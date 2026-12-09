@@ -21,11 +21,11 @@ public interface Viewport {
      *
      * @since 4.42.0
      */
-    Offset pixeperfectOffset();
+    Offset pixelperfectOffset();
 
     /**
      * Returns the {@link Offset} on the viewport of the specified {@link Vector} in the {@link World}.
-     * Snaps the {@link Offset} pixel perfect. Results should be drawn using {@link #pixeperfectOffset()}.
+     * Snaps the {@link Offset} pixel perfect. Results should be drawn using {@link #pixelperfectOffset()}.
      * Only usefull in edge cases where drawing a larger image with custom projections like a light map.
      * Should be avoided otherwise
      *
@@ -35,7 +35,7 @@ public interface Viewport {
 
     /**
      * Returns the {@link ScreenBounds} on the viewport of the specified {@link Bounds} in the {@link World}.
-     * Snaps the {@link ScreenBounds} pixel perfect. Results should be drawn using {@link #pixeperfectOffset()}.
+     * Snaps the {@link ScreenBounds} pixel perfect. Results should be drawn using {@link #pixelperfectOffset()}.
      * Only usefull in edge cases where drawing a larger image with custom projections like a light map.
      * Should be avoided otherwise
      *
