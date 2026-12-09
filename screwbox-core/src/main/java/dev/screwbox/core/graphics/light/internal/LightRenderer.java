@@ -31,7 +31,7 @@ class LightRenderer {
 
     private final List<Runnable> postDrawingTasks = new ArrayList<>();
     private final ExecutorService executor;
-    private final Viewport viewport;
+    private final Viewport viewport; // try to avoid usage within async context because of camera motion
     private final LightPhysics lightPhysics;
     private final UnaryOperator<BufferedImage> postFilter;
     private final GraphicsConfiguration configuration;
@@ -88,7 +88,6 @@ class LightRenderer {
         final Bounds lightBox = createLightbox(position, radius);
         final var screenBox = viewport.toCanvas(lightBox);
         tasks.add(() -> {
-
             if (isVisible(lightBox) && !lightPhysics.isOccluded(position)) {
                 final List<Vector> worldArea = lightPhysics.calculateArea(lightBox, minAngle, maxAngle);
                 final var area = mapToLightMap(worldArea);
