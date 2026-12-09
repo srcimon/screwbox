@@ -7,6 +7,8 @@ import dev.screwbox.core.graphics.ScreenBounds;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Viewport;
 
+import static java.lang.Math.floor;
+
 public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implements Viewport {
 
     public void updateClip(final ScreenBounds clip) {
@@ -18,6 +20,41 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
         final double x = (position.x() - camera.focus().x()) * camera.zoom() + (canvas.width() / 2.0);
         final double y = (position.y() - camera.focus().y()) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);
+    }
+    public static double snapToPixel(final double value, final double zoom) {
+        return Math.floor(value * zoom) / zoom;
+    }
+    @Override
+    public Offset pixeperfectCorrect() {
+        final double snappedX = snapToPixel(camera.focus().x(), camera.zoom());
+        final double snappedY = snapToPixel(camera.focus().y(), camera.zoom());
+
+        final double dx = camera.focus().x() - snappedX;
+        final double dy = camera.focus().y() - snappedY;
+
+        // Multiplikation mit camera.zoom() statt hartcodierter 8
+        return Offset.at(-dx * camera.zoom(), -dy * camera.zoom());
+    }
+
+    public static double value(final double value) {
+        return floor(value * 2.0) / 2.0;
+    }
+    @Override
+    public Offset toCanvasPixelperfect(Vector position) {
+        final double snappedFocusX = snapToPixel(camera.focus().x(), camera.zoom());
+        final double snappedFocusY = snapToPixel(camera.focus().y(), camera.zoom());
+
+        // Optional: Auch position.x() / y() snappen, falls sich Objekte sub-pixelweise bewegen
+        final double x = (position.x() - snappedFocusX) * camera.zoom() + (canvas.width() / 2.0);
+        final double y = (position.y() - snappedFocusY) * camera.zoom() + (canvas.height() / 2.0);
+        return Offset.at(x, y);
+    }
+
+    @Override
+    public ScreenBounds toCanvasPixelperfect(Bounds bounds) {
+        final var offset = toCanvasPixelperfect(bounds.origin());
+        final var size = toDimension(bounds.size());
+        return new ScreenBounds(offset, size);
     }
 
     @Override

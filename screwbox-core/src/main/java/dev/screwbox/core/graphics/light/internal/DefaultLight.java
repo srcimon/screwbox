@@ -220,7 +220,7 @@ public class DefaultLight implements Light, Updatable {
             for (final var lightRenderer : renderers) {
                 if (!ambientLight.isMax()) {
                     final var light = lightRenderer.renderLight();
-                    lightRenderer.canvas().drawSprite(light, Offset.origin(), scaled(lightRenderer.scale())
+                    lightRenderer.canvas().drawSprite(light, lightRenderer.viewport.pixeperfectCorrect(), scaled(lightRenderer.scale())
                         .opacity(ambientLight.invert())
                         .ignoreOverlayShader());
                 }

@@ -31,7 +31,7 @@ class LightRenderer {
 
     private final List<Runnable> postDrawingTasks = new ArrayList<>();
     private final ExecutorService executor;
-    private Viewport viewport; // try to avoid usage within async context because of camera motion
+    Viewport viewport; // try to avoid usage within async context because of camera motion
     private final LightPhysics lightPhysics;
     private final UnaryOperator<BufferedImage> postFilter;
     private final GraphicsConfiguration configuration;
@@ -67,7 +67,7 @@ class LightRenderer {
 
     public void addOrthographicWall(final Bounds bounds) {
         if (isVisible(bounds)) {
-            final ScreenBounds screenBounds = viewport.toCanvas(bounds);
+            final ScreenBounds screenBounds = viewport.toCanvasPixelperfect(bounds);
             lightmap.addOrthographicWall(screenBounds);
         }
     }
@@ -201,7 +201,7 @@ class LightRenderer {
     public void addAreaLight(final Bounds area, final Color color, final double curveRadius, final boolean isFadeout) {
         final Bounds lightBox = isFadeout ? area.expand(curveRadius) : area;
         if (isVisible(lightBox)) {
-            final ScreenBounds bounds = viewport.toCanvas(area);
+            final ScreenBounds bounds = viewport.toCanvasPixelperfect(area);
             lightmap.addAreaLight(bounds, color, viewport.toCanvas(curveRadius), isFadeout);
         }
     }
@@ -226,7 +226,7 @@ class LightRenderer {
     private java.awt.Polygon mapToLightMap(final List<Vector> worldArea) {
         final var area = new java.awt.Polygon();
         for (final var vector : worldArea) {
-            final var offset = viewport.toCanvas(vector);
+            final var offset = viewport.toCanvasPixelperfect(vector);
             area.addPoint(offset.x() / lightmap.scale(), offset.y() / lightmap.scale());
         }
         return area;

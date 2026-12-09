@@ -16,6 +16,9 @@ public interface Viewport {
      */
     Offset toCanvas(Vector position);
 
+    Offset pixeperfectCorrect();//TODO add scale
+    Offset toCanvasPixelperfect(Vector position);//TODO add scale
+    ScreenBounds toCanvasPixelperfect(Bounds bounds);//TODO add scale
     /**
      * Returns the area in the {@link World} currently visible on the {@link Canvas}.
      */

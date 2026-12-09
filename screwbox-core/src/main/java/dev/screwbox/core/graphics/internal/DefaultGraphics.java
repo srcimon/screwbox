@@ -140,6 +140,21 @@ public class DefaultGraphics implements Graphics {
     }
 
     @Override
+    public Offset pixeperfectCorrect() {
+        throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
+    }
+
+    @Override
+    public Offset toCanvasPixelperfect(Vector position) {
+        throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
+    }
+
+    @Override
+    public ScreenBounds toCanvasPixelperfect(Bounds bounds) {
+        throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
+    }
+
+    @Override
     public List<String> availableFonts() {
         return Stream.of(GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts())
             .map(Font::getFontName)
