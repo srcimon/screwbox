@@ -18,12 +18,12 @@ public class InGameNotificationDesign implements NotificationDesign {
     private final TextDrawOptions options;
 
     public InGameNotificationDesign(final List<GameConfig.TeamConfig> teamConfigs) {
-        options = TextDrawOptions.font(FontBundle.SKINNY_SANS)
-            .scale(1.5);
+        options = TextDrawOptions.font(FontBundle.BOLDZILLA)
+            .scale(1.25);
 
         for (int index = 0; index < teamConfigs.size(); ++index) {
             final var teamConfig = teamConfigs.get(index);
-            final var teamColorFont = FontBundle.SKINNY_SANS.get().replaceColor(Color.WHITE, teamConfig.color());
+            final var teamColorFont = FontBundle.BOLDZILLA.get().replaceColor(Color.WHITE, teamConfig.color());
             options.style(index + 1, teamColorFont, (ShaderSetup) null);
         }
     }

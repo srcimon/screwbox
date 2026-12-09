@@ -38,7 +38,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
-            .setLightmapBlur(3)
+            .setLightmapBlur(5)
             .setLightQuality(Percent.of(0.4))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6)
