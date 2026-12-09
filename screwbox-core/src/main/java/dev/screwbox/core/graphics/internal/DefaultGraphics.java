@@ -141,17 +141,17 @@ public class DefaultGraphics implements Graphics {
 
     @Override
     public Offset pixeperfectOffset() {
-        throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
+        return viewportManager.defaultViewport().pixeperfectOffset();
     }
 
     @Override
-    public Offset toCanvasPixelperfect(Vector position) {
-        throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
+    public Offset toCanvasPixelperfect(final Vector position) {
+        return viewportManager.defaultViewport().toCanvasPixelperfect(position);
     }
 
     @Override
-    public ScreenBounds toCanvasPixelperfect(Bounds bounds) {
-        throw new IllegalArgumentException("NOT IMPLEMENTED");//TODO THROW
+    public ScreenBounds toCanvasPixelperfect(final Bounds bounds) {
+        return viewportManager.defaultViewport().toCanvasPixelperfect(bounds);
     }
 
     @Override

@@ -6,28 +6,50 @@ import dev.screwbox.core.Vector;
 import static java.lang.Math.ceil;
 import static java.lang.Math.floor;
 
+/**
+ * Calculates pixel-perfect values and {@link Vector positions}.
+ */
 public final class Pixelperfect {
 
     private Pixelperfect() {
     }
 
+    /**
+     * Caclulates a pixel-perfect value using the specified zoom.
+     *
+     * @since 4.42.0
+     */
     public static double zoomedValue(final double value, final double zoom) {
         final double factor = zoom / 16.0;
         return floor(value * factor) / factor;
     }
 
+    /**
+     * Caclulates a pixel-perfect {@link Vector position} using the specified zoom.
+     *
+     * @since 4.42.0
+     */
     public static Vector zoomedVector(final Vector vector, final double zoom) {
         return Vector.of(zoomedValue(vector.x(), zoom), zoomedValue(vector.y(), zoom));
     }
 
+    /**
+     * Caclulates a pixel-perfect value.
+     */
     public static double value(final double value) {
         return floor(value * 16.0) / 16.0;
     }
 
+    /**
+     * Caclulates a pixel-perfect {@link Vector position}.
+     */
     public static Vector vector(final Vector vector) {
         return Vector.of(value(vector.x()), value(vector.y()));
     }
 
+    /**
+     * Caclulates pixel-perfect {@link Bounds}.
+     */
     public static Bounds bounds(final Bounds bounds) {
         final double x = floor(bounds.origin().x() / 2.0) * 2.0;
         final double y = floor(bounds.origin().y() / 2.0) * 2.0;
