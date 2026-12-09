@@ -76,8 +76,8 @@ class LightRendererTest {
         lightPhysics.addAffectedByShadowOccluder($$(0, 0, 10, 10));
 
         var sprite = lightRenderer.renderLight();
-        sprite.get().singleFrame().exportPng("xxx.png");
-        assertCompletelyBlack(sprite);
+
+        verifyIsIdenticalWithReferenceImage(sprite, "renderLight_lightIsBlockedByOccluder_isBlack.png");
     }
 
     @Test
@@ -86,7 +86,8 @@ class LightRendererTest {
         lightPhysics.addOccluder($$(0, 0, 10, 10));
 
         var sprite = lightRenderer.renderLight();
-        assertCompletelyBlack(sprite);
+
+        verifyIsIdenticalWithReferenceImage(sprite, "renderLight_lightIsBlockedByNoSelfOccluder_isBlack.png");
     }
 
     @Test
