@@ -20,7 +20,7 @@ public final class Pixelperfect {
      * @since 4.42.0
      */
     public static double zoomedValue(final double value, final double zoom) {
-        final double factor = zoom / 64.0;
+        final double factor = zoom / 16.0;
         return floor(value * factor) / factor;
     }
 

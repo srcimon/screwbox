@@ -21,9 +21,9 @@ class PixelperfectTest {
 
     @ParameterizedTest
     @CsvSource({
-        "10.25,1,0",
-        "30.2,4,16.0",
-        "14.2,8,8.0"
+        "10.2,1,0",
+        "17.2,3,16.0",
+        "14.2,8,14.0"
     })
     void zoomedValue_differentInputs_calculatesPixelperfectValue(double value, double zoom, double expectedValue) {
         var result = Pixelperfect.zoomedValue(value, zoom);
