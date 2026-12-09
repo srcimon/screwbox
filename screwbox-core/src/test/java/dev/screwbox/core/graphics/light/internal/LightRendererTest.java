@@ -76,6 +76,7 @@ class LightRendererTest {
         lightPhysics.addAffectedByShadowOccluder($$(0, 0, 10, 10));
 
         var sprite = lightRenderer.renderLight();
+        sprite.get().singleFrame().exportPng("xxx.png");
         assertCompletelyBlack(sprite);
     }
 
@@ -202,6 +203,7 @@ class LightRendererTest {
         lightRenderer.addBackgdropOccluder(Polygon.fromBounds($$(30, 20, 30, 20)), ShadowOptions.rounded());
         lightRenderer.addAreaLight($$(4, 4, 80, 50), Color.BLACK, 20, true);
         var sprite = lightRenderer.renderLight();
+
 
         verifyIsIdenticalWithReferenceImage(sprite, "renderLight_backdropOccluderAndAreaLightPresent_createsImage.png");
     }
