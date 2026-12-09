@@ -214,7 +214,7 @@ public class DefaultLight implements Light, Updatable {
         if (renderInProgress) {
             throw new IllegalStateException("rendering lights is already in progress");
         }
-
+    updateViewports();
         renderInProgress = true;
         if (configuration.isLightEnabled()) {
             for (final var lightRenderer : renderers) {
@@ -230,6 +230,16 @@ public class DefaultLight implements Light, Updatable {
         reinitializeRenderers();
         renderInProgress = false;
         return this;
+    }
+
+    private void updateViewports() {
+        int i = 0;
+        if(!renderers.isEmpty()) {
+            for (final var viewport : viewportManager.viewports()) {
+                renderers.get(i).updateViewport(viewport);
+                i++;
+            }
+        }
     }
 
     private void reinitializeRenderers() {

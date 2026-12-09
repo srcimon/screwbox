@@ -31,7 +31,7 @@ class LightRenderer {
 
     private final List<Runnable> postDrawingTasks = new ArrayList<>();
     private final ExecutorService executor;
-    private final Viewport viewport; // try to avoid usage within async context because of camera motion
+    private Viewport viewport; // try to avoid usage within async context because of camera motion
     private final LightPhysics lightPhysics;
     private final UnaryOperator<BufferedImage> postFilter;
     private final GraphicsConfiguration configuration;
@@ -234,5 +234,9 @@ class LightRenderer {
 
     private static Bounds createLightbox(final Vector position, final double radius) {
         return Bounds.atPosition(position, radius * 2, radius * 2);
+    }
+
+    public void updateViewport(Viewport viewport) {
+        this.viewport = viewport;
     }
 }
