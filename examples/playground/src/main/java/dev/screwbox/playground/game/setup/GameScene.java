@@ -28,7 +28,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         engine.graphics().camera().setZoomRestriction(1,8).setZoom(4);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(196);
-//engine.graphics().configuration().toggleFullscreen().setResolution(2560, 1440);
+//engine.graphics().configuration().setResolution(2560, 1440);
         engine.ui()
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
@@ -39,7 +39,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
             .setLightmapBlur(3)
-            .setLightQuality(Percent.of(0.4))
+            .setLightQuality(Percent.of(0.3))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6)
             .setSmokeCellSize(3)
