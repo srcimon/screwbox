@@ -83,23 +83,26 @@ class LightRenderer {
     }
 
     private void addPointLight(final Vector position, final double radius, final Color color, final double minAngle, final double maxAngle) {
+        final Offset offset = viewport.toCanvas(position);
+        final int screenRadius = viewport.toCanvas(radius);
+        final Bounds lightBox = createLightbox(position, radius);
+        final var screenBox = viewport.toCanvas(lightBox);
         tasks.add(() -> {
-            final Bounds lightBox = createLightbox(position, radius);
+
             if (isVisible(lightBox) && !lightPhysics.isOccluded(position)) {
                 final List<Vector> worldArea = lightPhysics.calculateArea(lightBox, minAngle, maxAngle);
                 final var area = mapToLightMap(worldArea);
-                final Offset offset = viewport.toCanvas(position);
-                final int screenRadius = viewport.toCanvas(radius);
+
                 lightmap.addPointLight(new Lightmap.PointLight(offset, screenRadius, area, color));
-                addIndirectLight(lightBox, color.opacity(), minAngle, maxAngle);
+                addIndirectLight(screenBox, lightBox, color.opacity(), minAngle, maxAngle);
             }
         });
     }
 
-    private void addIndirectLight(final Bounds lightBox, final Percent opacity, final double minAngle, final double maxAngle) {
+    private void addIndirectLight(final ScreenBounds screenBox, final Bounds lightBox, final Percent opacity, final double minAngle, final double maxAngle) {
         if (configuration.isIndirectLightEnabled()) {
             final var indirectLights = lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle);
-            final var screenBox = viewport.toCanvas(lightBox);
+
             final List<Lightmap.LightRay> rays = new ArrayList<>();
             for (final var indirectLight : indirectLights) {
                 final Offset start = viewport.toCanvas(indirectLight.ray().start());
@@ -114,24 +117,25 @@ class LightRenderer {
     }
 
     public void addDirectionalLight(final Line source, final double distance, final Color color) {
-        tasks.add(() -> {
-            final var lightBox = new DirectionalLightBox(source, distance);
-            if (lightBox.intersects(viewport.visibleArea()) && !lightPhysics.isOccluded(source)) {
+        final var lightBox = new DirectionalLightBox(source, distance);
+        if (lightBox.intersects(viewport.visibleArea()) && !lightPhysics.isOccluded(source)) {
+            final var start = viewport.toCanvas(source.center());
+            final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
+            tasks.add(() -> {
                 final List<Vector> worldArea = lightPhysics.calculateArea(lightBox);
                 final var area = mapToLightMap(worldArea);
-                final var start = viewport.toCanvas(source.center());
-                final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
                 lightmap.addDirectionalLight(new Lightmap.DirectionalLight(start, end, area, color));
-            }
-        });
+
+            });
+        }
     }
 
     public void addSpotLight(final Vector position, final double radius, final Color color) {
+        final Offset offset = viewport.toCanvas(position);
+        final int distance = viewport.toCanvas(radius);
         tasks.add(() -> {
             final Bounds lightBox = createLightbox(position, radius);
             if (isVisible(lightBox)) {
-                final Offset offset = viewport.toCanvas(position);
-                final int distance = viewport.toCanvas(radius);
                 lightmap.addSpotlight(new Lightmap.SpotLight(offset, distance, color));
             }
         });
@@ -145,9 +149,11 @@ class LightRenderer {
         final Bounds lightBox = createLightbox(position, radius);
         if (isVisible(lightBox)) {
             final OvalDrawOptions options = OvalDrawOptions.fading(color);
+            Offset canvasPosition = viewport.toCanvas(position);
+            int canvasRadius = viewport.toCanvas(radius);
             postDrawingTasks.add(() -> {
                 if (!lightPhysics.isOccluded(position)) {
-                    canvas().drawCircle(viewport.toCanvas(position), viewport.toCanvas(radius), options);
+                    canvas().drawCircle(canvasPosition, canvasRadius, options);
                 }
             });
 
