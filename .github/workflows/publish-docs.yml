@@ -38,6 +38,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: docs/build
+          name: github-pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
