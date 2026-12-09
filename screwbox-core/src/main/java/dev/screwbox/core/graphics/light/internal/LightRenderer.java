@@ -101,8 +101,8 @@ class LightRenderer {
                 final var screenBox = viewport.toCanvas(lightBox);
                 List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
                 for (final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
-                    final Offset start = viewport.toCanvas(indirectLight.ray().start());
-                    final Offset end = viewport.toCanvas(indirectLight.ray().end());
+                    final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
+                    final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
                     indirectLights.add(new TranslatedIndirectLight(start, end, indirectLight));
                 }
                 tasks.add(() -> addIndirectLight(screenBox, color.opacity(), indirectLights));
