@@ -87,32 +87,30 @@ class LightRenderer {
         final int screenRadius = viewport.toCanvas(radius);
         final Bounds lightBox = createLightbox(position, radius);
         final var screenBox = viewport.toCanvas(lightBox);
-        tasks.add(() -> {
-            if (isVisible(lightBox) && !lightPhysics.isOccluded(position)) {
+        if (isVisible(lightBox) && !lightPhysics.isOccluded(position)) {
+            tasks.add(() -> {
                 final List<Vector> worldArea = lightPhysics.calculateArea(lightBox, minAngle, maxAngle);
                 final var area = mapToLightMap(worldArea);
-
                 lightmap.addPointLight(new Lightmap.PointLight(offset, screenRadius, area, color));
-                addIndirectLight(screenBox, lightBox, color.opacity(), minAngle, maxAngle);
-            }
-        });
+                if (configuration.isIndirectLightEnabled()) {
+                    final var indirectLights = lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle);
+                    addIndirectLight(screenBox, color.opacity(), indirectLights);
+                }
+            });
+        }
     }
 
-    private void addIndirectLight(final ScreenBounds screenBox, final Bounds lightBox, final Percent opacity, final double minAngle, final double maxAngle) {
-        if (configuration.isIndirectLightEnabled()) {
-            final var indirectLights = lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle);
+    private void addIndirectLight(final ScreenBounds screenBox, final Percent opacity, List<LightPhysics.IndirectLight> indirectLights) {
+        final List<Lightmap.LightRay> rays = new ArrayList<>();
+        for (final var indirectLight : indirectLights) {
+            final Offset start = viewport.toCanvas(indirectLight.ray().start());
+            final Offset end = viewport.toCanvas(indirectLight.ray().end());
 
-            final List<Lightmap.LightRay> rays = new ArrayList<>();
-            for (final var indirectLight : indirectLights) {
-                final Offset start = viewport.toCanvas(indirectLight.ray().start());
-                final Offset end = viewport.toCanvas(indirectLight.ray().end());
-
-                final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
-                final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
-                rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
-            }
-            lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
+            final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
+            final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
+            rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
         }
+        lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
     }
 
     public void addDirectionalLight(final Line source, final double distance, final Color color) {

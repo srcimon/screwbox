@@ -35,7 +35,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
 
         engine.graphics().configuration()
-            .setIndirectLightIntensity(Percent.zero())
+            .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
             .setLightmapBlur(2)
