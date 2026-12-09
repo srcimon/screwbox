@@ -15,36 +15,39 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
         this.canvas.updateClip(clip);
     }
 
+    private static final double ART_PIXEL_SCALE = 8.0;
+
     @Override
     public Offset toCanvas(final Vector position) {
         final double x = (position.x() - camera.focus().x()) * camera.zoom() + (canvas.width() / 2.0);
         final double y = (position.y() - camera.focus().y()) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);
     }
-    public static double snapToPixel(final double value, final double zoom) {
-        return Math.floor(value * zoom) / zoom;
+
+    // Rastet auf das 4-Pixel-Raster ein, ohne die Skalierung selbst zu verändern
+    public static double snapToArtPixel(final double value, final double zoom) {
+        final double artZoom = zoom / ART_PIXEL_SCALE;
+        return Math.floor(value * artZoom) / artZoom;
     }
+
     @Override
     public Offset pixeperfectCorrect() {
-        final double snappedX = snapToPixel(camera.focus().x(), camera.zoom());
-        final double snappedY = snapToPixel(camera.focus().y(), camera.zoom());
+        final double snappedX = snapToArtPixel(camera.focus().x(), camera.zoom());
+        final double snappedY = snapToArtPixel(camera.focus().y(), camera.zoom());
 
         final double dx = camera.focus().x() - snappedX;
         final double dy = camera.focus().y() - snappedY;
 
-        // Multiplikation mit camera.zoom() statt hartcodierter 8
+        // Rest-Versatz in normalen Bildschirm-Pixeln (0 bis < 4 Pixel)
         return Offset.at(-dx * camera.zoom(), -dy * camera.zoom());
     }
 
-    public static double value(final double value) {
-        return floor(value * 2.0) / 2.0;
-    }
     @Override
-    public Offset toCanvasPixelperfect(Vector position) {
-        final double snappedFocusX = snapToPixel(camera.focus().x(), camera.zoom());
-        final double snappedFocusY = snapToPixel(camera.focus().y(), camera.zoom());
+    public Offset toCanvasPixelperfect(final Vector position) {
+        final double snappedFocusX = snapToArtPixel(camera.focus().x(), camera.zoom());
+        final double snappedFocusY = snapToArtPixel(camera.focus().y(), camera.zoom());
 
-        // Optional: Auch position.x() / y() snappen, falls sich Objekte sub-pixelweise bewegen
+        // Keine zusätzliche Skalierung – nur das gerastete Fokus-Zentrum
         final double x = (position.x() - snappedFocusX) * camera.zoom() + (canvas.width() / 2.0);
         final double y = (position.y() - snappedFocusY) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);

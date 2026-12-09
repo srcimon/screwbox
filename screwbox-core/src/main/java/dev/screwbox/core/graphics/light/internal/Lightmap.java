@@ -69,8 +69,8 @@ final class Lightmap {
 
     public Lightmap(final Size size, final int scale, final GraphicsConfiguration configuration) {
         this.image = ImageOperations.createImage(
-            Math.max(1, size.width() / scale),
-            Math.max(1, size.height() / scale));
+            Math.max(1, size.width() / scale)-50,
+            Math.max(1, size.height() / scale)-50);
         this.scale = scale;
         this.graphics = image.createGraphics();
         ImageOperations.applyHighPerformanceRenderingHints(this.graphics);
