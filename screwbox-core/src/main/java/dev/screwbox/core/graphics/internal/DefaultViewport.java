@@ -15,7 +15,7 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
         this.canvas.updateClip(clip);
     }
 
-    private static final double ART_PIXEL_SCALE = 8.0;
+    private static final double ART_PIXEL_SCALE = 2.0;
 
     @Override
     public Offset toCanvas(final Vector position) {
