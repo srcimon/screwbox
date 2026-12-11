@@ -1,6 +1,6 @@
 ### 🚀 Features & improvements
 
-- ...
+- Customize light rendering with limited opacity level count and dithering
 
 ### 🪛 Bug Fixes
 

@@ -34,14 +34,14 @@ public class GraphicsConfigurationEvent extends EventObject {
         LIGHT_BLUR,
 
         /**
-         * {@link GraphicsConfiguration#isLightDitherEnabled()} was changed.
+         * {@link GraphicsConfiguration#isLightOpacityDitherEnabled()} was changed.
          */
-        LIGHT_DITHER,
+        LIGHT_OPACITY_DITHER_ENABLED,
 
         /**
-         * {@link GraphicsConfiguration#lightAlphaLevelCount()} was changed.
+         * {@link GraphicsConfiguration#lightOpacityLevelCount()} was changed.
          */
-        LIGHT_ALPHA_LEVEL_COUNT,
+        LIGHT_OPACITY_LEVEL_COUNT,
 
         /**
          * {@link GraphicsConfiguration#lightFalloff()} was changed.

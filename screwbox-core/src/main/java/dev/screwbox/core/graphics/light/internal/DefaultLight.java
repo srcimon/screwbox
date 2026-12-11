@@ -31,6 +31,7 @@ import static dev.screwbox.core.graphics.GraphicsConfiguration.DEFAULT_RESOLUTIO
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.*;
 import static dev.screwbox.core.graphics.options.SpriteDrawOptions.scaled;
 import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
 public class DefaultLight implements Light, Updatable {
@@ -54,7 +55,7 @@ public class DefaultLight implements Light, Updatable {
         updatePostFilter();
 
         configuration.addListener(event -> {
-            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_DITHER, LIGHT_ALPHA_LEVEL_COUNT)) {
+            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_OPACITY_DITHER_ENABLED, LIGHT_OPACITY_LEVEL_COUNT)) {
                 updatePostFilter();
             } else if (event.matchesOneOf(LIGHT_QUALITY, RESOLUTION)) {
                 final double targetPixelCount = DEFAULT_RESOLUTION.height() * configuration.lightQuality().value();
@@ -69,8 +70,8 @@ public class DefaultLight implements Light, Updatable {
             if (configuration.lightmapBlur() > 0) {
                 ImageOperations.blurImage(image, configuration.lightmapBlur());
             }
-            if (configuration.lightAlphaLevelCount() > 0) {
-                ImageOperations.quantizeAlpha(image, configuration.lightAlphaLevelCount(), configuration.isLightDitherEnabled());
+            if (nonNull(configuration.lightOpacityLevelCount())) {
+                ImageOperations.quantizeAlpha(image, configuration.lightOpacityLevelCount(), configuration.isLightOpacityDitherEnabled());
             }
         };
     }

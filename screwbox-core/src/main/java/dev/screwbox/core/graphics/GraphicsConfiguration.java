@@ -11,8 +11,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_ALPHA_LEVEL_COUNT;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_DITHER;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_OPACITY_LEVEL_COUNT;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_OPACITY_DITHER_ENABLED;
+import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -56,8 +57,8 @@ public class GraphicsConfiguration {
     private int smokeCellSize = 8;
     private int smokeCellPadding = 32;
     private boolean isAutoEnableSmoke = true;
-    private boolean isLightDitherEnabled = false;
-    private int lightAlphaLevelCount = 0;
+    private boolean isLightOpacityDitherEnabled = false;
+    private Integer lightOpacityLevelCount = null;
 
     public GraphicsConfiguration(final RenderingApi renderingApi) {
         this.renderingApi = renderingApi;
@@ -536,28 +537,31 @@ public class GraphicsConfiguration {
     }
 
     //TODO document and test
-    public GraphicsConfiguration setLightDitherEnabled(final boolean isLightDitherEnabled) {
-        this.isLightDitherEnabled = isLightDitherEnabled;
-        notifyListeners(LIGHT_DITHER);
+//TODO ensure no wrong values with constructors
+    public GraphicsConfiguration setLightOpacityDitherEnabled(final boolean isLightOpacityDitherEnabled, final int lightOpacityLevelCount) {
+        this.isLightOpacityDitherEnabled = isLightOpacityDitherEnabled;
+        notifyListeners(LIGHT_OPACITY_DITHER_ENABLED);
         return this;
     }
 
     //TODO document and test
-    public boolean isLightDitherEnabled() {
-        return isLightDitherEnabled;
+    public boolean isLightOpacityDitherEnabled() {
+        return isLightOpacityDitherEnabled;
     }
 
     //TODO document and test
-    public GraphicsConfiguration setLightAlphaLevelCount(final int lightAlphaLevelCount) {
-        Validate.range(lightAlphaLevelCount, 0, 16, "alpha level count must be in range 0 (seamless) to 16");
-        this.lightAlphaLevelCount = lightAlphaLevelCount;
-        notifyListeners(LIGHT_ALPHA_LEVEL_COUNT);
+    public GraphicsConfiguration setLightOpacityLevelCount(final Integer lightOpacityLevelCount) {
+        if(nonNull(lightOpacityLevelCount)) {
+            Validate.range(lightOpacityLevelCount, 2, 16, "opacity level count must be in range 2 to 16 (barely visible) or null for seamless levels");
+        }
+        this.lightOpacityLevelCount = lightOpacityLevelCount;
+        notifyListeners(LIGHT_OPACITY_LEVEL_COUNT);
         return this;
     }
 
     //TODO document and test
-    public int lightAlphaLevelCount() {
-        return lightAlphaLevelCount;
+    public Integer lightOpacityLevelCount() {
+        return lightOpacityLevelCount;
     }
 
     /**
