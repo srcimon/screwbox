@@ -155,7 +155,7 @@ public class DefaultCamera implements Camera, Updatable {
         //TODO add option to enforce pixelperfect camera!
     }
 
-    public void setFocus(Vector focus) {
+    public void setFocus(final Vector focus) {
         this.focus = focus;
     }
 }
