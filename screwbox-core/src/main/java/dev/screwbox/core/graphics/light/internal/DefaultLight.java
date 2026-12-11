@@ -140,7 +140,7 @@ public class DefaultLight implements Light, Updatable {
         Validate.isTrue(occluder.isClosed(), "occluder must be closed");
 
         for (final var renderer : renderers) {
-            renderer.addBackgdropOccluder(occluder, options);
+            renderer.addBackdropOccluder(occluder, options);
         }
         return this;
     }
