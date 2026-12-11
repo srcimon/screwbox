@@ -300,7 +300,7 @@ final class Lightmap {
     }
 
     private void renderOrthographicWall(final ScreenBounds orthographicWall) {
-              final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
+        final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
             if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
                 final var clip = toImageBounds(orthographicWall);
