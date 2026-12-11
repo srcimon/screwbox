@@ -37,6 +37,21 @@ class GraphicsConfigurationTest {
     }
 
     @Test
+    void setLightFalloff_half_updatesOptionAndNotifiesListeners() {
+        graphicsConfiguration.setLightFalloff(Percent.half());
+
+        assertThat(graphicsConfiguration.lightFalloff()).isEqualTo(Percent.half());
+        verifyEventPosted(LIGHT_FALLOFF, times(1));
+    }
+
+    @Test
+    void setLightFalloff_null_throwsException() {
+        assertThatThrownBy(() -> graphicsConfiguration.setLightFalloff(null))
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("light falloff must not be null");
+    }
+
+    @Test
     void addListener_listenerNull_throwsException() {
         assertThatThrownBy(() -> graphicsConfiguration.addListener(null))
             .isInstanceOf(NullPointerException.class)
@@ -49,7 +64,6 @@ class GraphicsConfigurationTest {
 
         assertThat(graphicsConfiguration.lightmapBlur()).isEqualTo(2);
         verifyEventPosted(LIGHT_BLUR, times(1));
-
     }
 
     @Test

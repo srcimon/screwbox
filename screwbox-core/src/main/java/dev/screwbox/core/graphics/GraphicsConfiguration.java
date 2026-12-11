@@ -465,7 +465,7 @@ public class GraphicsConfiguration {
     /**
      * Configures the falloff of lights. Can be used to set a specific light mood.
      */
-    public GraphicsConfiguration lightFalloff(final Percent lightFalloff) {
+    public GraphicsConfiguration setLightFalloff(final Percent lightFalloff) {
         this.lightFalloff = requireNonNull(lightFalloff, "light falloff must not be null");
         notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_FALLOFF);
         return this;
