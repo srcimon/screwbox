@@ -58,7 +58,7 @@ class LightRenderer {
         return lightmap.scale();
     }
 
-    public void addBackgdropOccluder(final Polygon occluder, final ShadowOptions options) {
+    public void addBackdropOccluder(final Polygon occluder, final ShadowOptions options) {
         final var shadowArea = mapToLightMap(occluder.definitionNotes());
         final var occluderArea = options.offset().isZero() ? shadowArea : mapToLightMap(occluder.move(options.offset()).definitionNotes());
         final var box = shadowArea.getBounds();
