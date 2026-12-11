@@ -326,16 +326,22 @@ public class FluidSimulation {
     private void setBoundaryVelocity() {
         for (int i = 0; i < resolution; i++) {
             // top
-            velocityX[i] = 0; velocityY[i] = 0; velocityX0[i] = 0; velocityY0[i] = 0;
+            velocityX[i] = 0;
+            velocityY[i] = 0;
+            velocityX0[i] = 0;
+            velocityY0[i] = 0;
 
             // bottom
-            velocityX[(resolution-1)*resolution + i] = 0; velocityY[(resolution-1)*resolution + i] = 0;
+            velocityX[(resolution-1)*resolution + i] = 0;
+            velocityY[(resolution-1)*resolution + i] = 0;
 
             // left
-            velocityX[i*resolution] = 0; velocityY[i*resolution] = 0;
+            velocityX[i*resolution] = 0;
+            velocityY[i*resolution] = 0;
 
             // right
-            velocityX[i*resolution + resolution-1] = 0; velocityY[i*resolution + resolution-1] = 0;
+            velocityX[i*resolution + resolution-1] = 0;
+            velocityY[i*resolution + resolution-1] = 0;
         }
     }
 
