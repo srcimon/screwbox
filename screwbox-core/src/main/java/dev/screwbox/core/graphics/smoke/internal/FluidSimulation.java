@@ -163,7 +163,7 @@ public class FluidSimulation {
         advect(densityA, densityA0, velocityX, velocityY, delta);
 
         // avoid velocity stacking at boundary
-//        resetBoundaryVelocity();
+        resetBoundaryVelocity();
     }
 
     private void diffuseVelocity(final double delta, final double diffuse, final int iterations) {
