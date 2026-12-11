@@ -71,6 +71,7 @@ public class DefaultLight implements Light, Updatable {
             ? bufferedImage -> bufferedImage
             : bufferedImage -> {
             ImageOperations.blurImage(bufferedImage, configuration.lightmapBlur());
+            ImageOperations.quantizeAlpha(bufferedImage, 4, true);//TODO configure
             return bufferedImage;
         };
     }

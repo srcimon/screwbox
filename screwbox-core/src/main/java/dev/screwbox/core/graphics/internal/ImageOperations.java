@@ -1,7 +1,5 @@
 package dev.screwbox.core.graphics.internal;
 
-import dev.screwbox.core.Duration;
-import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.utils.Validate;
@@ -142,21 +140,21 @@ public final class ImageOperations {
     }
 
 
-    private static final int[] bayerOffsets = {
+    private static final int[] BAYER_OFFSETS = {
         -8, 0, -6, 2,
         4, -4, 6, -2,
         -5, 3, -7, 1,
         7, -1, 5, -3
     };
 
-    public static void quantizeRetroStyleAlphaOnlyBlind(int[] pixels, int alphaLevels) {
+    public static void quantizeAlpha(BufferedImage image, int alphaLevels, boolean useDither) {
+        final int[] pixels = getPixelValues(image);
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
         int len = pixels.length;
 
         int aStep = (alphaLevels > 1) ? (255 / (alphaLevels - 1)) : 1;
         int aMaxIdx = alphaLevels - 1;
         int aRoundOffset = (alphaLevels > 1) ? (aStep / 2) + 1 : 0;
-
 
         for (int i = 0; i < len; i++) {
             int p = pixels[i];
@@ -165,7 +163,9 @@ public final class ImageOperations {
             int x = i & 255;
             int y = i >>> 8;
             int ditherIdx = (y & 3) << 2 | (x & 3);
-            int adjustedAlpha = a + bayerOffsets[ditherIdx];//TODO configure useDither?
+            int adjustedAlpha = useDither ?
+                a + BAYER_OFFSETS[ditherIdx]
+                : a;//TODO configure useDither?
 
             if (adjustedAlpha < 0) adjustedAlpha = 0;
             else if (adjustedAlpha > 255) adjustedAlpha = 255;
