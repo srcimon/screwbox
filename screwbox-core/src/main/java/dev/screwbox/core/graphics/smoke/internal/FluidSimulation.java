@@ -163,7 +163,7 @@ public class FluidSimulation {
         advect(densityA, densityA0, velocityX, velocityY, delta);
 
         // avoid velocity stacking at boundary
-        resetBoundaryVelocity();
+//        resetBoundaryVelocity();
     }
 
     private void diffuseVelocity(final double delta, final double diffuse, final int iterations) {
@@ -333,16 +333,19 @@ public class FluidSimulation {
             velocityY0[i] = 0;
 
             // bottom
-            velocityX[(resolution-1)*resolution + i] = 0;
-            velocityY[(resolution-1)*resolution + i] = 0;
+            final int bottomIndex = resolutionMinusOne * resolution + i;
+            velocityX[bottomIndex] = 0;
+            velocityY[bottomIndex] = 0;
 
             // left
-            velocityX[i*resolution] = 0;
-            velocityY[i*resolution] = 0;
+            final int leftIndex = i * resolution;
+            velocityX[leftIndex] = 0;
+            velocityY[leftIndex] = 0;
 
             // right
-            velocityX[i*resolution + resolution-1] = 0;
-            velocityY[i*resolution + resolution-1] = 0;
+            final int rightIndex = leftIndex + resolutionMinusOne;
+            velocityX[rightIndex] = 0;
+            velocityY[rightIndex] = 0;
         }
     }
 
