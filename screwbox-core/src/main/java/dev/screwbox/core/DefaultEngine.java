@@ -127,10 +127,10 @@ class DefaultEngine implements Engine {
         final var cursorLockInSupport = new CursorLockInSupport(robot, mouse);
         window = new DefaultWindow(frame, configuration, graphicsDevice, renderPipeline, cursorLockInSupport);
         new DragAndDropSupport(frame, window::onFileDrop);
-        final AudioAdapter audioAdapter = new AudioAdapter();
-        final AudioConfiguration audioConfiguration = new AudioConfiguration();
-        final AudioLinePool audioLinePool = new AudioLinePool(audioAdapter, audioConfiguration);
-        final MicrophoneMonitor microphoneMonitor = new MicrophoneMonitor(executor, audioAdapter, audioConfiguration);
+        final var audioAdapter = new AudioAdapter();
+        final var audioConfiguration = new AudioConfiguration();
+        final var audioLinePool = new AudioLinePool(audioAdapter, audioConfiguration);
+        final var microphoneMonitor = new MicrophoneMonitor(executor, audioAdapter, audioConfiguration);
         scenes = new DefaultScenes(this, executor, postProcessing);
 
         final var light = new DefaultLight(configuration, viewportManager, executor);
