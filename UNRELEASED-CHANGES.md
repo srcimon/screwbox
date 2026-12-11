@@ -1,6 +1,6 @@
 ### 🚀 Features & improvements
 
-- Customize light rendering with limited opacity level count and dithering
+- Customize light rendering with light stepping and dithering
 
 ### 🪛 Bug Fixes
 
@@ -10,7 +10,7 @@
 ### 🧽 Cleanup & refactoring
 
 - Renamed `GraphicsConfiguration.setLightFalloff()` for consistency
-- Improved rendering performance when using orthographic walls
+- Slightly improved rendering performance when using orthographic walls
 
 ### 📦 Dependency updates
 
