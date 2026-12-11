@@ -33,8 +33,15 @@ public class GraphicsConfigurationEvent extends EventObject {
          */
         LIGHT_BLUR,
 
-        //TODO document
+        /**
+         * {@link GraphicsConfiguration#isLightDitherEnabled()} was changed.
+         */
         LIGHT_DITHER,
+
+        /**
+         * {@link GraphicsConfiguration#lightAlphaLevelCount()} was changed.
+         */
+        LIGHT_ALPHA_LEVEL_COUNT,
 
         /**
          * {@link GraphicsConfiguration#lightFalloff()} was changed.

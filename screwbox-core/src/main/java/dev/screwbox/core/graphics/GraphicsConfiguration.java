@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_ALPHA_LEVEL_COUNT;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_DITHER;
 import static java.util.Objects.requireNonNull;
 
@@ -56,6 +57,7 @@ public class GraphicsConfiguration {
     private int smokeCellPadding = 32;
     private boolean isAutoEnableSmoke = true;
     private boolean isLightDitherEnabled = false;
+    private int lightAlphaLevelCount = 0;
 
     public GraphicsConfiguration(final RenderingApi renderingApi) {
         this.renderingApi = renderingApi;
@@ -534,14 +536,28 @@ public class GraphicsConfiguration {
     }
 
     //TODO document and test
-    public void setLightDitherEnabled(final boolean isLightDitherEnabled) {
+    public GraphicsConfiguration setLightDitherEnabled(final boolean isLightDitherEnabled) {
         this.isLightDitherEnabled = isLightDitherEnabled;
         notifyListeners(LIGHT_DITHER);
+        return this;
     }
 
     //TODO document and test
     public boolean isLightDitherEnabled() {
         return isLightDitherEnabled;
+    }
+
+    //TODO document and test
+    public GraphicsConfiguration setLightAlphaLevelCount(final int lightAlphaLevelCount) {
+        Validate.range(lightAlphaLevelCount, 0, 16, "alpha level count must be in range 0 (seamless) to 16");
+        this.lightAlphaLevelCount = lightAlphaLevelCount;
+        notifyListeners(LIGHT_ALPHA_LEVEL_COUNT);
+        return this;
+    }
+
+    //TODO document and test
+    public int lightAlphaLevelCount() {
+        return lightAlphaLevelCount;
     }
 
     /**

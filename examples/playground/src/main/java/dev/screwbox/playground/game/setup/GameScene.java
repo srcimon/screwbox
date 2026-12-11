@@ -38,12 +38,14 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
-            .setLightmapBlur(2)
+            .setLightmapBlur(0)
             .setLightQuality(Percent.of(0.4))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6)
             .setSmokeCellSize(3)
             .setSmokeBlur(3)
+//            .setLightAlphaLevelCount(3)
+//            .setLightDitherEnabled(true)
             .setSmokeScale(4);
 
         final var smokeOrder = gameConfig.map().layerWithName("smoke")

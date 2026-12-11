@@ -26,13 +26,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
-import java.util.function.UnaryOperator;
 
 import static dev.screwbox.core.graphics.GraphicsConfiguration.DEFAULT_RESOLUTION;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_BLUR;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_DITHER;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_QUALITY;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.RESOLUTION;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.*;
 import static dev.screwbox.core.graphics.options.SpriteDrawOptions.scaled;
 import static java.util.Objects.isNull;
 import static java.util.Objects.requireNonNull;
@@ -58,7 +54,7 @@ public class DefaultLight implements Light, Updatable {
         updatePostFilter();
 
         configuration.addListener(event -> {
-            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_DITHER)) {
+            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_DITHER, LIGHT_ALPHA_LEVEL_COUNT)) {
                 updatePostFilter();
             } else if (event.matchesOneOf(LIGHT_QUALITY, RESOLUTION)) {
                 final double targetPixelCount = DEFAULT_RESOLUTION.height() * configuration.lightQuality().value();
@@ -69,33 +65,15 @@ public class DefaultLight implements Light, Updatable {
     }
 
     private void updatePostFilter() {
-//        if (configuration.lightmapBlur() == 0 && configuration.isLightDitherEnabled())
-//            postFilter = image -> {
-//                ImageOperations.blurImage(image, configuration.lightmapBlur());
-//                ImageOperations.quantizeAlpha(image, 4, true);
-//                return image;
-//            };
-
-        postFilter = (Consumer<BufferedImage>) image -> {
-            ImageOperations.blurImage(image, configuration.lightmapBlur());
-            ImageOperations.quantizeAlpha(image, 4, true);
+        postFilter = image -> {
+            if (configuration.lightmapBlur() > 0) {
+                ImageOperations.blurImage(image, configuration.lightmapBlur());
+            }
+            if (configuration.lightAlphaLevelCount() > 0) {
+                ImageOperations.quantizeAlpha(image, configuration.lightAlphaLevelCount(), configuration.isLightDitherEnabled());
+            }
         };
     }
-
-//        && configuration.lightOpacityLevelCount()
-
-//    postFilter =configuration.lightmapBlur()==0
-//        ?bufferedImage ->bufferedImage
-//            :bufferedImage ->
-//
-//    {
-//        ImageOperations.blurImage(bufferedImage, configuration.lightmapBlur());
-//        ImageOperations.quantizeAlpha(bufferedImage, 4, true);//TODO configure
-//        return bufferedImage;
-//    }
-//
-//    ;
-//}
 
     @Override
     public Light addDirectionalLight(final Line source, final double distance, final Color color) {
