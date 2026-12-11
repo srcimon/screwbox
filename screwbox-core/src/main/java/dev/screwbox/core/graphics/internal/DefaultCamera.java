@@ -12,6 +12,7 @@ import dev.screwbox.core.utils.Pixelperfect;
 import dev.screwbox.core.utils.Validate;
 
 import static dev.screwbox.core.Vector.$;
+import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
@@ -144,8 +145,12 @@ public class DefaultCamera implements Camera, Updatable {
         updateFocus();
     }
 
+    private Double pixelSnap;//TODO configure
     private void updateFocus() {
         final var notPerfectFocus = this.position.add(shake);
-        this.focus = Pixelperfect.vector(notPerfectFocus);//TODO add option to enforce pixelperfect camera!
+        this.focus = isNull(pixelSnap)
+            ? Pixelperfect.vector(notPerfectFocus)
+            : Pixelperfect.zoomedVector(notPerfectFocus, 16.0 / pixelSnap);
+        //TODO add option to enforce pixelperfect camera!
     }
 }
