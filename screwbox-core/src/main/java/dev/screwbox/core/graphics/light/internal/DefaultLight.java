@@ -55,7 +55,7 @@ public class DefaultLight implements Light, Updatable {
         updatePostFilter();
 
         configuration.addListener(event -> {
-            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_OPACITY_DITHER_ENABLED, LIGHT_OPACITY_LEVEL_COUNT)) {
+            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_DITHERING_ENABLED, LIGHT_OPACITY_STEP_COUNT)) {
                 updatePostFilter();
             } else if (event.matchesOneOf(LIGHT_QUALITY, RESOLUTION)) {
                 final double targetPixelCount = DEFAULT_RESOLUTION.height() * configuration.lightQuality().value();
@@ -70,8 +70,8 @@ public class DefaultLight implements Light, Updatable {
             if (configuration.lightmapBlur() > 0) {
                 ImageOperations.blurImage(image, configuration.lightmapBlur());
             }
-            if (nonNull(configuration.lightOpacityLevelCount())) {
-                ImageOperations.quantizeAlpha(image, configuration.lightOpacityLevelCount(), configuration.isLightOpacityDitherEnabled());
+            if (nonNull(configuration.lightOpacityStepCount())) {
+                ImageOperations.quantizeAlpha(image, configuration.lightOpacityStepCount(), configuration.isLightDitheringEnabled());
             }
         };
     }
