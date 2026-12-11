@@ -1,5 +1,7 @@
 package dev.screwbox.core.graphics.internal;
 
+import dev.screwbox.core.Duration;
+import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.utils.Validate;
@@ -131,7 +133,9 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
         blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
         blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
+        Time t = Time.now();
         quantizeRetroStyle(pixels, 4, 4);
+        System.out.println(Duration.since(t).nanos());
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -141,27 +145,45 @@ public final class ImageOperations {
     public static int[] quantizeRetroStyle(int[] pixels, int rgbBits, int alphaLevels) {
         if (pixels == null) return null;
 
-        int rgbLevels = 1 << clamp(rgbBits, 1, 8);
-        int[] out = new int[pixels.length];
-        int aLevels = clamp(alphaLevels, 1, 256);
+        int len = pixels.length;
+        int[] out = new int[len];
 
-        // Use ordered dithering for alpha to prevent banding
+        // Clamp inputs once
+        int rgbLevels = 1 << (rgbBits < 1 ? 1 : (Math.min(rgbBits, 8)));
+        int aLevels = alphaLevels < 1 ? 1 : (Math.min(alphaLevels, 256));
+
+        // Precompute step and rounding offset for RGB
+        // We want to map 0-255 to 0-(levels-1)
+        int rgbStep = 255 / (rgbLevels - 1);
+        int rgbRoundOffset = (rgbStep / 2) + 1; // For rounding: (v + offset) / step
+
+        // Precompute alpha dithering parameters
+        // Bayer matrix: {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
+        // Values range from -8 to +7 (since max is 15, min is 0, center is 8)
         int[] bayerAlpha = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 
-        for (int i = 0; i < pixels.length; i++) {
+        // Precompute alpha quantization step
+        int aStep = (aLevels > 1) ? (255 / (aLevels - 1)) : 0;
+        int aRoundOffset = (aLevels > 1) ? (aStep / 2) + 1 : 0;
+
+        for (int i = 0; i < len; i++) {
             int p = pixels[i];
+
+            // Unpack channels
             int a = (p >>> 24) & 0xFF;
             int r = (p >> 16) & 0xFF;
             int g = (p >> 8) & 0xFF;
             int b = p & 0xFF;
 
-            // --- STEP 1: Quantize RGB FIRST ---
-            int qR = quantizeChannel(r, rgbLevels);
-            int qG = quantizeChannel(g, rgbLevels);
-            int qB = quantizeChannel(b, rgbLevels);
+            // --- STEP 1: Quantize RGB (Inlined & Optimized) ---
+            // Map [0,255] to [0, rgbLevels-1] using integer arithmetic
+            int qR = quantizeChannelFast(r, rgbLevels, rgbStep, rgbRoundOffset);
+            int qG = quantizeChannelFast(g, rgbLevels, rgbStep, rgbRoundOffset);
+            int qB = quantizeChannelFast(b, rgbLevels, rgbStep, rgbRoundOffset);
 
-            // Calculate luminance of the quantized color
-            int luminance = (qR * 77 + qG * 150 + qB * 29) >> 8; // Approximated
+            // Luminance approximation (Y = 0.299R + 0.587G + 0.114B)
+            // Using integers: (R*77 + G*150 + B*29) / 256
+            int luminance = (qR * 77 + qG * 150 + qB * 29) >> 8;
 
             // --- STEP 2: Smart Alpha Quantization ---
             int qAlpha;
@@ -170,55 +192,70 @@ public final class ImageOperations {
                 // Hard on/off: If alpha is high OR color is bright, keep it
                 qAlpha = (a > 127 || luminance > 128) ? 255 : 0;
             } else {
-                // Use dithering to smooth the alpha bands
-                int x = i % 256; // Simple pseudo-spatial dithering
-                int y = i / 256;
-                int ditherOffset = bayerAlpha[(y & 3) * 4 + (x & 3)] - 8; // -8 to +8
+                // Pseudo-spatial dithering (preserving original logic structure)
+                // Note: i % 256 and i / 256 are fast but assume a 256-wide grid for dither pattern
+                int x = i & 255;      // i % 256
+                int y = i >>> 8;      // i / 256
 
-                int adjustedAlpha = clamp(a + ditherOffset, 0, 255);
+                // Get Bayer offset (-8 to +7)
+                int ditherIndex = (y & 3) * 4 + (x & 3);
+                int ditherOffset = bayerAlpha[ditherIndex] - 8;
 
-                // Quantize
-                int step = 255 / (aLevels - 1);
-                int idx = (int) ((adjustedAlpha + step / 2.0f) / step);
-                idx = clamp(idx, 0, aLevels - 1);
-                qAlpha = idx * step;
+                // Adjust alpha with dithering
+                int adjustedAlpha = a + ditherOffset;
 
-                // Force max to 255
+                // Clamp adjustedAlpha to [0, 255]
+                if (adjustedAlpha < 0) adjustedAlpha = 0;
+                else if (adjustedAlpha > 255) adjustedAlpha = 255;
+
+                // Quantize to aLevels steps
+                // Formula: idx = (v + roundOffset) / step
+                int idx = (adjustedAlpha + aRoundOffset) / aStep;
+
+                // Clamp idx to [0, aLevels-1]
+                if (idx < 0) idx = 0;
+                else if (idx > aLevels - 1) idx = aLevels - 1;
+
+                qAlpha = idx * aStep;
+
+                // Force max to 255 to avoid rounding errors
                 if (idx == aLevels - 1) qAlpha = 255;
 
-                // CRITICAL: If the color is very bright, ensure it's not made transparent
-                // by dithering. If luminance is high, bump alpha to at least the middle band.
-                if (luminance > 200 && qAlpha < step) {
-                    qAlpha = step; // At least semi-transparent
+                // CRITICAL: Prevent bright colors from becoming too transparent due to dithering
+                if (luminance > 200 && qAlpha < aStep) {
+                    qAlpha = aStep;
                 }
             }
 
             // --- STEP 3: Final Reconstruction ---
             if (qAlpha == 0) {
-                out[i] = 0x00000000; // Fully transparent
+                out[i] = 0; // Fully transparent (ARGB: 00RRGGBB with A=0 is 0)
             } else {
+                // Pack ARGB
                 out[i] = (qAlpha << 24) | (qR << 16) | (qG << 8) | qB;
             }
 
+            // Update input array in-place (as in original)
             pixels[i] = out[i];
         }
+
         return out;
     }
 
-    private static int quantizeChannel(int value, int levels) {
-        int v = clamp(value, 0, 255);
+    // Fast inline quantizer: avoids method call overhead
+    private static int quantizeChannelFast(int v, int levels, int step, int roundOffset) {
         if (levels >= 256) return v;
         if (levels <= 1) return 0;
-        int step = 255 / (levels - 1);
-        int idx = (int) ((v + step / 2.0f) / step);
-        idx = clamp(idx, 0, levels - 1);
-        int qv = idx * step;
-        if (idx == levels - 1) qv = 255;
-        return qv;
-    }
 
-    private static int clamp(int v, int lo, int hi) {
-        return Math.max(lo, Math.min(hi, v));
+        // v is already 0-255, no need to clamp lower/upper strictly before division
+        // but ensure it doesn't overflow the index
+        int idx = (v + roundOffset) / step;
+        if (idx >= levels) idx = levels - 1;
+        if (idx < 0) idx = 0; // Safe guard, though v>=0
+
+        int qv = idx * step;
+        if (idx == levels - 1) qv = 255; // Ensure top level is max
+        return qv;
     }
 
 
@@ -256,23 +293,6 @@ public final class ImageOperations {
         }
     }
 
-    public static int[] quantizeToPalette(int[] pixels, int[] palette) {
-        int[] out = new int[pixels.length];
-        for (int i=0; i<pixels.length; i++) {
-            int p = pixels[i];
-            int ar = (p >> 16) & 0xFF, ag = (p >> 8) & 0xFF, ab = p & 0xFF, aa = (p >>> 24) & 0xFF;
-            int best = 0, bestDist = Integer.MAX_VALUE;
-            for (int j=0; j<palette.length; j++) {
-                int cp = palette[j];
-                int pr = (cp >> 16) & 0xFF, pg = (cp >> 8) & 0xFF, pb = cp & 0xFF, pa = (cp >>> 24) & 0xFF;
-                int dr = ar - pr, dg = ag - pg, db = ab - pb, da = aa - pa;
-                int dist = dr*dr + dg*dg + db*db + da*da; // or ignore alpha
-                if (dist < bestDist) { bestDist=dist; best=j; }
-            }
-            out[i] = palette[best];
-        }
-        return out;
-    }
 
     private static void blurPassVertical(final int[] in, final int[] out, final int width, final int height, final int radius) {
         final float scale = 1.0f / (radius * 2 + 1);
