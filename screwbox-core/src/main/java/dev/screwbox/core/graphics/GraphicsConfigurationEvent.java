@@ -33,6 +33,9 @@ public class GraphicsConfigurationEvent extends EventObject {
          */
         LIGHT_BLUR,
 
+        //TODO document
+        LIGHT_DITHER,
+
         /**
          * {@link GraphicsConfiguration#lightFalloff()} was changed.
          */
@@ -144,5 +147,15 @@ public class GraphicsConfigurationEvent extends EventObject {
      */
     public ConfigurationProperty changedProperty() {
         return changedProperty;
+    }
+
+    //TODO new feature, change
+    public boolean matchesOneOf(final ConfigurationProperty... properties) {
+        for (final var property : properties) {
+            if (property == changedProperty) {
+                return true;
+            }
+        }
+        return false;
     }
 }

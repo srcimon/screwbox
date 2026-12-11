@@ -60,7 +60,9 @@ class LightRendererTest {
         viewport = new DefaultViewport(canvas, new DefaultCamera(canvas));
         executor = Executors.newSingleThreadExecutor();
         final var lightmap = new Lightmap(viewport.canvas().size(), 4, configuration);
-        lightRenderer = new LightRenderer(lightPhysics, executor, viewport, configuration, lightmap, postFilter -> postFilter);
+        lightRenderer = new LightRenderer(lightPhysics, executor, viewport, configuration, lightmap, image -> {
+
+        });
     }
 
     @Test

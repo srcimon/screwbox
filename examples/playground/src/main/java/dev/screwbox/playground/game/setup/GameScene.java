@@ -33,7 +33,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
             .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
-engine.loop().unlockFps();
+
         engine.graphics().configuration()
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)

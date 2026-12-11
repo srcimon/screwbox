@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_DITHER;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -54,6 +55,7 @@ public class GraphicsConfiguration {
     private int smokeCellSize = 8;
     private int smokeCellPadding = 32;
     private boolean isAutoEnableSmoke = true;
+    private boolean isLightDitherEnabled = false;
 
     public GraphicsConfiguration(final RenderingApi renderingApi) {
         this.renderingApi = renderingApi;
@@ -529,6 +531,17 @@ public class GraphicsConfiguration {
      */
     public RenderingApi renderingApi() {
         return renderingApi;
+    }
+
+    //TODO document and test
+    public void setLightDitherEnabled(final boolean isLightDitherEnabled) {
+        this.isLightDitherEnabled = isLightDitherEnabled;
+        notifyListeners(LIGHT_DITHER);
+    }
+
+    //TODO document and test
+    public boolean isLightDitherEnabled() {
+        return isLightDitherEnabled;
     }
 
     /**

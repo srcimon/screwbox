@@ -23,7 +23,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-import java.util.function.UnaryOperator;
+import java.util.function.Consumer;
 
 import static java.util.Objects.nonNull;
 
@@ -33,7 +33,7 @@ class LightRenderer {
     private final ExecutorService executor;
     Viewport viewport; // do not use in async context to avoid flickering!
     private final LightPhysics lightPhysics;
-    private final UnaryOperator<BufferedImage> postFilter;
+    private final Consumer<BufferedImage> postFilter;
     private final GraphicsConfiguration configuration;
     private final Lightmap lightmap;
 
@@ -45,7 +45,7 @@ class LightRenderer {
                   final Viewport viewport,
                   final GraphicsConfiguration configuration,
                   final Lightmap lightmap,
-                  final UnaryOperator<BufferedImage> postFilter) {
+                  final Consumer<BufferedImage> postFilter) {
         this.executor = executor;
         this.lightPhysics = lightPhysics;
         this.viewport = viewport;
@@ -196,8 +196,8 @@ class LightRenderer {
                 task.run();
             }
             final BufferedImage image = lightmap.createImage();
-            final var filtered = postFilter.apply(image);
-            return Sprite.fromImage(filtered);
+            postFilter.accept(image);
+            return Sprite.fromImage(image);
         });
         executor.submit(asset::load);
         return asset;

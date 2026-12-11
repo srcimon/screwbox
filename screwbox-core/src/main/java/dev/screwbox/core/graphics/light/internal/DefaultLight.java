@@ -25,10 +25,12 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 import static dev.screwbox.core.graphics.GraphicsConfiguration.DEFAULT_RESOLUTION;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_BLUR;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_DITHER;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_QUALITY;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.RESOLUTION;
 import static dev.screwbox.core.graphics.options.SpriteDrawOptions.scaled;
@@ -42,7 +44,7 @@ public class DefaultLight implements Light, Updatable {
     private final List<LightRenderer> renderers = new ArrayList<>();
     private final GraphicsConfiguration configuration;
     private LightPhysics lightPhysics;
-    private UnaryOperator<BufferedImage> postFilter;
+    private Consumer<BufferedImage> postFilter;
     private Percent ambientLight = Percent.zero();
     private boolean renderInProgress = false;
     private LensFlare defaultLensFlare = LensFlareBundle.SHY.get();
@@ -56,9 +58,9 @@ public class DefaultLight implements Light, Updatable {
         updatePostFilter();
 
         configuration.addListener(event -> {
-            if (LIGHT_BLUR.equals(event.changedProperty())) {
+            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_DITHER)) {
                 updatePostFilter();
-            } else if (LIGHT_QUALITY.equals(event.changedProperty()) || RESOLUTION.equals(event.changedProperty())) {
+            } else if (event.matchesOneOf(LIGHT_QUALITY, RESOLUTION)) {
                 final double targetPixelCount = DEFAULT_RESOLUTION.height() * configuration.lightQuality().value();
                 final double uncappedScale = configuration.resolution().height() / targetPixelCount;
                 scale = (int) Math.clamp(uncappedScale, 1.0, 64.0);
@@ -67,14 +69,33 @@ public class DefaultLight implements Light, Updatable {
     }
 
     private void updatePostFilter() {
-        postFilter = configuration.lightmapBlur() == 0
-            ? bufferedImage -> bufferedImage
-            : bufferedImage -> {
-            ImageOperations.blurImage(bufferedImage, configuration.lightmapBlur());
-            ImageOperations.quantizeAlpha(bufferedImage, 4, true);//TODO configure
-            return bufferedImage;
+//        if (configuration.lightmapBlur() == 0 && configuration.isLightDitherEnabled())
+//            postFilter = image -> {
+//                ImageOperations.blurImage(image, configuration.lightmapBlur());
+//                ImageOperations.quantizeAlpha(image, 4, true);
+//                return image;
+//            };
+
+        postFilter = (Consumer<BufferedImage>) image -> {
+            ImageOperations.blurImage(image, configuration.lightmapBlur());
+            ImageOperations.quantizeAlpha(image, 4, true);
         };
     }
+
+//        && configuration.lightOpacityLevelCount()
+
+//    postFilter =configuration.lightmapBlur()==0
+//        ?bufferedImage ->bufferedImage
+//            :bufferedImage ->
+//
+//    {
+//        ImageOperations.blurImage(bufferedImage, configuration.lightmapBlur());
+//        ImageOperations.quantizeAlpha(bufferedImage, 4, true);//TODO configure
+//        return bufferedImage;
+//    }
+//
+//    ;
+//}
 
     @Override
     public Light addDirectionalLight(final Line source, final double distance, final Color color) {
