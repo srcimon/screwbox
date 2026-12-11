@@ -1,8 +1,6 @@
 package dev.screwbox.core.graphics.light.internal;
 
-import dev.screwbox.core.Duration;
 import dev.screwbox.core.Percent;
-import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.GraphicsConfiguration;
 import dev.screwbox.core.graphics.Offset;
@@ -145,11 +143,7 @@ final class Lightmap {
         }
         var exlusiveArea = new Area(new Rectangle(0, 0, image.getWidth(), image.getHeight()));
         for (final var wall : orthographicWalls) {
-            int x = Math.floorDiv(wall.x(), scale);
-            int y = Math.floorDiv(wall.y(), scale);
-            int w = Math.ceilDiv(wall.width(), scale);
-            int h = Math.ceilDiv(wall.height(), scale);
-            Area rhs = new Area(new Rectangle(x, y, w, h));
+            Area rhs = new Area(toImageBounds(wall));
             exlusiveArea.subtract(rhs);
         }
         return exlusiveArea;
@@ -306,18 +300,21 @@ final class Lightmap {
     }
 
     private void renderOrthographicWall(final ScreenBounds orthographicWall) {
+              final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
+        for (final var light : pointLights) {
+            if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
+                final var clip = toImageBounds(orthographicWall);
+                renderPointLight(light, clip);
+            }
+        }
+    }
+
+    private Rectangle2D.Double toImageBounds(ScreenBounds orthographicWall) {
         final int startX = Math.floorDiv(orthographicWall.x(), scale);
         final int startY = Math.floorDiv(orthographicWall.y(), scale);
         final int endX = Math.ceilDiv(orthographicWall.x() + orthographicWall.width(), scale);
         final int endY = Math.ceilDiv(orthographicWall.y() + orthographicWall.height(), scale);
-
-        final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
-        for (final var light : pointLights) {
-            if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
-                final var clip = new Rectangle2D.Double(startX, startY, endX - startX, endY - startY);
-                renderPointLight(light, clip);
-            }
-        }
+        return new Rectangle2D.Double(startX, startY, endX - startX, endY - startY);
     }
 
     private static ScreenBounds createLightBox(final Offset position, final int radius) {
