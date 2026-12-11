@@ -1,5 +1,7 @@
 package dev.screwbox.core.graphics.internal;
 
+import dev.screwbox.core.Duration;
+import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.utils.Validate;
@@ -132,7 +134,9 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
         blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
         blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
+        Time t = Time.now();
         quantizeRetroStyleAlphaOnlyBlind(pixels, 4);
+        System.out.println(Duration.since(t).nanos());
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -163,7 +167,7 @@ public final class ImageOperations {
             int x = i & 255;
             int y = i >>> 8;
             int ditherIdx = (y & 3) << 2 | (x & 3);
-            int adjustedAlpha = a + bayerOffsets[ditherIdx];
+            int adjustedAlpha = a + bayerOffsets[ditherIdx];//TODO configure useDither?
 
             if (adjustedAlpha < 0) adjustedAlpha = 0;
             else if (adjustedAlpha > 255) adjustedAlpha = 255;
