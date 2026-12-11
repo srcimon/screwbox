@@ -1,6 +1,8 @@
 package dev.screwbox.core.graphics.light.internal;
 
+import dev.screwbox.core.Duration;
 import dev.screwbox.core.Percent;
+import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.GraphicsConfiguration;
 import dev.screwbox.core.graphics.Offset;
@@ -111,8 +113,10 @@ final class Lightmap {
     }
 
     public BufferedImage createImage() {
+       // Time t = Time.now();
+        var exlusiveArea = createExlusiveArea();
         for (final var pointLight : pointLights) {
-            renderPointLight(pointLight, null);
+            renderPointLight(pointLight, exlusiveArea);
         }
         for (final var orthographicWall : orthographicWalls) {
             renderOrthographicWall(orthographicWall);
@@ -131,7 +135,29 @@ final class Lightmap {
         }
         graphics.dispose();
         ImageOperations.invertOpacity(image, true);
+   //     System.out.println(Duration.since(t).nanos());
         return image;
+    }
+
+    private Area createExlusiveArea() {
+        if(orthographicWalls.isEmpty()) {
+            return null;
+        }
+        var exlusiveArea = new Area(new Rectangle(0, 0, image.getWidth(), image.getHeight()));
+        for (final var wall : orthographicWalls) {
+            // Convert ScreenBounds to image coordinates
+            int x = Math.floorDiv(wall.x(), scale);
+            int y = Math.floorDiv(wall.y(), scale);
+            int w = Math.ceilDiv(wall.width(), scale);
+            int h = Math.ceilDiv(wall.height(), scale);
+
+            // Only add if visible in the lightmap bounds
+            if (x + w > 0 && x < image.getWidth() && y + h > 0 && y < image.getHeight()) {
+                Area rhs = new Area(new Rectangle(x, y, w, h));
+                exlusiveArea.subtract(rhs);
+            }
+        }
+        return exlusiveArea;
     }
 
     private void renderDirectionalLight(final DirectionalLight directionalLight) {
@@ -289,8 +315,6 @@ final class Lightmap {
         final int startY = Math.floorDiv(orthographicWall.y(), scale);
         final int endX = Math.ceilDiv(orthographicWall.x() + orthographicWall.width(), scale);
         final int endY = Math.ceilDiv(orthographicWall.y() + orthographicWall.height(), scale);
-
-        graphics.clearRect(startX, startY, endX - startX, endY - startY);
 
         final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
