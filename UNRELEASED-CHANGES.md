@@ -10,6 +10,7 @@
 ### 🧽 Cleanup & refactoring
 
 - Renamed `GraphicsConfiguration.setLightFalloff()` for consistency
+- Improved rendering performance when using orthographic walls
 
 ### 📦 Dependency updates
 

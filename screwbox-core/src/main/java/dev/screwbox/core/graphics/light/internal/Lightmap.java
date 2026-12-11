@@ -113,10 +113,10 @@ final class Lightmap {
     }
 
     public BufferedImage createImage() {
-       // Time t = Time.now();
-        var exlusiveArea = createExlusiveArea();
+//        Time t = Time.now();
+        final var orthographicWallClip = createOrthographicWallClip();
         for (final var pointLight : pointLights) {
-            renderPointLight(pointLight, exlusiveArea);
+            renderPointLight(pointLight, orthographicWallClip);
         }
         for (final var orthographicWall : orthographicWalls) {
             renderOrthographicWall(orthographicWall);
@@ -135,27 +135,22 @@ final class Lightmap {
         }
         graphics.dispose();
         ImageOperations.invertOpacity(image, true);
-   //     System.out.println(Duration.since(t).nanos());
+//        System.out.println(Duration.since(t).nanos());
         return image;
     }
 
-    private Area createExlusiveArea() {
-        if(orthographicWalls.isEmpty()) {
+    private Area createOrthographicWallClip() {
+        if (orthographicWalls.isEmpty()) {
             return null;
         }
         var exlusiveArea = new Area(new Rectangle(0, 0, image.getWidth(), image.getHeight()));
         for (final var wall : orthographicWalls) {
-            // Convert ScreenBounds to image coordinates
             int x = Math.floorDiv(wall.x(), scale);
             int y = Math.floorDiv(wall.y(), scale);
             int w = Math.ceilDiv(wall.width(), scale);
             int h = Math.ceilDiv(wall.height(), scale);
-
-            // Only add if visible in the lightmap bounds
-            if (x + w > 0 && x < image.getWidth() && y + h > 0 && y < image.getHeight()) {
-                Area rhs = new Area(new Rectangle(x, y, w, h));
-                exlusiveArea.subtract(rhs);
-            }
+            Area rhs = new Area(new Rectangle(x, y, w, h));
+            exlusiveArea.subtract(rhs);
         }
         return exlusiveArea;
     }
