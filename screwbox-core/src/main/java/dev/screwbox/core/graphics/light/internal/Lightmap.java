@@ -145,7 +145,7 @@ final class Lightmap {
         }
         var exlusiveArea = new Area(new Rectangle(0, 0, image.getWidth(), image.getHeight()));
         for (final var wall : orthographicWalls) {
-            Area rhs = new Area(toImageBounds(wall));
+            Area rhs = new Area(boundsToRectangle(wall));
             exlusiveArea.subtract(rhs);
         }
         return exlusiveArea;
@@ -305,18 +305,10 @@ final class Lightmap {
         final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
             if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
-                final var clip = toImageBounds(orthographicWall);
+                final var clip = boundsToRectangle(orthographicWall);
                 renderPointLight(light, clip);
             }
         }
-    }
-
-    private Rectangle2D.Double toImageBounds(final ScreenBounds screenBounds) {
-        final int startX = Math.floorDiv(screenBounds.x(), scale);
-        final int startY = Math.floorDiv(screenBounds.y(), scale);
-        final int endX = Math.ceilDiv(screenBounds.x() + screenBounds.width(), scale);
-        final int endY = Math.ceilDiv(screenBounds.y() + screenBounds.height(), scale);
-        return new Rectangle2D.Double(startX, startY, endX - startX, endY - startY);
     }
 
     private static ScreenBounds createLightBox(final Offset position, final int radius) {
