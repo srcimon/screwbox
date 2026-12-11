@@ -5,7 +5,7 @@
 ### 🪛 Bug Fixes
 
 - Eliminated sudden internal flow surges at smoke simulation boundaries
-
+- Fixed wrong light offset on camera shake
 
 ### 🧽 Cleanup & refactoring
 

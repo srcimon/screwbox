@@ -146,11 +146,16 @@ public class DefaultCamera implements Camera, Updatable {
     }
 
     private Double pixelSnap;//TODO configure
+
     private void updateFocus() {
         final var notPerfectFocus = this.position.add(shake);
-        this.focus = isNull(pixelSnap)
+        setFocus(isNull(pixelSnap)
             ? Pixelperfect.vector(notPerfectFocus)
-            : Pixelperfect.zoomedVector(notPerfectFocus, 16.0 / pixelSnap);
+            : Pixelperfect.zoomedVector(notPerfectFocus, 16.0 / pixelSnap));
         //TODO add option to enforce pixelperfect camera!
+    }
+
+    public void setFocus(Vector focus) {
+        this.focus = focus;
     }
 }
