@@ -159,7 +159,6 @@ public final class ImageOperations {
         for (int i = 0; i < len; i++) {
             int p = pixels[i];
             int a = (p >>> 24) & 0xFF;
-            int qAlpha;
 
             int x = i & 255;
             int y = i >>> 8;
@@ -169,16 +168,8 @@ public final class ImageOperations {
             if (adjustedAlpha < 0) adjustedAlpha = 0;
             else if (adjustedAlpha > 255) adjustedAlpha = 255;
 
-            int idx = (adjustedAlpha + aRoundOffset) / aStep;
-            if (idx > aMaxIdx) idx = aMaxIdx;
-
-            qAlpha = idx * aStep;
-            if (idx == aMaxIdx) qAlpha = 255;
-
-            if (qAlpha != 0) {
-                // Preserve original RGB, replace Alpha
-                pixels[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
-            }
+            int qAlpha = Math.min((adjustedAlpha + aRoundOffset) / aStep, aMaxIdx) * aStep;
+            pixels[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
         }
     }
 
