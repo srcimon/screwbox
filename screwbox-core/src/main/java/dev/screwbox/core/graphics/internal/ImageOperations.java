@@ -1,7 +1,5 @@
 package dev.screwbox.core.graphics.internal;
 
-import dev.screwbox.core.Duration;
-import dev.screwbox.core.Time;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.utils.Validate;
@@ -123,7 +121,8 @@ public final class ImageOperations {
     }
 
     /**
-     * Blurs the specified image.
+     * Blurs the specified {@link BufferedImage image} using the specified blur radius.
+     * Ranges of 1 to 20 pixels are supported values.
      *
      * @since 3.22.0
      */
@@ -131,11 +130,9 @@ public final class ImageOperations {
         Validate.range(radius, 1, 20, "radius must be in range 1 to 20");
         final int[] pixels = getPixelValues(image);
         final int[] temp = new int[pixels.length];
-//        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
-//        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-//        Time t = Time.now();
+        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
+        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
         quantizeRetroStyleAlphaOnlyBlind(pixels, 4);
-//        System.out.println(Duration.since(t).nanos());
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -149,6 +146,7 @@ public final class ImageOperations {
         -5, 3, -7, 1,
         7, -1, 5, -3
     };
+
     public static void quantizeRetroStyleAlphaOnlyBlind(int[] pixels, int alphaLevels) {
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
         int len = pixels.length;
@@ -163,19 +161,19 @@ public final class ImageOperations {
             int a = (p >>> 24) & 0xFF;
             int qAlpha;
 
-                int x = i & 255;
-                int y = i >>> 8;
-                int ditherIdx = (y & 3) << 2 | (x & 3);
-                int adjustedAlpha = a + bayerOffsets[ditherIdx];
+            int x = i & 255;
+            int y = i >>> 8;
+            int ditherIdx = (y & 3) << 2 | (x & 3);
+            int adjustedAlpha = a + bayerOffsets[ditherIdx];
 
-                if (adjustedAlpha < 0) adjustedAlpha = 0;
-                else if (adjustedAlpha > 255) adjustedAlpha = 255;
+            if (adjustedAlpha < 0) adjustedAlpha = 0;
+            else if (adjustedAlpha > 255) adjustedAlpha = 255;
 
-                int idx = (adjustedAlpha + aRoundOffset) / aStep;
-                if (idx > aMaxIdx) idx = aMaxIdx;
+            int idx = (adjustedAlpha + aRoundOffset) / aStep;
+            if (idx > aMaxIdx) idx = aMaxIdx;
 
-                qAlpha = idx * aStep;
-                if (idx == aMaxIdx) qAlpha = 255;
+            qAlpha = idx * aStep;
+            if (idx == aMaxIdx) qAlpha = 255;
 
             if (qAlpha != 0) {
                 // Preserve original RGB, replace Alpha
