@@ -129,9 +129,9 @@ public final class ImageOperations {
         Validate.range(radius, 1, 20, "radius must be in range 1 to 20");
         final int[] pixels = getPixelValues(image);
         final int[] temp = new int[pixels.length];
-//        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
-//        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-        quantizeRetroStyle(pixels, 4, 8);
+        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
+        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
+        quantizeRetroStyle(pixels, 4, 4);
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -141,12 +141,12 @@ public final class ImageOperations {
     public static int[] quantizeRetroStyle(int[] pixels, int rgbBits, int alphaLevels) {
         if (pixels == null) return null;
 
-        int rgbLevels = 1 << clamp(rgbBits, 1, 8); // e.g., 4 bits = 16 levels per channel
+        int rgbLevels = 1 << clamp(rgbBits, 1, 8);
         int[] out = new int[pixels.length];
-
-        // For retro feel, we often use very few alpha levels (e.g., 4 or 8 steps)
-        // e.g., alphaLevels = 4 means: 0%, 33%, 66%, 100%
         int aLevels = clamp(alphaLevels, 1, 256);
+
+        // Use ordered dithering for alpha to prevent banding
+        int[] bayerAlpha = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 
         for (int i = 0; i < pixels.length; i++) {
             int p = pixels[i];
@@ -155,50 +155,66 @@ public final class ImageOperations {
             int g = (p >> 8) & 0xFF;
             int b = p & 0xFF;
 
-            // 1. Quantize Alpha into discrete retro bands
-            // Example: If aLevels=4, alpha becomes 0, 85, 170, 255
-            int qAlpha = quantizeAlpha(a, aLevels);
+            // --- STEP 1: Quantize RGB FIRST ---
+            int qR = quantizeChannel(r, rgbLevels);
+            int qG = quantizeChannel(g, rgbLevels);
+            int qB = quantizeChannel(b, rgbLevels);
 
-            // 2. Only quantize RGB if alpha is "visible enough"
-            // In retro games, semi-transparent objects often just show the background
-            // or use a fixed dither pattern. Here we use a threshold.
-            if (qAlpha > 0) {
-                // Quantize RGB to low-bit depth (e.g., 4 bits = 16 shades per channel)
-                int qR = quantizeChannel(r, rgbLevels);
-                int qG = quantizeChannel(g, rgbLevels);
-                int qB = quantizeChannel(b, rgbLevels);
+            // Calculate luminance of the quantized color
+            int luminance = (qR * 77 + qG * 150 + qB * 29) >> 8; // Approximated
 
-                out[i] = (qAlpha << 24) | (qR << 16) | (qG << 8) | qB;
+            // --- STEP 2: Smart Alpha Quantization ---
+            int qAlpha;
+
+            if (aLevels <= 1) {
+                // Hard on/off: If alpha is high OR color is bright, keep it
+                qAlpha = (a > 127 || luminance > 128) ? 255 : 0;
             } else {
-                // Fully transparent -> keep as fully transparent
-                out[i] = 0x00000000;
+                // Use dithering to smooth the alpha bands
+                int x = i % 256; // Simple pseudo-spatial dithering
+                int y = i / 256;
+                int ditherOffset = bayerAlpha[(y & 3) * 4 + (x & 3)] - 8; // -8 to +8
+
+                int adjustedAlpha = clamp(a + ditherOffset, 0, 255);
+
+                // Quantize
+                int step = 255 / (aLevels - 1);
+                int idx = (int) ((adjustedAlpha + step / 2.0f) / step);
+                idx = clamp(idx, 0, aLevels - 1);
+                qAlpha = idx * step;
+
+                // Force max to 255
+                if (idx == aLevels - 1) qAlpha = 255;
+
+                // CRITICAL: If the color is very bright, ensure it's not made transparent
+                // by dithering. If luminance is high, bump alpha to at least the middle band.
+                if (luminance > 200 && qAlpha < step) {
+                    qAlpha = step; // At least semi-transparent
+                }
             }
 
-            pixels[i] = out[i]; // In-place update
+            // --- STEP 3: Final Reconstruction ---
+            if (qAlpha == 0) {
+                out[i] = 0x00000000; // Fully transparent
+            } else {
+                out[i] = (qAlpha << 24) | (qR << 16) | (qG << 8) | qB;
+            }
+
+            pixels[i] = out[i];
         }
         return out;
     }
 
-    // Helper: Quantize Alpha into N discrete steps
-    private static int quantizeAlpha(int alpha, int levels) {
-        if (levels <= 1) return alpha > 0 ? 255 : 0;
-        if (levels >= 256) return alpha;
-
-        // Map 0-255 to 0-(levels-1) and back to 0-255
-        int step = 255 / (levels - 1);
-        int idx = (int) Math.round((float) alpha / step);
-        idx = clamp(idx, 0, levels - 1);
-        return idx * step;
-    }
-
-    // Reuse your existing quantizeChannel
     private static int quantizeChannel(int value, int levels) {
         int v = clamp(value, 0, 255);
         if (levels >= 256) return v;
         if (levels <= 1) return 0;
-        int level = Math.round((float) v * (levels - 1.0f) / 255.0f);
-        level = clamp(level, 0, levels - 1);
-        return Math.round((float) level * 255.0f / (levels - 1.0f));
+        int step = 255 / (levels - 1);
+        int idx = (int) ((v + step / 2.0f) / step);
+        idx = clamp(idx, 0, levels - 1);
+        int qv = idx * step;
+        if (idx == levels - 1) qv = 255;
+        return qv;
     }
 
     private static int clamp(int v, int lo, int hi) {
