@@ -134,7 +134,7 @@ public final class ImageOperations {
 //        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
 //        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
         Time t = Time.now();
-        quantizeRetroStyleAlphaOnlyBlind(pixels, temp, 4);
+        quantizeRetroStyleAlphaOnlyBlind(pixels, 8);
         System.out.println(Duration.since(t).nanos());
     }
 
@@ -149,7 +149,7 @@ public final class ImageOperations {
         -5, 3, -7, 1,
         7, -1, 5, -3
     };
-    public static int[] quantizeRetroStyleAlphaOnlyBlind(int[] pixels, int[] out, int alphaLevels) {
+    public static void quantizeRetroStyleAlphaOnlyBlind(int[] pixels, int alphaLevels) {
         int len = pixels.length;
 
         int aLevels = alphaLevels < 1 ? 1 : (alphaLevels > 256 ? 256 : alphaLevels);
@@ -183,17 +183,12 @@ public final class ImageOperations {
                 if (idx == aMaxIdx) qAlpha = 255;
             }
 
-            if (qAlpha == 0) {
-                out[i] = 0;
-            } else {
+            if (qAlpha != 0) {
                 // Preserve original RGB, replace Alpha
-                out[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
+                pixels[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
             }
-            pixels[i] = out[i];
         }
-        return out;
     }
-
 
 
     private static void blurPassHorizontal(final int[] in, final int[] out, final int width, final int height, final int radius) {
