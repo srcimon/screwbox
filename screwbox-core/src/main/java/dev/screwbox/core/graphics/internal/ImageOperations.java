@@ -131,10 +131,10 @@ public final class ImageOperations {
         Validate.range(radius, 1, 20, "radius must be in range 1 to 20");
         final int[] pixels = getPixelValues(image);
         final int[] temp = new int[pixels.length];
-        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
-        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
+//        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
+//        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
 //        Time t = Time.now();
-        quantizeRetroStyle(pixels, 4, 6);
+        quantizeRetroStyleAlphaOnly(pixels, 3);
 //        System.out.println(Duration.since(t).nanos());
     }
 
@@ -142,68 +142,25 @@ public final class ImageOperations {
         return GRAPHICS_CONFIGURATION.createCompatibleVolatileImage(size.width(), size.height());
     }
 
-    public static int[] quantizeRetroStyle(int[] pixels, int rgbBits, int alphaLevels) {
+    public static int[] quantizeRetroStyleAlphaOnly(int[] pixels, int alphaLevels) {
         if (pixels == null) return null;
+        if (pixels.length == 0) return new int[0];
 
+        int[] out = new int[pixels.length];
         int len = pixels.length;
-        if (len == 0) return new int[0];
 
-        int[] out = new int[len];
-
-        // --- 1. Precompute Constants & LUTs (Outside the hot loop) ---
-
-        // Clamp bits/levels
-        int rgbBitsClamped = rgbBits < 1 ? 1 : (rgbBits > 8 ? 8 : rgbBits);
-        int rgbLevels = 1 << rgbBitsClamped;
+        // Clamp alpha levels
         int aLevels = alphaLevels < 1 ? 1 : (alphaLevels > 256 ? 256 : alphaLevels);
 
-        // RGB Look-Up Tables: Maps 0-255 input to quantized 0-255 output
-        // This eliminates division/multiplication in the inner loop.
-        int[] lutR = new int[256];
-        int[] lutG = new int[256];
-        int[] lutB = new int[256];
-
-        if (rgbLevels >= 256) {
-            // If 8 bits, identity mapping
-            for (int i = 0; i < 256; i++) {
-                lutR[i] = i; lutG[i] = i; lutB[i] = i;
-            }
-        } else {
-            int step = 255 / (rgbLevels - 1);
-            int offset = (step / 2) + 1;
-            int maxIdx = rgbLevels - 1;
-
-            for (int v = 0; v < 256; v++) {
-                int idx = (v + offset) / step;
-                if (idx > maxIdx) idx = maxIdx;
-                int qv = idx * step;
-                if (idx == maxIdx) qv = 255; // Ensure top band is max
-
-                // Since R, G, B use the same levels/step, we can reuse the logic.
-                // Note: R, G, B are independent channels, so they share the same LUT values.
-                // We just populate three arrays for clarity, or we could use one and apply to all.
-                // Let's use one LUT for all RGB to save memory/cache misses?
-                // Actually, using one array is faster for cache. Let's just use 'lutR' for all and alias the others?
-                // No, to keep it simple and cache-friendly, we'll compute one LUT and use it for R, G, B.
-                lutR[v] = qv;
-            }
-            // Alias for G and B to avoid duplicate computation
-            lutG = lutR;
-            lutB = lutR;
-        }
-
-        // Alpha Pre-computation
+        // Pre-compute Alpha Quantization Constants
+        // We only care about the alpha channel, so RGB step doesn't matter here
         int aStep = (aLevels > 1) ? (255 / (aLevels - 1)) : 1;
         int aMaxIdx = aLevels - 1;
         int aRoundOffset = (aLevels > 1) ? (aStep / 2) + 1 : 0;
 
-        // Bayer Matrix for Dithering (4x4)
-        // Values: -8 to +7
-        // Pre-computed offsets: index = (y&3)*4 + (x&3)
-        // 0: -8, 1: 0, 2: -6, 3: 2, 4: 4, 5: -4, 6: 6, 7: -2, 8: -5, 9: 3, 10: -7, 11: 1, 12: 7, 13: -1, 14: 5, 15: -3
-        // Wait, let's calculate from the original matrix to be safe:
-        // {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
-        // Offsets: value - 8
+        // Pre-compute Bayer Dithering Offsets (4x4 matrix, values 0-15)
+        // Original: {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
+        // Offset = value - 8
         int[] bayerOffsets = {
             -8, 0, -6, 2,
             4, -4, 6, -2,
@@ -211,41 +168,47 @@ public final class ImageOperations {
             7, -1, 5, -3
         };
 
-        // --- 2. Hot Loop ---
-        boolean isAlphaBinary = (aLevels <= 1);
-        int minAlphaForBright = (aLevels > 2) ? aStep : 1; // Used in the bright check
+        boolean isBinaryAlpha = (aLevels <= 1);
+
+        // If we want to keep the "bright color protection" from the original,
+        // we still need luminance. But if speed is the ONLY priority and we assume
+        // "retro style" implies simple transparency, we can skip luminance.
+        // However, to stay faithful to the *logic* of "smart alpha" without RGB quantization,
+        // we can still check luminance but it costs CPU cycles.
+        //
+        // CRITICAL DECISION:
+        // The user asked to "only quantize transparency".
+        // The original code used luminance to *prevent* bright pixels from becoming transparent.
+        // If we skip luminance, bright pixels might get dithered to transparent, which looks bad.
+        // We will keep the luminance check for correctness of the "Smart Alpha" feature,
+        // but we will NOT quantize RGB.
 
         for (int i = 0; i < len; i++) {
             int p = pixels[i];
 
-            // Unpack channels
+            // Extract Alpha
             int a = (p >>> 24) & 0xFF;
+
+            // Extract RGB for Luminance ONLY (no quantization, just raw bits for weight)
+            // This is cheaper than quantizing because we skip the LUT lookup/division.
             int r = (p >> 16) & 0xFF;
             int g = (p >> 8) & 0xFF;
             int b = p & 0xFF;
 
-            // --- STEP 1: Quantize RGB via LUT (Very Fast) ---
-            int qR = lutR[r];
-            int qG = lutG[g];
-            int qB = lutB[b];
+            // Luminance check (approx) to protect bright colors from becoming transparent
+            // Using raw values is slightly more accurate for the "is it bright" check than quantized
+            int luminance = (r * 77 + g * 150 + b * 29) >> 8;
 
-            // Luminance approximation: (R*77 + G*150 + B*29) >> 8
-            int luminance = (qR * 77 + qG * 150 + qB * 29) >> 8;
-
-            // --- STEP 2: Smart Alpha Quantization ---
             int qAlpha;
 
-            if (isAlphaBinary) {
-                // Hard on/off
+            if (isBinaryAlpha) {
                 qAlpha = (a > 127 || luminance > 128) ? 255 : 0;
             } else {
-                // Pseudo-spatial dithering
+                // Dithering
                 int x = i & 255;
                 int y = i >>> 8;
-                int ditherIdx = (y & 3) * 4 + (x & 3);
-                int ditherOffset = bayerOffsets[ditherIdx];
-
-                int adjustedAlpha = a + ditherOffset;
+                int ditherIdx = (y & 3) << 2 | (x & 3); // Equivalent to (y&3)*4 + (x&3)
+                int adjustedAlpha = a + bayerOffsets[ditherIdx];
 
                 // Clamp
                 if (adjustedAlpha < 0) adjustedAlpha = 0;
@@ -253,30 +216,34 @@ public final class ImageOperations {
 
                 // Quantize
                 int idx = (adjustedAlpha + aRoundOffset) / aStep;
-
-                // Clamp idx
-                if (idx < 0) idx = 0;
-                else if (idx > aMaxIdx) idx = aMaxIdx;
+                if (idx > aMaxIdx) idx = aMaxIdx;
 
                 qAlpha = idx * aStep;
-
-                // Force max to 255
                 if (idx == aMaxIdx) qAlpha = 255;
 
-                // Critical: Prevent bright colors from dithering to zero/low
-                if (luminance > 200 && qAlpha < minAlphaForBright) {
-                    qAlpha = minAlphaForBright;
+                // Protection: If color is very bright, ensure it's not made transparent
+                if (luminance > 200 && qAlpha < aStep) {
+                    qAlpha = aStep;
                 }
             }
 
-            // --- STEP 3: Final Reconstruction ---
+            // --- Reconstruction ---
+            // If alpha is 0, the color doesn't matter visually, but we must pack it correctly.
+            // The original code set to 0x00000000 if alpha was 0.
+            // However, often it's better to keep the RGB in the packet even if alpha is 0
+            // to avoid "color fringing" issues in some renderers, but the original explicitly
+            // zeroed it out. We will follow the original behavior: Zero out if transparent.
+
             if (qAlpha == 0) {
                 out[i] = 0;
             } else {
-                out[i] = (qAlpha << 24) | (qR << 16) | (qG << 8) | qB;
+                // Preserve original RGB, only change Alpha
+                // p already has the correct RGB in the lower 24 bits.
+                // We just need to replace the top 8 bits with qAlpha.
+                // (qAlpha << 24) | (p & 0x00FFFFFF)
+                out[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
             }
 
-            // Update input in-place
             pixels[i] = out[i];
         }
 
