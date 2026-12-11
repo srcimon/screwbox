@@ -28,7 +28,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
 
 import static dev.screwbox.core.graphics.GraphicsConfiguration.DEFAULT_RESOLUTION;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.*;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_BLUR;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_QUALITY;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.RESOLUTION;
 import static dev.screwbox.core.graphics.options.SpriteDrawOptions.scaled;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
@@ -55,7 +58,7 @@ public class DefaultLight implements Light, Updatable {
         updatePostFilter();
 
         configuration.addListener(event -> {
-            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_DITHERING_ENABLED, LIGHT_OPACITY_STEP_COUNT)) {
+            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_STEPPING)) {
                 updatePostFilter();
             } else if (event.matchesOneOf(LIGHT_QUALITY, RESOLUTION)) {
                 final double targetPixelCount = DEFAULT_RESOLUTION.height() * configuration.lightQuality().value();
@@ -70,8 +73,8 @@ public class DefaultLight implements Light, Updatable {
             if (configuration.lightmapBlur() > 0) {
                 ImageOperations.blurImage(image, configuration.lightmapBlur());
             }
-            if (nonNull(configuration.lightOpacityStepCount())) {
-                ImageOperations.quantizeAlpha(image, configuration.lightOpacityStepCount(), configuration.isLightDitheringEnabled());
+            if (nonNull(configuration.lightStepCount())) {
+                ImageOperations.quantizeAlpha(image, configuration.lightStepCount(), configuration.isLightDitheringEnabled());
             }
         };
     }

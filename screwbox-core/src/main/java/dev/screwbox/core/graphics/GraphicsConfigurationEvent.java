@@ -34,14 +34,9 @@ public class GraphicsConfigurationEvent extends EventObject {
         LIGHT_BLUR,
 
         /**
-         * {@link GraphicsConfiguration#isLightDitheringEnabled()} was changed.
+         * {@link GraphicsConfiguration#isLightDitheringEnabled()} or {@link GraphicsConfiguration#lightStepCount()} was changed.
          */
-        LIGHT_DITHERING_ENABLED,
-
-        /**
-         * {@link GraphicsConfiguration#lightOpacityStepCount()} was changed.
-         */
-        LIGHT_OPACITY_STEP_COUNT,
+        LIGHT_STEPPING,
 
         /**
          * {@link GraphicsConfiguration#lightFalloff()} was changed.

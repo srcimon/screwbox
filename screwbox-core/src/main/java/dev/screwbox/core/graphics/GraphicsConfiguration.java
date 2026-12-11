@@ -11,8 +11,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_OPACITY_STEP_COUNT;
-import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_DITHERING_ENABLED;
 import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
@@ -58,7 +56,7 @@ public class GraphicsConfiguration {
     private int smokeCellPadding = 32;
     private boolean isAutoEnableSmoke = true;
     private boolean isLightDitheringEnabled = false;
-    private Integer lightOpacityStepCount = null;
+    private Integer lightStepCount = null;
 
     public GraphicsConfiguration(final RenderingApi renderingApi) {
         this.renderingApi = renderingApi;
@@ -537,10 +535,27 @@ public class GraphicsConfiguration {
     }
 
     //TODO document and test
-//TODO ensure no wrong values with constructors
-    public GraphicsConfiguration setLightDitheringEnabled(final boolean isLightDitheringEnabled, final int lightOpacityLevelCount) {
-        this.isLightDitheringEnabled = isLightDitheringEnabled;
-        notifyListeners(LIGHT_DITHERING_ENABLED);
+
+    //TODO document and test
+    public GraphicsConfiguration setSmoothLightStepping(final int stepCount) {
+        Validate.range(stepCount, 2, 16, "step count must be in range 0 to 100");
+        isLightDitheringEnabled = false;
+        lightStepCount = stepCount;
+        notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING);
+        return this;
+    }
+    //TODO document and test
+    public GraphicsConfiguration setDitheredLightStepping(final int stepCount) {
+        isLightDitheringEnabled = true;
+        lightStepCount = stepCount;
+        notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING);
+        return this;
+    }
+    //TODO document and test
+    public GraphicsConfiguration clearLightStepping() {
+        isLightDitheringEnabled = false;
+        lightStepCount = null;
+        notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING);
         return this;
     }
 
@@ -550,18 +565,8 @@ public class GraphicsConfiguration {
     }
 
     //TODO document and test
-    public GraphicsConfiguration setLightOpacityStepCount(final Integer lightOpacityStepCount) {
-        if(nonNull(lightOpacityStepCount)) {
-            Validate.range(lightOpacityStepCount, 2, 16, "opacity level count must be in range 2 to 16 (barely visible) or null for seamless levels");//TODO fix message
-        }
-        this.lightOpacityStepCount = lightOpacityStepCount;
-        notifyListeners(LIGHT_OPACITY_STEP_COUNT);
-        return this;
-    }
-
-    //TODO document and test
-    public Integer lightOpacityStepCount() {
-        return lightOpacityStepCount;
+    public Integer lightStepCount() {
+        return lightStepCount;
     }
 
     /**
