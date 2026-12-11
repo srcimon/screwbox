@@ -4,7 +4,7 @@
 
 ### 🪛 Bug Fixes
 
-- ...
+- Eliminated sudden internal flow surges at smoke simulation boundaries
 
 ### 🧽 Cleanup & refactoring
 

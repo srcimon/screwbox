@@ -79,7 +79,7 @@ public class FluidSimulation {
         return false;
     }
 
-    public void addDensity(final int x, int y, final double amount, final Color color) {
+    public void addDensity(final int x, final int y, final double amount, final Color color) {
         final int index = index(x, y);
         if (isInGrid(x, y) && isFree(index)) {
             hasDensity = true;
@@ -103,7 +103,7 @@ public class FluidSimulation {
             Percent.of(densityA[index]));
     }
 
-    public Vector velocityAt(final int x, int y) {
+    public Vector velocityAt(final int x, final int y) {
         final int index = index(x, y);
         return Vector.of(velocityX[index], velocityY[index]);
     }
@@ -161,6 +161,9 @@ public class FluidSimulation {
         advect(densityG, densityG0, velocityX, velocityY, delta);
         advect(densityB, densityB0, velocityX, velocityY, delta);
         advect(densityA, densityA0, velocityX, velocityY, delta);
+
+        // avoid velocity stacking at boundary
+        resetBoundaryVelocity();
     }
 
     private void diffuseVelocity(final double delta, final double diffuse, final int iterations) {
@@ -318,6 +321,31 @@ public class FluidSimulation {
                 div[index] = -0.5 * physicalCellSize * (velocX[right] - velocX[left] + velocY[bot] - velocY[top]);
                 p[index] = 0;
             }
+        }
+    }
+
+    private void resetBoundaryVelocity() {
+        for (int i = 0; i < resolution; i++) {
+            // top
+            velocityX[i] = 0;
+            velocityY[i] = 0;
+            velocityX0[i] = 0;
+            velocityY0[i] = 0;
+
+            // bottom
+            final int bottomIndex = resolutionMinusOne * resolution + i;
+            velocityX[bottomIndex] = 0;
+            velocityY[bottomIndex] = 0;
+
+            // left
+            final int leftIndex = i * resolution;
+            velocityX[leftIndex] = 0;
+            velocityY[leftIndex] = 0;
+
+            // right
+            final int rightIndex = leftIndex + resolutionMinusOne;
+            velocityX[rightIndex] = 0;
+            velocityY[rightIndex] = 0;
         }
     }
 
