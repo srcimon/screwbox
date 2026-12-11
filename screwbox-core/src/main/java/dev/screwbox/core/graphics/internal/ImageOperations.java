@@ -133,122 +133,67 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
 //        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
 //        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-//        Time t = Time.now();
-        quantizeRetroStyleAlphaOnly(pixels, 3);
-//        System.out.println(Duration.since(t).nanos());
+        Time t = Time.now();
+        quantizeRetroStyleAlphaOnlyBlind(pixels, temp, 4);
+        System.out.println(Duration.since(t).nanos());
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
         return GRAPHICS_CONFIGURATION.createCompatibleVolatileImage(size.width(), size.height());
     }
 
-    public static int[] quantizeRetroStyleAlphaOnly(int[] pixels, int alphaLevels) {
-        if (pixels == null) return null;
-        if (pixels.length == 0) return new int[0];
 
-        int[] out = new int[pixels.length];
+    private static final int[] bayerOffsets = {
+        -8, 0, -6, 2,
+        4, -4, 6, -2,
+        -5, 3, -7, 1,
+        7, -1, 5, -3
+    };
+    public static int[] quantizeRetroStyleAlphaOnlyBlind(int[] pixels, int[] out, int alphaLevels) {
         int len = pixels.length;
 
-        // Clamp alpha levels
         int aLevels = alphaLevels < 1 ? 1 : (alphaLevels > 256 ? 256 : alphaLevels);
-
-        // Pre-compute Alpha Quantization Constants
-        // We only care about the alpha channel, so RGB step doesn't matter here
         int aStep = (aLevels > 1) ? (255 / (aLevels - 1)) : 1;
         int aMaxIdx = aLevels - 1;
         int aRoundOffset = (aLevels > 1) ? (aStep / 2) + 1 : 0;
 
-        // Pre-compute Bayer Dithering Offsets (4x4 matrix, values 0-15)
-        // Original: {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
-        // Offset = value - 8
-        int[] bayerOffsets = {
-            -8, 0, -6, 2,
-            4, -4, 6, -2,
-            -5, 3, -7, 1,
-            7, -1, 5, -3
-        };
-
         boolean isBinaryAlpha = (aLevels <= 1);
-
-        // If we want to keep the "bright color protection" from the original,
-        // we still need luminance. But if speed is the ONLY priority and we assume
-        // "retro style" implies simple transparency, we can skip luminance.
-        // However, to stay faithful to the *logic* of "smart alpha" without RGB quantization,
-        // we can still check luminance but it costs CPU cycles.
-        //
-        // CRITICAL DECISION:
-        // The user asked to "only quantize transparency".
-        // The original code used luminance to *prevent* bright pixels from becoming transparent.
-        // If we skip luminance, bright pixels might get dithered to transparent, which looks bad.
-        // We will keep the luminance check for correctness of the "Smart Alpha" feature,
-        // but we will NOT quantize RGB.
 
         for (int i = 0; i < len; i++) {
             int p = pixels[i];
-
-            // Extract Alpha
             int a = (p >>> 24) & 0xFF;
-
-            // Extract RGB for Luminance ONLY (no quantization, just raw bits for weight)
-            // This is cheaper than quantizing because we skip the LUT lookup/division.
-            int r = (p >> 16) & 0xFF;
-            int g = (p >> 8) & 0xFF;
-            int b = p & 0xFF;
-
-            // Luminance check (approx) to protect bright colors from becoming transparent
-            // Using raw values is slightly more accurate for the "is it bright" check than quantized
-            int luminance = (r * 77 + g * 150 + b * 29) >> 8;
-
             int qAlpha;
 
             if (isBinaryAlpha) {
-                qAlpha = (a > 127 || luminance > 128) ? 255 : 0;
+                // Without luminance, we just rely on the alpha threshold
+                qAlpha = (a > 127) ? 255 : 0;
             } else {
-                // Dithering
                 int x = i & 255;
                 int y = i >>> 8;
-                int ditherIdx = (y & 3) << 2 | (x & 3); // Equivalent to (y&3)*4 + (x&3)
+                int ditherIdx = (y & 3) << 2 | (x & 3);
                 int adjustedAlpha = a + bayerOffsets[ditherIdx];
 
-                // Clamp
                 if (adjustedAlpha < 0) adjustedAlpha = 0;
                 else if (adjustedAlpha > 255) adjustedAlpha = 255;
 
-                // Quantize
                 int idx = (adjustedAlpha + aRoundOffset) / aStep;
                 if (idx > aMaxIdx) idx = aMaxIdx;
 
                 qAlpha = idx * aStep;
                 if (idx == aMaxIdx) qAlpha = 255;
-
-                // Protection: If color is very bright, ensure it's not made transparent
-                if (luminance > 200 && qAlpha < aStep) {
-                    qAlpha = aStep;
-                }
             }
-
-            // --- Reconstruction ---
-            // If alpha is 0, the color doesn't matter visually, but we must pack it correctly.
-            // The original code set to 0x00000000 if alpha was 0.
-            // However, often it's better to keep the RGB in the packet even if alpha is 0
-            // to avoid "color fringing" issues in some renderers, but the original explicitly
-            // zeroed it out. We will follow the original behavior: Zero out if transparent.
 
             if (qAlpha == 0) {
                 out[i] = 0;
             } else {
-                // Preserve original RGB, only change Alpha
-                // p already has the correct RGB in the lower 24 bits.
-                // We just need to replace the top 8 bits with qAlpha.
-                // (qAlpha << 24) | (p & 0x00FFFFFF)
+                // Preserve original RGB, replace Alpha
                 out[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
             }
-
             pixels[i] = out[i];
         }
-
         return out;
     }
+
 
 
     private static void blurPassHorizontal(final int[] in, final int[] out, final int width, final int height, final int radius) {
