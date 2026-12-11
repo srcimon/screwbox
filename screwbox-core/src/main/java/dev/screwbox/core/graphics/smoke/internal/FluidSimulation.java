@@ -79,7 +79,7 @@ public class FluidSimulation {
         return false;
     }
 
-    public void addDensity(final int x, int y, final double amount, final Color color) {
+    public void addDensity(final int x, final int y, final double amount, final Color color) {
         final int index = index(x, y);
         if (isInGrid(x, y) && isFree(index)) {
             hasDensity = true;
@@ -103,7 +103,7 @@ public class FluidSimulation {
             Percent.of(densityA[index]));
     }
 
-    public Vector velocityAt(final int x, int y) {
+    public Vector velocityAt(final int x, final int y) {
         final int index = index(x, y);
         return Vector.of(velocityX[index], velocityY[index]);
     }
@@ -318,6 +318,24 @@ public class FluidSimulation {
                 div[index] = -0.5 * physicalCellSize * (velocX[right] - velocX[left] + velocY[bot] - velocY[top]);
                 p[index] = 0;
             }
+        }
+
+        setBoundaryVelocity();
+    }
+
+    private void setBoundaryVelocity() {
+        for (int i = 0; i < resolution; i++) {
+            // top
+            velocityX[i] = 0; velocityY[i] = 0; velocityX0[i] = 0; velocityY0[i] = 0;
+
+            // bottom
+            velocityX[(resolution-1)*resolution + i] = 0; velocityY[(resolution-1)*resolution + i] = 0;
+
+            // left
+            velocityX[i*resolution] = 0; velocityY[i*resolution] = 0;
+
+            // right
+            velocityX[i*resolution + resolution-1] = 0; velocityY[i*resolution + resolution-1] = 0;
         }
     }
 
