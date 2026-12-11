@@ -133,9 +133,9 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
         blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
         blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-        Time t = Time.now();
-        quantizeRetroStyle(pixels, 4, 4);
-        System.out.println(Duration.since(t).nanos());
+//        Time t = Time.now();
+        quantizeRetroStyle(pixels, 4, 6);
+//        System.out.println(Duration.since(t).nanos());
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -146,25 +146,74 @@ public final class ImageOperations {
         if (pixels == null) return null;
 
         int len = pixels.length;
+        if (len == 0) return new int[0];
+
         int[] out = new int[len];
 
-        // Clamp inputs once
-        int rgbLevels = 1 << (rgbBits < 1 ? 1 : (Math.min(rgbBits, 8)));
-        int aLevels = alphaLevels < 1 ? 1 : (Math.min(alphaLevels, 256));
+        // --- 1. Precompute Constants & LUTs (Outside the hot loop) ---
 
-        // Precompute step and rounding offset for RGB
-        // We want to map 0-255 to 0-(levels-1)
-        int rgbStep = 255 / (rgbLevels - 1);
-        int rgbRoundOffset = (rgbStep / 2) + 1; // For rounding: (v + offset) / step
+        // Clamp bits/levels
+        int rgbBitsClamped = rgbBits < 1 ? 1 : (rgbBits > 8 ? 8 : rgbBits);
+        int rgbLevels = 1 << rgbBitsClamped;
+        int aLevels = alphaLevels < 1 ? 1 : (alphaLevels > 256 ? 256 : alphaLevels);
 
-        // Precompute alpha dithering parameters
-        // Bayer matrix: {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
-        // Values range from -8 to +7 (since max is 15, min is 0, center is 8)
-        int[] bayerAlpha = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+        // RGB Look-Up Tables: Maps 0-255 input to quantized 0-255 output
+        // This eliminates division/multiplication in the inner loop.
+        int[] lutR = new int[256];
+        int[] lutG = new int[256];
+        int[] lutB = new int[256];
 
-        // Precompute alpha quantization step
-        int aStep = (aLevels > 1) ? (255 / (aLevels - 1)) : 0;
+        if (rgbLevels >= 256) {
+            // If 8 bits, identity mapping
+            for (int i = 0; i < 256; i++) {
+                lutR[i] = i; lutG[i] = i; lutB[i] = i;
+            }
+        } else {
+            int step = 255 / (rgbLevels - 1);
+            int offset = (step / 2) + 1;
+            int maxIdx = rgbLevels - 1;
+
+            for (int v = 0; v < 256; v++) {
+                int idx = (v + offset) / step;
+                if (idx > maxIdx) idx = maxIdx;
+                int qv = idx * step;
+                if (idx == maxIdx) qv = 255; // Ensure top band is max
+
+                // Since R, G, B use the same levels/step, we can reuse the logic.
+                // Note: R, G, B are independent channels, so they share the same LUT values.
+                // We just populate three arrays for clarity, or we could use one and apply to all.
+                // Let's use one LUT for all RGB to save memory/cache misses?
+                // Actually, using one array is faster for cache. Let's just use 'lutR' for all and alias the others?
+                // No, to keep it simple and cache-friendly, we'll compute one LUT and use it for R, G, B.
+                lutR[v] = qv;
+            }
+            // Alias for G and B to avoid duplicate computation
+            lutG = lutR;
+            lutB = lutR;
+        }
+
+        // Alpha Pre-computation
+        int aStep = (aLevels > 1) ? (255 / (aLevels - 1)) : 1;
+        int aMaxIdx = aLevels - 1;
         int aRoundOffset = (aLevels > 1) ? (aStep / 2) + 1 : 0;
+
+        // Bayer Matrix for Dithering (4x4)
+        // Values: -8 to +7
+        // Pre-computed offsets: index = (y&3)*4 + (x&3)
+        // 0: -8, 1: 0, 2: -6, 3: 2, 4: 4, 5: -4, 6: 6, 7: -2, 8: -5, 9: 3, 10: -7, 11: 1, 12: 7, 13: -1, 14: 5, 15: -3
+        // Wait, let's calculate from the original matrix to be safe:
+        // {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
+        // Offsets: value - 8
+        int[] bayerOffsets = {
+            -8, 0, -6, 2,
+            4, -4, 6, -2,
+            -5, 3, -7, 1,
+            7, -1, 5, -3
+        };
+
+        // --- 2. Hot Loop ---
+        boolean isAlphaBinary = (aLevels <= 1);
+        int minAlphaForBright = (aLevels > 2) ? aStep : 1; // Used in the bright check
 
         for (int i = 0; i < len; i++) {
             int p = pixels[i];
@@ -175,87 +224,63 @@ public final class ImageOperations {
             int g = (p >> 8) & 0xFF;
             int b = p & 0xFF;
 
-            // --- STEP 1: Quantize RGB (Inlined & Optimized) ---
-            // Map [0,255] to [0, rgbLevels-1] using integer arithmetic
-            int qR = quantizeChannelFast(r, rgbLevels, rgbStep, rgbRoundOffset);
-            int qG = quantizeChannelFast(g, rgbLevels, rgbStep, rgbRoundOffset);
-            int qB = quantizeChannelFast(b, rgbLevels, rgbStep, rgbRoundOffset);
+            // --- STEP 1: Quantize RGB via LUT (Very Fast) ---
+            int qR = lutR[r];
+            int qG = lutG[g];
+            int qB = lutB[b];
 
-            // Luminance approximation (Y = 0.299R + 0.587G + 0.114B)
-            // Using integers: (R*77 + G*150 + B*29) / 256
+            // Luminance approximation: (R*77 + G*150 + B*29) >> 8
             int luminance = (qR * 77 + qG * 150 + qB * 29) >> 8;
 
             // --- STEP 2: Smart Alpha Quantization ---
             int qAlpha;
 
-            if (aLevels <= 1) {
-                // Hard on/off: If alpha is high OR color is bright, keep it
+            if (isAlphaBinary) {
+                // Hard on/off
                 qAlpha = (a > 127 || luminance > 128) ? 255 : 0;
             } else {
-                // Pseudo-spatial dithering (preserving original logic structure)
-                // Note: i % 256 and i / 256 are fast but assume a 256-wide grid for dither pattern
-                int x = i & 255;      // i % 256
-                int y = i >>> 8;      // i / 256
+                // Pseudo-spatial dithering
+                int x = i & 255;
+                int y = i >>> 8;
+                int ditherIdx = (y & 3) * 4 + (x & 3);
+                int ditherOffset = bayerOffsets[ditherIdx];
 
-                // Get Bayer offset (-8 to +7)
-                int ditherIndex = (y & 3) * 4 + (x & 3);
-                int ditherOffset = bayerAlpha[ditherIndex] - 8;
-
-                // Adjust alpha with dithering
                 int adjustedAlpha = a + ditherOffset;
 
-                // Clamp adjustedAlpha to [0, 255]
+                // Clamp
                 if (adjustedAlpha < 0) adjustedAlpha = 0;
                 else if (adjustedAlpha > 255) adjustedAlpha = 255;
 
-                // Quantize to aLevels steps
-                // Formula: idx = (v + roundOffset) / step
+                // Quantize
                 int idx = (adjustedAlpha + aRoundOffset) / aStep;
 
-                // Clamp idx to [0, aLevels-1]
+                // Clamp idx
                 if (idx < 0) idx = 0;
-                else if (idx > aLevels - 1) idx = aLevels - 1;
+                else if (idx > aMaxIdx) idx = aMaxIdx;
 
                 qAlpha = idx * aStep;
 
-                // Force max to 255 to avoid rounding errors
-                if (idx == aLevels - 1) qAlpha = 255;
+                // Force max to 255
+                if (idx == aMaxIdx) qAlpha = 255;
 
-                // CRITICAL: Prevent bright colors from becoming too transparent due to dithering
-                if (luminance > 200 && qAlpha < aStep) {
-                    qAlpha = aStep;
+                // Critical: Prevent bright colors from dithering to zero/low
+                if (luminance > 200 && qAlpha < minAlphaForBright) {
+                    qAlpha = minAlphaForBright;
                 }
             }
 
             // --- STEP 3: Final Reconstruction ---
             if (qAlpha == 0) {
-                out[i] = 0; // Fully transparent (ARGB: 00RRGGBB with A=0 is 0)
+                out[i] = 0;
             } else {
-                // Pack ARGB
                 out[i] = (qAlpha << 24) | (qR << 16) | (qG << 8) | qB;
             }
 
-            // Update input array in-place (as in original)
+            // Update input in-place
             pixels[i] = out[i];
         }
 
         return out;
-    }
-
-    // Fast inline quantizer: avoids method call overhead
-    private static int quantizeChannelFast(int v, int levels, int step, int roundOffset) {
-        if (levels >= 256) return v;
-        if (levels <= 1) return 0;
-
-        // v is already 0-255, no need to clamp lower/upper strictly before division
-        // but ensure it doesn't overflow the index
-        int idx = (v + roundOffset) / step;
-        if (idx >= levels) idx = levels - 1;
-        if (idx < 0) idx = 0; // Safe guard, though v>=0
-
-        int qv = idx * step;
-        if (idx == levels - 1) qv = 255; // Ensure top level is max
-        return qv;
     }
 
 
