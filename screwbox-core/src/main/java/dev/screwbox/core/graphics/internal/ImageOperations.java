@@ -134,7 +134,7 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
         blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
         blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-       // quantizeRetroStyleAlphaOnlyBlind(pixels, 4);//TODO move into separate options
+        //quantizeRetroStyleAlphaOnlyBlind(pixels, 4);//TODO move into separate options
     }
 
     public static VolatileImage createVolatileImage(final Size size) {

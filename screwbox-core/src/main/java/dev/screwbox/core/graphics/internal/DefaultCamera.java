@@ -146,6 +146,6 @@ public class DefaultCamera implements Camera, Updatable {
 
     private void updateFocus() {
         final var notPerfectFocus = this.position.add(shake);
-        this.focus = Pixelperfect.vector(notPerfectFocus);
+        this.focus = Pixelperfect.vector(notPerfectFocus);//TODO add option to enforce pixelperfect camera!
     }
 }
