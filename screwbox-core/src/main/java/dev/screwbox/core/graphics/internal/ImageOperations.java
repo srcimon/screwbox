@@ -133,9 +133,9 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
 //        blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
 //        blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-        Time t = Time.now();
-        quantizeRetroStyleAlphaOnlyBlind(pixels, 8);
-        System.out.println(Duration.since(t).nanos());
+//        Time t = Time.now();
+        quantizeRetroStyleAlphaOnlyBlind(pixels, 4);
+//        System.out.println(Duration.since(t).nanos());
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -150,24 +150,19 @@ public final class ImageOperations {
         7, -1, 5, -3
     };
     public static void quantizeRetroStyleAlphaOnlyBlind(int[] pixels, int alphaLevels) {
+        Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
         int len = pixels.length;
 
-        int aLevels = alphaLevels < 1 ? 1 : (alphaLevels > 256 ? 256 : alphaLevels);
-        int aStep = (aLevels > 1) ? (255 / (aLevels - 1)) : 1;
-        int aMaxIdx = aLevels - 1;
-        int aRoundOffset = (aLevels > 1) ? (aStep / 2) + 1 : 0;
+        int aStep = (alphaLevels > 1) ? (255 / (alphaLevels - 1)) : 1;
+        int aMaxIdx = alphaLevels - 1;
+        int aRoundOffset = (alphaLevels > 1) ? (aStep / 2) + 1 : 0;
 
-        boolean isBinaryAlpha = (aLevels <= 1);
 
         for (int i = 0; i < len; i++) {
             int p = pixels[i];
             int a = (p >>> 24) & 0xFF;
             int qAlpha;
 
-            if (isBinaryAlpha) {
-                // Without luminance, we just rely on the alpha threshold
-                qAlpha = (a > 127) ? 255 : 0;
-            } else {
                 int x = i & 255;
                 int y = i >>> 8;
                 int ditherIdx = (y & 3) << 2 | (x & 3);
@@ -181,7 +176,6 @@ public final class ImageOperations {
 
                 qAlpha = idx * aStep;
                 if (idx == aMaxIdx) qAlpha = 255;
-            }
 
             if (qAlpha != 0) {
                 // Preserve original RGB, replace Alpha
