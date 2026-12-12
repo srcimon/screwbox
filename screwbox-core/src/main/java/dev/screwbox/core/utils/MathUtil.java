@@ -59,9 +59,9 @@ public final class MathUtil {
      *
      * @since 3.4.0
      */
-    public static double snapToGrid(final double value, final int gridSize) {
+    public static double snapToGrid(final double value, final double gridSize) {
         Validate.positive(gridSize, "grid size must be positive");
-        return Math.floorDiv((int) value, gridSize) * (double) gridSize;
+        return Math.floor( value / gridSize) *  gridSize;
     }
 
     /**

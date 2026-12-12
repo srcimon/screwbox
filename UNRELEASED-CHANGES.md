@@ -14,6 +14,7 @@
 
 - Renamed `GraphicsConfiguration.setLightFalloff()` for consistency
 - Slightly improved rendering performance when using orthographic walls
+- Allowed double values for grid size in `MathUtil.snapToGrid()` and `Vector.snap()`
 
 ### 📦 Dependency updates
 
