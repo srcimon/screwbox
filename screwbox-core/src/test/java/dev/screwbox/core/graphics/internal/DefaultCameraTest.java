@@ -60,23 +60,23 @@ class DefaultCameraTest {
     @Test
     void updatePosition_positionNull_throwsException() {
         assertThatThrownBy(() -> camera.setPosition(null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("position must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("position must not be null");
     }
 
 
     @Test
     void setZoomRestriction_minNegative_exception() {
         assertThatThrownBy(() -> camera.setZoomRestriction(-2, 1))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("minimum must be positive (actual value: -2.0)");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("minimum must be positive (actual value: -2.0)");
     }
 
     @Test
     void setZoomRestriction_maxBelowMin_exception() {
         assertThatThrownBy(() -> camera.setZoomRestriction(1, 0.3))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("max zoom must not be lower than min zoom");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("max zoom must not be lower than min zoom");
     }
 
     @Test
@@ -171,13 +171,14 @@ class DefaultCameraTest {
         assertThat(camera.focus()).isNotEqualTo(camera.position());
         assertThat(camera.swing()).isNotEqualTo(Angle.none());
     }
-//
-//    @Test
-//    void setPixelSnap_twelve_updatesPixelSnap() {
-//        camera.setPixelSnap(4.0*16);
-//        camera.setPosition(Vector.$(10.4,29.1));
-//        camera.update();
-////        assertThat(camera.pixelSnap()).isEqualTo(4.0);
-//        assertThat(camera.position()).isEqualTo(Vector.$(10,29));
-//    }
+
+    @Test
+    void setPixelSnap_twelve_updatesPixelSnap() {
+        camera.setPixelSnap(12);
+        camera.setPosition(Vector.$(10.4, 29.1));
+        camera.update();
+
+        assertThat(camera.pixelSnap()).isEqualTo(12.0);
+        assertThat(camera.focus()).isEqualTo(Vector.$(0, 24));
+    }
 }

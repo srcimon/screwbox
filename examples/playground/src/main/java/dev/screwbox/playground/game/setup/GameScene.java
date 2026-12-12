@@ -25,7 +25,8 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
     @Override
     public void onEnter(final Engine engine) {
-        engine.graphics().camera().setZoom(4);
+        engine.graphics().camera().setZoomRestriction(1,8).setZoom(4);
+        engine.graphics().camera().setPixelSnap(1);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(196);
 

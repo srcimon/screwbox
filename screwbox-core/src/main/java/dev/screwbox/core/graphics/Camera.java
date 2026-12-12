@@ -66,10 +66,22 @@ public interface Camera {
      */
     Camera stopShaking();
 
-    //TODO document and test below
-    //TODO changelog
+    /**
+     * Forces Camera {@link #focus()} to be exactly on a virtual grid of the specified pixel count. Default is 1 / 16.
+     * Lowering the value may cause graphic glitches to occour. Enforcing higher values may reduce shimmering when using
+     * light in lower resolutions and moving the {@link Camera}.
+     *
+     * @see #pixelSnap()
+     * @since 3.43.0
+     */
     Camera setPixelSnap(double pixelSnap);
 
+    /**
+     * Returns the curren value for the pixel snap. Default is 1 / 16.
+     *
+     * @see #setPixelSnap(double)
+     * @since 3.43.0
+     */
     double pixelSnap();
 
     /**
