@@ -70,11 +70,9 @@ public interface Camera {
 
     //TODO document and test below
     //TODO changelog
-    Camera enablePixelSnapping(double pixelSnap);
+    Camera setPixelSnap(double pixelSnap);
 
-    Optional<Double> pixelSnap();
-
-    Camera disablePixelSnapping();
+    double pixelSnap();
 
     /**
      * Returns {@code true} if {@link Camera} is currently shaking.

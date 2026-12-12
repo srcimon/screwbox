@@ -12,10 +12,8 @@ import dev.screwbox.core.utils.Pixelperfect;
 import dev.screwbox.core.utils.Validate;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import static dev.screwbox.core.Vector.$;
-import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
@@ -31,7 +29,7 @@ public class DefaultCamera implements Camera, Updatable {
     private double maxZoom = 5;
     private Angle swing = Angle.none();
     private ActiveCameraShake activeShake;
-    private Double pixelSnap;
+    private Double pixelSnap = 1.0 / 16.0;
 
     public DefaultCamera(final Canvas canvas) {
         this.canvas = canvas;
@@ -151,27 +149,18 @@ public class DefaultCamera implements Camera, Updatable {
 
     private void updateFocus() {
         final var notPerfectFocus = this.position.add(shake);
-        setFocus(isNull(pixelSnap)
-            ? Pixelperfect.vector(notPerfectFocus)
-            : Pixelperfect.zoomedVector(notPerfectFocus, 16.0 / pixelSnap));
-        //TODO add option to enforce pixelperfect camera!
+        setFocus(Pixelperfect.zoomedVector(notPerfectFocus, 16.0 / pixelSnap));
     }
 
     @Override
-    public Camera enablePixelSnapping(final double pixelSnap) {
+    public Camera setPixelSnap(final double pixelSnap) {
         this.pixelSnap = Objects.requireNonNull(pixelSnap, "pixel snap must not be null");
         return this;
     }
 
     @Override
-    public Optional<Double> pixelSnap() {
-        return Optional.ofNullable(pixelSnap);
-    }
-
-    @Override
-    public Camera disablePixelSnapping() {
-        this.pixelSnap = null;
-        return this;
+    public double pixelSnap() {
+        return pixelSnap;
     }
 
     public void setFocus(final Vector focus) {
