@@ -1,6 +1,6 @@
 ### 🚀 Features & improvements
 
-- Customize light rendering with light stepping and dithering
+- Customize light rendering with light stepping and dithering effect
 
 ### 🪛 Bug Fixes
 

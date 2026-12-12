@@ -132,7 +132,6 @@ public final class ImageOperations {
         final int[] temp = new int[pixels.length];
         blurPassHorizontal(pixels, temp, image.getWidth(), image.getHeight(), radius);
         blurPassVertical(temp, pixels, image.getHeight(), image.getWidth(), radius);
-        //quantizeRetroStyleAlphaOnlyBlind(pixels, 4);//TODO move into separate options
     }
 
     public static VolatileImage createVolatileImage(final Size size) {
@@ -147,7 +146,7 @@ public final class ImageOperations {
         7, -1, 5, -3
     };
 
-    public static void quantizeAlpha(BufferedImage image, int alphaLevels, boolean useDither) {
+    public static void quantizeAlpha(final BufferedImage image, final int alphaLevels, final boolean useDither) {
         final int[] pixels = getPixelValues(image);
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
         int len = pixels.length;
@@ -163,12 +162,10 @@ public final class ImageOperations {
             int x = i & 255;
             int y = i >>> 8;
             int ditherIdx = (y & 3) << 2 | (x & 3);
-            int adjustedAlpha = useDither ?
+            int addedValue = useDither ?
                 a + BAYER_OFFSETS[ditherIdx]
-                : a;//TODO configure useDither?
-
-            if (adjustedAlpha < 0) adjustedAlpha = 0;
-            else if (adjustedAlpha > 255) adjustedAlpha = 255;
+                : a;
+            int adjustedAlpha = Color.clampRgbRange(addedValue);//TODO configure useDither?
 
             int qAlpha = Math.min((adjustedAlpha + aRoundOffset) / aStep, aMaxIdx) * aStep;
             pixels[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
