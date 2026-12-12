@@ -15,7 +15,6 @@ import dev.screwbox.core.window.MouseCursor;
 import dev.screwbox.core.window.Window;
 
 import java.awt.*;
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -51,8 +50,7 @@ public class DefaultWindow implements Window, Updatable {
         this.renderPipeline = renderPipeline;
         this.cursorLockInSupport = cursorLockInSupport;
         configuration.addListener(event -> {
-            final boolean mustReopen = List.of(FULLSCREEN, RESOLUTION).contains(event.changedProperty());
-            if (mustReopen && frame.isVisible()) {
+            if (event.matchesOneOf(FULLSCREEN, RESOLUTION) && frame.isVisible()) {
                 close();
                 open();
             }

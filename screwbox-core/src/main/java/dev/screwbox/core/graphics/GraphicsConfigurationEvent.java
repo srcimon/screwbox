@@ -1,5 +1,7 @@
 package dev.screwbox.core.graphics;
 
+import dev.screwbox.core.utils.Validate;
+
 import java.util.EventObject;
 
 /**
@@ -32,6 +34,11 @@ public class GraphicsConfigurationEvent extends EventObject {
          * {@link GraphicsConfiguration#lightmapBlur()} was changed.
          */
         LIGHT_BLUR,
+
+        /**
+         * {@link GraphicsConfiguration#isLightDitheringEnabled()} or {@link GraphicsConfiguration#lightStepCount()} was changed.
+         */
+        LIGHT_STEPPING,
 
         /**
          * {@link GraphicsConfiguration#lightFalloff()} was changed.
@@ -144,5 +151,20 @@ public class GraphicsConfigurationEvent extends EventObject {
      */
     public ConfigurationProperty changedProperty() {
         return changedProperty;
+    }
+
+    /**
+     * Returns {@code true} if the {@link #changedProperty()} matches one of the specified configuration properties.
+     *
+     * @since 3.43.0
+     */
+    public boolean matchesOneOf(final ConfigurationProperty... properties) {
+        Validate.positive(properties.length, "at least one property must be specified");
+        for (final var property : properties) {
+            if (property == changedProperty) {
+                return true;
+            }
+        }
+        return false;
     }
 }

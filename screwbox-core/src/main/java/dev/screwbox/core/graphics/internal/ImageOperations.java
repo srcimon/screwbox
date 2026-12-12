@@ -16,6 +16,7 @@ import java.util.Objects;
 import static java.awt.RenderingHints.*;
 import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
 import static java.awt.image.BufferedImage.TYPE_INT_ARGB_PRE;
+import static java.lang.Math.clamp;
 import static java.util.Objects.isNull;
 
 public final class ImageOperations {
@@ -120,7 +121,8 @@ public final class ImageOperations {
     }
 
     /**
-     * Blurs the specified image.
+     * Blurs the specified {@link BufferedImage image} using the specified blur radius.
+     * Ranges of 1 to 20 pixels are supported values.
      *
      * @since 3.22.0
      */
@@ -136,6 +138,41 @@ public final class ImageOperations {
         return GRAPHICS_CONFIGURATION.createCompatibleVolatileImage(size.width(), size.height());
     }
 
+    private static final int[] BAYER_OFFSETS = {
+        -8, 0, -6, 2,
+        4, -4, 6, -2,
+        -5, 3, -7, 1,
+        7, -1, 5, -3
+    };
+
+    public static void quantizeAlpha(final BufferedImage image, final int alphaLevels, final boolean useDither) {
+        Objects.requireNonNull(image, "image must not be null");
+        Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
+        final int width = image.getWidth();
+        final int[] pixels = getPixelValues(image);
+
+        final int step = 255 / (alphaLevels - 1);
+        final int maxIndex = alphaLevels - 1;
+        final int roundOffset = (step / 2) + 1;
+
+        for (int index = 0; index < pixels.length; index++) {
+            final int pixel = pixels[index];
+            final int alpha = (pixel >>> 24) & 0xFF;
+
+            final int x = index % width;
+            final int y = index / width;
+
+            final int addedValue = useDither
+                ? alpha + BAYER_OFFSETS[(y & 3) * 4 + (x & 3)]
+                : alpha;
+
+            final int adjustedAlpha = Color.clampRgbRange(addedValue);
+            final int quantizedAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
+
+            pixels[index] = (quantizedAlpha << 24) | (pixel & 0x00FFFFFF);
+        }
+    }
+
     private static void blurPassHorizontal(final int[] in, final int[] out, final int width, final int height, final int radius) {
         final float scale = 1.0f / (radius * 2 + 1);
 
@@ -146,7 +183,7 @@ public final class ImageOperations {
             float sumAlpha = 0;
 
             for (int i = -radius; i <= radius; i++) {
-                final int rgb = in[y * width + Math.clamp(i, 0, width - 1)];
+                final int rgb = in[y * width + clamp(i, 0, width - 1)];
                 sumAlpha += Color.alphaValue(rgb);
                 sumRed += Color.redValue(rgb);
                 sumGreen += Color.greenValue(rgb);
@@ -170,6 +207,7 @@ public final class ImageOperations {
         }
     }
 
+
     private static void blurPassVertical(final int[] in, final int[] out, final int width, final int height, final int radius) {
         final float scale = 1.0f / (radius * 2 + 1);
 
@@ -180,7 +218,7 @@ public final class ImageOperations {
             float sumAlpha = 0;
 
             for (int i = -radius; i <= radius; i++) {
-                final int rgb = in[y + Math.max(0, Math.clamp(i, 0, height - 1)) * height];
+                final int rgb = in[y + Math.max(0, clamp(i, 0, height - 1)) * height];
                 sumAlpha += Color.alphaValue(rgb);
                 sumRed += Color.redValue(rgb);
                 sumGreen += Color.greenValue(rgb);

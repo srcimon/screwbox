@@ -37,6 +37,21 @@ class GraphicsConfigurationTest {
     }
 
     @Test
+    void setLightFalloff_half_updatesOptionAndNotifiesListeners() {
+        graphicsConfiguration.setLightFalloff(Percent.half());
+
+        assertThat(graphicsConfiguration.lightFalloff()).isEqualTo(Percent.half());
+        verifyEventPosted(LIGHT_FALLOFF, times(1));
+    }
+
+    @Test
+    void setLightFalloff_null_throwsException() {
+        assertThatThrownBy(() -> graphicsConfiguration.setLightFalloff(null))
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("light falloff must not be null");
+    }
+
+    @Test
     void addListener_listenerNull_throwsException() {
         assertThatThrownBy(() -> graphicsConfiguration.addListener(null))
             .isInstanceOf(NullPointerException.class)
@@ -49,7 +64,6 @@ class GraphicsConfigurationTest {
 
         assertThat(graphicsConfiguration.lightmapBlur()).isEqualTo(2);
         verifyEventPosted(LIGHT_BLUR, times(1));
-
     }
 
     @Test
@@ -394,6 +408,36 @@ class GraphicsConfigurationTest {
         assertThatThrownBy(() -> graphicsConfiguration.setIndirectLightRaySpacing(0))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("indirect light ray spacing must be in range 0.1 to 4.0 (actual value: 0.0)");
+    }
+
+    @Test
+    void enableDitheredLightStepping_validStepCount_enablesLightSteppingAndNotifiesListeners() {
+        graphicsConfiguration.enableDitheredLightStepping(4);
+
+        assertThat(graphicsConfiguration.lightStepCount()).isEqualTo(4);
+        assertThat(graphicsConfiguration.isLightDitheringEnabled()).isTrue();
+        verifyEventPosted(LIGHT_STEPPING, times(1));
+    }
+
+    @Test
+    void enableSmoothLightStepping_validStepCount_enablesLightSteppingAndNotifiesListeners() {
+        graphicsConfiguration.enableSmoothLightStepping(7);
+
+        assertThat(graphicsConfiguration.lightStepCount()).isEqualTo(7);
+        assertThat(graphicsConfiguration.isLightDitheringEnabled()).isFalse();
+        verifyEventPosted(LIGHT_STEPPING, times(1));
+    }
+
+    @Test
+    void disableLightStepping_ditheredLightSteppingIsEnabled_disablesLightSteppingAndNotifiesListeners() {
+        graphicsConfiguration.enableDitheredLightStepping(7);
+
+        graphicsConfiguration.disableLightStepping();
+
+        assertThat(graphicsConfiguration.lightStepCount()).isNull();
+        assertThat(graphicsConfiguration.isLightDitheringEnabled()).isFalse();
+
+        verifyEventPosted(LIGHT_STEPPING, times(2));
     }
 
     private void verifyEventPosted(final GraphicsConfigurationEvent.ConfigurationProperty configurationProperty, final VerificationMode times) {

@@ -111,8 +111,9 @@ final class Lightmap {
     }
 
     public BufferedImage createImage() {
+        final var orthographicWallClip = createOrthographicWallClip();
         for (final var pointLight : pointLights) {
-            renderPointLight(pointLight, null);
+            renderPointLight(pointLight, orthographicWallClip);
         }
         for (final var orthographicWall : orthographicWalls) {
             renderOrthographicWall(orthographicWall);
@@ -132,6 +133,18 @@ final class Lightmap {
         graphics.dispose();
         ImageOperations.invertOpacity(image, true);
         return image;
+    }
+
+    private Area createOrthographicWallClip() {
+        if (orthographicWalls.isEmpty()) {
+            return null;
+        }
+        var exlusiveArea = new Area(new Rectangle(0, 0, image.getWidth(), image.getHeight()));
+        for (final var wall : orthographicWalls) {
+            Area rhs = new Area(boundsToRectangle(wall));
+            exlusiveArea.subtract(rhs);
+        }
+        return exlusiveArea;
     }
 
     private void renderDirectionalLight(final DirectionalLight directionalLight) {
@@ -285,17 +298,10 @@ final class Lightmap {
     }
 
     private void renderOrthographicWall(final ScreenBounds orthographicWall) {
-        final int startX = Math.floorDiv(orthographicWall.x(), scale);
-        final int startY = Math.floorDiv(orthographicWall.y(), scale);
-        final int endX = Math.ceilDiv(orthographicWall.x() + orthographicWall.width(), scale);
-        final int endY = Math.ceilDiv(orthographicWall.y() + orthographicWall.height(), scale);
-
-        graphics.clearRect(startX, startY, endX - startX, endY - startY);
-
         final int maxY = orthographicWall.offset().y() / scale + orthographicWall.height() / scale;
         for (final var light : pointLights) {
             if (orthographicWall.contains(light.position) || (light.position.y() / scale >= maxY && createLightBox(light.position, light.radius).intersects(orthographicWall))) {
-                final var clip = new Rectangle2D.Double(startX, startY, endX - startX, endY - startY);
+                final var clip = boundsToRectangle(orthographicWall);
                 renderPointLight(light, clip);
             }
         }

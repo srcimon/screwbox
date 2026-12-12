@@ -54,6 +54,8 @@ public class GraphicsConfiguration {
     private int smokeCellSize = 8;
     private int smokeCellPadding = 32;
     private boolean isAutoEnableSmoke = true;
+    private boolean isLightDitheringEnabled = false;
+    private Integer lightStepCount = null;
 
     public GraphicsConfiguration(final RenderingApi renderingApi) {
         this.renderingApi = renderingApi;
@@ -465,7 +467,7 @@ public class GraphicsConfiguration {
     /**
      * Configures the falloff of lights. Can be used to set a specific light mood.
      */
-    public GraphicsConfiguration lightFalloff(final Percent lightFalloff) {
+    public GraphicsConfiguration setLightFalloff(final Percent lightFalloff) {
         this.lightFalloff = requireNonNull(lightFalloff, "light falloff must not be null");
         notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_FALLOFF);
         return this;
@@ -529,6 +531,73 @@ public class GraphicsConfiguration {
      */
     public RenderingApi renderingApi() {
         return renderingApi;
+    }
+
+
+    /**
+     * Enables light stepping without dithering. This setting reduces the number of different opacity levels to the specified {@code stepCount}.
+     *
+     * @param stepCount number of light steps between 2 and 16.
+     * @see #enableDitheredLightStepping(int)
+     * @see #disableLightStepping()
+     * @since 3.43.0
+     */
+    public GraphicsConfiguration enableSmoothLightStepping(final int stepCount) {
+        Validate.range(stepCount, 2, 16, "step count must be in range 0 to 100");
+        isLightDitheringEnabled = false;
+        lightStepCount = stepCount;
+        notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING);
+        return this;
+    }
+
+    /**
+     * Enables light stepping with additional dithering effect. This setting reduces the number of different opacity levels to the specified {@code stepCount}.
+     *
+     * @param stepCount number of light steps between 2 and 16.
+     * @see #enableSmoothLightStepping(int)
+     * @see #disableLightStepping()
+     * @since 3.43.0
+     */
+    public GraphicsConfiguration enableDitheredLightStepping(final int stepCount) {
+        isLightDitheringEnabled = true;
+        lightStepCount = stepCount;
+        notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING);
+        return this;
+    }
+
+    /**
+     * Disables light stepping and dithering (when enabled).
+     *
+     * @see #enableSmoothLightStepping(int)
+     * @see #enableDitheredLightStepping(int)
+     * @since 3.43.0
+     */
+    public GraphicsConfiguration disableLightStepping() {
+        isLightDitheringEnabled = false;
+        lightStepCount = null;
+        notifyListeners(GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING);
+        return this;
+    }
+
+    /**
+     * Returns {@code true} if the dithering effect for light stepping is enabled.
+     *
+     * @see #enableDitheredLightStepping(int)
+     * @since 3.43.0
+     */
+    public boolean isLightDitheringEnabled() {
+        return isLightDitheringEnabled;
+    }
+
+    /**
+     * Returns the number of light steps configured or {@code null} when light stepping is disabled.
+     *
+     * @see #enableSmoothLightStepping(int)
+     * @see #enableDitheredLightStepping(int)
+     * @since 3.43.0
+     */
+    public Integer lightStepCount() {
+        return lightStepCount;
     }
 
     /**

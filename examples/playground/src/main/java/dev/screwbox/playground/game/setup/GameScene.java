@@ -24,8 +24,8 @@ import static dev.screwbox.playground.game.setup.SyntheticProperties.hasSyntheti
 public record GameScene(GameConfig gameConfig) implements Scene {
 
     @Override
-    public void onEnter(Engine engine) {
-        engine.graphics().camera().setZoom(4);
+    public void onEnter(final Engine engine) {
+        engine.graphics().camera().setZoomRestriction(1, 8).setZoom(4);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(196);
 
@@ -38,7 +38,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
-            .setLightmapBlur(5)
+            .setLightmapBlur(4)
             .setLightQuality(Percent.of(0.4))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6)

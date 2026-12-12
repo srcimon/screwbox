@@ -2,8 +2,10 @@ package dev.screwbox.core.graphics.internal;
 
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Frame;
+import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.graphics.options.RectangleDrawOptions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -18,15 +20,6 @@ import static org.assertj.core.api.Assertions.offset;
 class ImageOperationsTest {
 
     private static final Image SOME_IMAGE = Frame.fromFile("tile.bmp").image();
-
-    @Test
-    void invertOpacity_wrongType_throwsException() {
-        var image = Frame.fromFile("transparent.png").image();
-
-        assertThatThrownBy(() -> ImageOperations.invertOpacity(image, false))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessage("image type not supported: 6");
-    }
 
     @Test
     void invertOpacity_supportedType_invertsOpacity() {
@@ -85,5 +78,30 @@ class ImageOperationsTest {
         var stacked = ImageOperations.stackImages(blue, red);
 
         assertThat(Frame.fromImage(stacked).colorAt(0, 0)).isEqualTo(Color.rgb(127, 0, 128));
+    }
+
+
+    @Test
+    void quantizeAlpha_noDithering_updatesImage() {
+        var image = ImageOperations.createImage(40, 40);
+        var frame = Frame.fromImage(image);
+        frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
+
+        ImageOperations.quantizeAlpha(frame.image(), 4, false);
+
+        assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
+        assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
+    }
+
+    @Test
+    void quantizeAlpha_withDithering_updatesImage() {
+        var image = ImageOperations.createImage(40, 40);
+        var frame = Frame.fromImage(image);
+        frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
+
+        ImageOperations.quantizeAlpha(frame.image(), 4, true);
+
+        assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
+        assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
     }
 }

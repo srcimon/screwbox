@@ -27,6 +27,7 @@ public class DefaultCamera implements Camera, Updatable {
     private double maxZoom = 5;
     private Angle swing = Angle.none();
     private ActiveCameraShake activeShake;
+    private Double pixelSnap = 1.0 / 16.0;
 
     public DefaultCamera(final Canvas canvas) {
         this.canvas = canvas;
@@ -146,6 +147,25 @@ public class DefaultCamera implements Camera, Updatable {
 
     private void updateFocus() {
         final var notPerfectFocus = this.position.add(shake);
-        this.focus = Pixelperfect.vector(notPerfectFocus);
+        focus = Pixelperfect.zoomedVector(notPerfectFocus, 16.0 / pixelSnap);
+    }
+
+    @Override
+    public Camera setPixelSnap(final double pixelSnap) {
+        this.pixelSnap = pixelSnap;
+        return this;
+    }
+
+    @Override
+    public double pixelSnap() {
+        return pixelSnap;
+    }
+
+    public void applyConfigFrom(final Camera camera) {
+        setPosition(camera.position());
+        setZoom(camera.zoom());
+        setZoomRestriction(camera.minZoom(), camera.maxZoom());
+        setPixelSnap(camera.pixelSnap());
+        focus = camera.focus();
     }
 }

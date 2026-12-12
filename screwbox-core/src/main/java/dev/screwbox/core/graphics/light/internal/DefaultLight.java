@@ -25,14 +25,16 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-import java.util.function.UnaryOperator;
+import java.util.function.Consumer;
 
 import static dev.screwbox.core.graphics.GraphicsConfiguration.DEFAULT_RESOLUTION;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_BLUR;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_QUALITY;
+import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.LIGHT_STEPPING;
 import static dev.screwbox.core.graphics.GraphicsConfigurationEvent.ConfigurationProperty.RESOLUTION;
 import static dev.screwbox.core.graphics.options.SpriteDrawOptions.scaled;
 import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
 public class DefaultLight implements Light, Updatable {
@@ -42,7 +44,7 @@ public class DefaultLight implements Light, Updatable {
     private final List<LightRenderer> renderers = new ArrayList<>();
     private final GraphicsConfiguration configuration;
     private LightPhysics lightPhysics;
-    private UnaryOperator<BufferedImage> postFilter;
+    private Consumer<BufferedImage> postFilter;
     private Percent ambientLight = Percent.zero();
     private boolean renderInProgress = false;
     private LensFlare defaultLensFlare = LensFlareBundle.SHY.get();
@@ -56,9 +58,9 @@ public class DefaultLight implements Light, Updatable {
         updatePostFilter();
 
         configuration.addListener(event -> {
-            if (LIGHT_BLUR.equals(event.changedProperty())) {
+            if (event.matchesOneOf(LIGHT_BLUR, LIGHT_STEPPING)) {
                 updatePostFilter();
-            } else if (LIGHT_QUALITY.equals(event.changedProperty()) || RESOLUTION.equals(event.changedProperty())) {
+            } else if (event.matchesOneOf(LIGHT_QUALITY, RESOLUTION)) {
                 final double targetPixelCount = DEFAULT_RESOLUTION.height() * configuration.lightQuality().value();
                 final double uncappedScale = configuration.resolution().height() / targetPixelCount;
                 scale = (int) Math.clamp(uncappedScale, 1.0, 64.0);
@@ -67,11 +69,13 @@ public class DefaultLight implements Light, Updatable {
     }
 
     private void updatePostFilter() {
-        postFilter = configuration.lightmapBlur() == 0
-            ? bufferedImage -> bufferedImage
-            : bufferedImage -> {
-            ImageOperations.blurImage(bufferedImage, configuration.lightmapBlur());
-            return bufferedImage;
+        postFilter = image -> {
+            if (configuration.lightmapBlur() > 0) {
+                ImageOperations.blurImage(image, configuration.lightmapBlur());
+            }
+            if (nonNull(configuration.lightStepCount())) {
+                ImageOperations.quantizeAlpha(image, configuration.lightStepCount(), configuration.isLightDitheringEnabled());
+            }
         };
     }
 
@@ -140,7 +144,7 @@ public class DefaultLight implements Light, Updatable {
         Validate.isTrue(occluder.isClosed(), "occluder must be closed");
 
         for (final var renderer : renderers) {
-            renderer.addBackgdropOccluder(occluder, options);
+            renderer.addBackdropOccluder(occluder, options);
         }
         return this;
     }
@@ -247,10 +251,7 @@ public class DefaultLight implements Light, Updatable {
 
     private Viewport createStaticViewport(final Viewport viewport) {
         final var staticCamera = new DefaultCamera(viewport.canvas());
-        staticCamera.setZoomRestriction(viewport.camera().minZoom(), viewport.camera().maxZoom());
-        staticCamera.setZoom(viewport.camera().zoom());
-        staticCamera.setPosition(viewport.camera().position());
-        staticCamera.update();
+        staticCamera.applyConfigFrom(viewport.camera());
         return new DefaultViewport((DefaultCanvas) viewport.canvas(), staticCamera);
     }
 

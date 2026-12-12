@@ -148,6 +148,8 @@ Options that can be specified:
 | isIndirectLightEnabled   | `true`     | specify, if indirect light will be cast when light hits occluders (expensive)                                   |
 | lightBlur                | `3`        | specify the blurring of the light map                                                                           |
 | lightFalloff             | `1.0`      | specify how lights will blur to darkness                                                                        |
+| isLightDitheringEnabled             | `false`      | use dithering effect with light stepping or not                                                                        |
+| lightStepCount             | `-`      | number of allowed light transparency levels                                                                         |
 | backgroundColor          | `BLACK`    | specify the background color of the screen                                                                      |
 | overlayShader            | `-`        | specify a shader that is used on every sprite drawn                                                             |
 | shockwaveCellLimit       | `10,000`   | cell count limit used for rendering shockwaves. Higher values result in better graphics but reduced performance |

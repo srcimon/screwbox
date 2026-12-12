@@ -60,7 +60,9 @@ class LightRendererTest {
         viewport = new DefaultViewport(canvas, new DefaultCamera(canvas));
         executor = Executors.newSingleThreadExecutor();
         final var lightmap = new Lightmap(viewport.canvas().size(), 4, configuration);
-        lightRenderer = new LightRenderer(lightPhysics, executor, viewport, configuration, lightmap, postFilter -> postFilter);
+        lightRenderer = new LightRenderer(lightPhysics, executor, viewport, configuration, lightmap, image -> {
+
+        });
     }
 
     @Test
@@ -183,7 +185,7 @@ class LightRendererTest {
 
     @Test
     void renderLight_backdropOccluderPresent_createsImage() {
-        lightRenderer.addBackgdropOccluder(Polygon.fromBounds($$(4, 4, 20, 10)), ShadowOptions.rounded());
+        lightRenderer.addBackdropOccluder(Polygon.fromBounds($$(4, 4, 20, 10)), ShadowOptions.rounded());
         lightRenderer.addPointLight($(4, 2), 80, Color.BLACK);
         var sprite = lightRenderer.renderLight();
 
@@ -192,7 +194,7 @@ class LightRendererTest {
 
     @Test
     void renderLight_angularAffectedBackdropOccluderPresent_createsImage() {
-        lightRenderer.addBackgdropOccluder(Polygon.fromBounds($$(4, 4, 20, 10)), ShadowOptions.angular().affectOccluder());
+        lightRenderer.addBackdropOccluder(Polygon.fromBounds($$(4, 4, 20, 10)), ShadowOptions.angular().affectOccluder());
         lightRenderer.addPointLight($(4, 2), 80, Color.BLACK);
         var sprite = lightRenderer.renderLight();
 
@@ -201,7 +203,7 @@ class LightRendererTest {
 
     @Test
     void renderLight_backdropOccluderAndAreaLightPresent_createsImage() {
-        lightRenderer.addBackgdropOccluder(Polygon.fromBounds($$(30, 20, 30, 20)), ShadowOptions.rounded());
+        lightRenderer.addBackdropOccluder(Polygon.fromBounds($$(30, 20, 30, 20)), ShadowOptions.rounded());
         lightRenderer.addAreaLight($$(4, 4, 80, 50), Color.BLACK, 20, true);
         var sprite = lightRenderer.renderLight();
 
