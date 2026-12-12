@@ -1,6 +1,7 @@
 ### 🚀 Features & improvements
 
 - Customize light rendering with light stepping and dithering effect
+- Easy property match for `GraphicsConfigurationEvent`
 
 ### 🪛 Bug Fixes
 
