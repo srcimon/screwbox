@@ -138,7 +138,6 @@ public final class ImageOperations {
         return GRAPHICS_CONFIGURATION.createCompatibleVolatileImage(size.width(), size.height());
     }
 
-
     private static final int[] BAYER_OFFSETS = {
         -8, 0, -6, 2,
         4, -4, 6, -2,
@@ -147,24 +146,32 @@ public final class ImageOperations {
     };
 
     public static void quantizeAlpha(final BufferedImage image, final int alphaLevels, final boolean useDither) {
+        Objects.requireNonNull(image, "image must not be null");
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
+
+        final int width = image.getWidth();
         final int[] pixels = getPixelValues(image);
+
         final int step = 255 / (alphaLevels - 1);
         final int maxIndex = alphaLevels - 1;
         final int roundOffset = (step / 2) + 1;
 
         for (int index = 0; index < pixels.length; index++) {
             final int pixel = pixels[index];
-            final int alpha = Color.alphaValue(pixel);
+            final int alpha = (pixel >>> 24) & 0xFF;
 
-            final int x = index & 255;
-            final int y = index >>> 8;
+            // ✅ Fixed: use actual image width, not hardcoded 256
+            final int x = index % width;
+            final int y = index / width;
+
             final int addedValue = useDither
-                ? alpha + BAYER_OFFSETS[(y & 3) << 2 | (x & 3)]
+                ? alpha + BAYER_OFFSETS[(y & 3) * 4 + (x & 3)]
                 : alpha;
-            final int adjustedAlpha = Color.clampRgbRange(addedValue);
-            final int qantizedAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
-            pixels[index] = (qantizedAlpha << 24) | (pixel & 0x00FFFFFF);
+
+            final int adjustedAlpha = Math.max(0, Math.min(255, addedValue));
+            final int quantizedAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
+
+            pixels[index] = (quantizedAlpha << 24) | (pixel & 0x00FFFFFF);
         }
     }
 
