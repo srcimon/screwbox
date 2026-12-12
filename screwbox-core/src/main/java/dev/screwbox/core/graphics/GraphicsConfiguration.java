@@ -534,8 +534,6 @@ public class GraphicsConfiguration {
     }
 
 
-    //TODO document and test
-
     /**
      * Enables light stepping without dithering. This setting reduces the number of different opacity levels to the specified {@code stepCount}.
      *
@@ -567,8 +565,6 @@ public class GraphicsConfiguration {
         return this;
     }
 
-    //TODO document and test
-
     /**
      * Disables light stepping and dithering (when enabled).
      *
@@ -583,8 +579,6 @@ public class GraphicsConfiguration {
         return this;
     }
 
-    //TODO document and test
-
     /**
      * Returns {@code true} if the dithering effect for light stepping is enabled.
      *
@@ -594,8 +588,6 @@ public class GraphicsConfiguration {
     public boolean isLightDitheringEnabled() {
         return isLightDitheringEnabled;
     }
-
-    //TODO document and test
 
     /**
      * Returns the number of light steps configured or {@code null} when light stepping is disabled.
