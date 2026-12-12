@@ -72,11 +72,10 @@ public final class Frame implements Serializable, Sizeable {
     public static Frame fromFile(final String fileName) {
         final byte[] imageData = Resources.loadBinary(fileName);
         try (var inputStream = new ByteArrayInputStream(imageData)) {
-            final BufferedImage image = ImageIO.read(inputStream);
-            if (isNull(image)) {
-                throw new IllegalArgumentException("image cannot be read: " + fileName);
-            }
-            return new Frame(image);
+            final var image = ImageIO.read(inputStream);
+            Validate.isFalse(isNull(image), "image cannot be read: " + fileName);
+            final var normalizedImage = ImageOperations.cloneImage(image);
+            return new Frame(normalizedImage);
         } catch (final IOException e) {
             throw new IllegalArgumentException("error while reading image: " + fileName, e);
         }

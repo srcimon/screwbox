@@ -6,6 +6,7 @@
 
 - Eliminated sudden internal flow surges at smoke simulation boundaries
 - Fixed wrong light offset on camera shake
+- Normalized imported images to `ARGB` format to ensure compatibility with internal rendering tools
 
 ### 🧽 Cleanup & refactoring
 
