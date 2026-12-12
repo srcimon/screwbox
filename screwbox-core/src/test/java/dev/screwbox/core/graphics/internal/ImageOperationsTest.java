@@ -2,14 +2,18 @@ package dev.screwbox.core.graphics.internal;
 
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Frame;
+import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.graphics.options.RectangleDrawOptions;
+import dev.screwbox.core.test.TestSupport;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.rmi.server.RemoteStub;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -76,5 +80,15 @@ class ImageOperationsTest {
         var stacked = ImageOperations.stackImages(blue, red);
 
         assertThat(Frame.fromImage(stacked).colorAt(0, 0)).isEqualTo(Color.rgb(127, 0, 128));
+    }
+
+    @Test
+    //TODO finish up
+    void xxx() {
+        var frame = Sprite.placeholder(Color.TRANSPARENT, 64).firstFrame();
+            frame.canvas().drawRectangle(Offset.at(16,16), Size.square(32), RectangleDrawOptions.fading(Color.RED).curveRadius(16));
+//            frame.exportPng("demo.png");
+        ImageOperations.quantizeAlpha(frame.image(), 4, false);
+        TestSupport.verifyIsSameImage(frame.image(), "demo2.png");
     }
 }

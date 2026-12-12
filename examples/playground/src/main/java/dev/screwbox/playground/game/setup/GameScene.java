@@ -24,7 +24,7 @@ import static dev.screwbox.playground.game.setup.SyntheticProperties.hasSyntheti
 public record GameScene(GameConfig gameConfig) implements Scene {
 
     @Override
-    public void onEnter(Engine engine) {
+    public void onEnter(final Engine engine) {
         engine.graphics().camera().setZoom(4);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(196);

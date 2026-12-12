@@ -71,10 +71,13 @@ public class ViewportManager implements Updatable {
         return new DefaultViewport(canvas, camera);
     }
 
-    private void applyCameraSettingsToOtherCamera(final Camera from, final Camera to) {
+    //TODO clone?
+    private void applyCameraSettingsToOtherCamera(final Camera from, final DefaultCamera to) {
         to.setPosition(from.position());
         to.setZoom(from.zoom());
         to.setZoomRestriction(from.minZoom(), from.maxZoom());
+        to.setPixelSnap(from.pixelSnap());
+        to.setFocus(from.focus());
     }
 
     public void disableSplitscreenMode() {
