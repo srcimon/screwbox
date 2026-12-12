@@ -149,26 +149,25 @@ public final class ImageOperations {
     public static void quantizeAlpha(final BufferedImage image, final int alphaLevels, final boolean useDither) {
         final int[] pixels = getPixelValues(image);
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
-        int len = pixels.length;
 
-        int aStep = (alphaLevels > 1) ? (255 / (alphaLevels - 1)) : 1;
-        int aMaxIdx = alphaLevels - 1;
-        int aRoundOffset = (alphaLevels > 1) ? (aStep / 2) + 1 : 0;
+        final int step = 255 / (alphaLevels - 1);
+        final int maxIndex = alphaLevels - 1;
+        final int roundOffset = (step / 2) + 1;
 
-        for (int i = 0; i < len; i++) {
-            int p = pixels[i];
-            int a = (p >>> 24) & 0xFF;
+        for (int index = 0; index < pixels.length; index++) {
+            int pixel = pixels[index];
+            int alpha = (pixel >>> 24) & 0xFF;
 
-            int x = i & 255;
-            int y = i >>> 8;
+            int x = index & 255;
+            int y = index >>> 8;
             int ditherIdx = (y & 3) << 2 | (x & 3);
             int addedValue = useDither ?
-                a + BAYER_OFFSETS[ditherIdx]
-                : a;
+                alpha + BAYER_OFFSETS[ditherIdx]
+                : alpha;
             int adjustedAlpha = Color.clampRgbRange(addedValue);//TODO configure useDither?
 
-            int qAlpha = Math.min((adjustedAlpha + aRoundOffset) / aStep, aMaxIdx) * aStep;
-            pixels[i] = (qAlpha << 24) | (p & 0x00FFFFFF);
+            int qAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
+            pixels[index] = (qAlpha << 24) | (pixel & 0x00FFFFFF);
         }
     }
 
