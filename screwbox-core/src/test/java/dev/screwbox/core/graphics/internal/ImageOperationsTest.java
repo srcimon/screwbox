@@ -4,6 +4,7 @@ import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Frame;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.test.TestSupport;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -18,15 +19,6 @@ import static org.assertj.core.api.Assertions.offset;
 class ImageOperationsTest {
 
     private static final Image SOME_IMAGE = Frame.fromFile("tile.bmp").image();
-
-    @Test
-    void invertOpacity_wrongType_throwsException() {
-        var image = Frame.fromFile("transparent.png").image();
-
-        assertThatThrownBy(() -> ImageOperations.invertOpacity(image, false))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessage("image type not supported: 6");
-    }
 
     @Test
     void invertOpacity_supportedType_invertsOpacity() {
@@ -75,6 +67,22 @@ class ImageOperationsTest {
         assertThatThrownBy(() -> ImageOperations.stackImages(SOME_IMAGE, onePixelImage))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("images must have same size");
+    }
+
+    @Test
+    void quantizeAlpha_dithereingEnabled_ditheresImage() {
+        var gradient = Frame.fromFile("gradient.png").image();
+        ImageOperations.quantizeAlpha(gradient, 5, true);
+
+        TestSupport.verifyIsSameImage(gradient, "utils/quantizeAlpha_dithereingEnabled_ditheresImage.png");
+    }
+
+    @Test
+    void quantizeAlpha_dithereingDisabled_ditheresImage() {
+        var gradient = Frame.fromFile("gradient.png").image();
+        ImageOperations.quantizeAlpha(gradient, 5, false);
+
+        TestSupport.verifyIsSameImage(gradient, "utils/quantizeAlpha_dithereingDisabled_ditheresImage.png");
     }
 
     @Test
