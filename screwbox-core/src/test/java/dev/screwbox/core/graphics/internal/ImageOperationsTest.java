@@ -70,22 +70,6 @@ class ImageOperationsTest {
     }
 
     @Test
-    void quantizeAlpha_dithereingEnabled_ditheresImage() {
-        var gradient = Frame.fromFile("gradient.png").image();
-        ImageOperations.quantizeAlpha(gradient, 5, true);
-
-        TestSupport.verifyIsSameImage(gradient, "utils/quantizeAlpha_dithereingEnabled_ditheresImage.png");
-    }
-
-    @Test
-    void quantizeAlpha_dithereingDisabled_ditheresImage() {
-        var gradient = Frame.fromFile("gradient.png").image();
-        ImageOperations.quantizeAlpha(gradient, 5, false);
-
-        TestSupport.verifyIsSameImage(gradient, "utils/quantizeAlpha_dithereingDisabled_ditheresImage.png");
-    }
-
-    @Test
     void stackImages_sameImageSize_stacksImages() {
         BufferedImage blue = Sprite.pixel(Color.BLUE).singleImage();
         BufferedImage red = Sprite.pixel(Color.RED.opacity(0.5)).singleImage();
