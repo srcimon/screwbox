@@ -159,16 +159,14 @@ public final class ImageOperations {
 
             final int x = index & 255;
             final int y = index >>> 8;
-            final int ditherIdx = (y & 3) << 2 | (x & 3);
             final int addedValue = useDither
-                ? alpha + BAYER_OFFSETS[ditherIdx]
+                ? alpha + BAYER_OFFSETS[(y & 3) << 2 | (x & 3)]
                 : alpha;
-            final int adjustedAlpha = Color.clampRgbRange(addedValue);//TODO configure useDither?
+            final int adjustedAlpha = Color.clampRgbRange(addedValue);
             final int qantizedAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
             pixels[index] = (qantizedAlpha << 24) | (pixel & 0x00FFFFFF);
         }
     }
-
 
     private static void blurPassHorizontal(final int[] in, final int[] out, final int width, final int height, final int radius) {
         final float scale = 1.0f / (radius * 2 + 1);
