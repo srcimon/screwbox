@@ -163,8 +163,8 @@ public class DefaultCamera implements Camera, Updatable {
 
     public void applyConfigFrom(final Camera camera) {
         setPosition(camera.position());
-        setZoom(camera.zoom());
         setZoomRestriction(camera.minZoom(), camera.maxZoom());
+        setZoom(camera.zoom());
         setPixelSnap(camera.pixelSnap());
         focus = camera.focus();
     }
