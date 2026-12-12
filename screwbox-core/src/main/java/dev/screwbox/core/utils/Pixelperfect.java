@@ -19,6 +19,7 @@ public final class Pixelperfect {
      *
      * @since 4.42.0
      */
+    //TODO get rid of
     public static double zoomedValue(final double value, final double zoom) {
         final double factor = zoom / 16.0;
         return floor(value * factor) / factor;
@@ -29,19 +30,22 @@ public final class Pixelperfect {
      *
      * @since 4.42.0
      */
+    //TODO get rid of
     public static Vector zoomedVector(final Vector vector, final double zoom) {
         return Vector.of(zoomedValue(vector.x(), zoom), zoomedValue(vector.y(), zoom));
     }
 
     /**
-     * Caclulates a pixel-perfect value.
+     * Caclulates a pixel-perfect value. Will snap the value to 1 / 16 of a pixel which eliminates mostly all rounding
+     * errors when drawing.
      */
     public static double value(final double value) {
         return floor(value * 16.0) / 16.0;
     }
 
     /**
-     * Caclulates a pixel-perfect {@link Vector position}.
+     * Caclulates a pixel-perfect {@link Vector position}. Will snap the axis values to1 / 16 of a pixel which
+     * eliminates mostly all rounding errors when drawing.
      */
     public static Vector vector(final Vector vector) {
         return Vector.of(value(vector.x()), value(vector.y()));
