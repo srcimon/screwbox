@@ -145,6 +145,9 @@ public final class ImageOperations {
         7, -1, 5, -3
     };
 
+    /**
+     * Warning: May only work for certain image types. Currently just for application on light map.
+     */
     public static void quantizeAlpha(final BufferedImage image, final int alphaLevels, final boolean useDither) {
         Objects.requireNonNull(image, "image must not be null");
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
@@ -159,18 +162,22 @@ public final class ImageOperations {
             final int pixel = pixels[index];
             final int alpha = (pixel >>> 24) & 0xFF;
 
-            final int x = index % width;
-            final int y = index / width;
 
-            final int addedValue = useDither
-                ? alpha + BAYER_OFFSETS[(y & 3) * 4 + (x & 3)]
+            final int updatedAlpha = useDither
+                ? alpha + getBayerOffset(width, index)
                 : alpha;
 
-            final int adjustedAlpha = Color.clampRgbRange(addedValue);
+            final int adjustedAlpha = Color.clampRgbRange(updatedAlpha);
             final int quantizedAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
 
             pixels[index] = (quantizedAlpha << 24) | (pixel & 0x00FFFFFF);
         }
+    }
+
+    private static int getBayerOffset(int width, int index) {
+        final int x = index % width;
+        final int y = index / width;
+        return BAYER_OFFSETS[(y & 3) * 4 + (x & 3)];
     }
 
     private static void blurPassHorizontal(final int[] in, final int[] out, final int width, final int height, final int radius) {
