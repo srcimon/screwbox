@@ -148,7 +148,6 @@ public final class ImageOperations {
     public static void quantizeAlpha(final BufferedImage image, final int alphaLevels, final boolean useDither) {
         Objects.requireNonNull(image, "image must not be null");
         Validate.range(alphaLevels, 2, 16, "alphaLevels must be between 2 and 16");
-
         final int width = image.getWidth();
         final int[] pixels = getPixelValues(image);
 
@@ -160,7 +159,6 @@ public final class ImageOperations {
             final int pixel = pixels[index];
             final int alpha = (pixel >>> 24) & 0xFF;
 
-            // ✅ Fixed: use actual image width, not hardcoded 256
             final int x = index % width;
             final int y = index / width;
 
@@ -168,7 +166,7 @@ public final class ImageOperations {
                 ? alpha + BAYER_OFFSETS[(y & 3) * 4 + (x & 3)]
                 : alpha;
 
-            final int adjustedAlpha = Math.max(0, Math.min(255, addedValue));
+            final int adjustedAlpha = Color.clampRgbRange(addedValue);
             final int quantizedAlpha = Math.min((adjustedAlpha + roundOffset) / step, maxIndex) * step;
 
             pixels[index] = (quantizedAlpha << 24) | (pixel & 0x00FFFFFF);

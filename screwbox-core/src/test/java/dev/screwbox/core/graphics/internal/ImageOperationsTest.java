@@ -13,7 +13,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.rmi.server.RemoteStub;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -82,13 +81,14 @@ class ImageOperationsTest {
         assertThat(Frame.fromImage(stacked).colorAt(0, 0)).isEqualTo(Color.rgb(127, 0, 128));
     }
 
+
     @Test
-    //TODO finish up
+        //TODO finish up
     void xxx() {
-        var frame = Sprite.placeholder(Color.TRANSPARENT, 64).firstFrame();
-            frame.canvas().drawRectangle(Offset.at(16,16), Size.square(32), RectangleDrawOptions.fading(Color.RED).curveRadius(16));
-//            frame.exportPng("demo.png");
-        ImageOperations.quantizeAlpha(frame.image(), 4, false);
-        TestSupport.verifyIsSameImage(frame.image(), "demo2.png");
+        var image = ImageOperations.createImage(64, 64);
+        var frame = Frame.fromImage(image);
+        frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
+        ImageOperations.quantizeAlpha(frame.image(), 8, false);
+        TestSupport.verifyIsSameImage(frame.image(), "utils/demo.png");
     }
 }
