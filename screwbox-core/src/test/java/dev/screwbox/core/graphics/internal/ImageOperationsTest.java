@@ -6,7 +6,6 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.RectangleDrawOptions;
-import dev.screwbox.core.test.TestSupport;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -14,7 +13,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.offset;
@@ -84,12 +82,34 @@ class ImageOperationsTest {
 
 
     @Test
-        //TODO finish up
-    void xxx() {
+    void quantizeAlpha_noDithering_updatesImage() {
         var image = ImageOperations.createImage(40, 40);
         var frame = Frame.fromImage(image);
         frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
+
         ImageOperations.quantizeAlpha(frame.image(), 4, false);
+
         assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
+        assertThat(frame.colorAt(14, 16)).isEqualTo(Color.rgb(1432158208));
+        assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
+        assertThat(frame.colorAt(22, 17)).isEqualTo(Color.rgb(-1430257664));
+
+        assertThat(frame.colors().stream().map(Color::alpha).distinct().count()).isEqualTo(5L);
+    }
+
+    @Test
+    void quantizeAlpha_withDithering_updatesImage() {
+        var image = ImageOperations.createImage(40, 40);
+        var frame = Frame.fromImage(image);
+        frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
+
+        ImageOperations.quantizeAlpha(frame.image(), 4, true);
+
+        assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
+        assertThat(frame.colorAt(14, 16)).isEqualTo(Color.rgb(0));
+        assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
+        assertThat(frame.colorAt(22, 17)).isEqualTo(Color.rgb(-1430257664));
+
+        assertThat(frame.colors().stream().map(Color::alpha).distinct().count()).isEqualTo(5L);
     }
 }

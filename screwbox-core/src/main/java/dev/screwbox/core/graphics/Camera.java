@@ -1,11 +1,9 @@
 package dev.screwbox.core.graphics;
 
-import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Angle;
+import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.graphics.options.CameraShakeOptions;
-
-import java.util.Optional;
 
 /**
  * Get information abound the {@link Camera} like {@link Camera#position()}. Change {@link Camera} settings like {@link Camera#zoom()}.
