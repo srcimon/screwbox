@@ -301,7 +301,7 @@ public final class Vector implements Serializable {
      *
      * @since 3.4.0
      */
-    public Vector snap(final double gridSize) {
+    public Vector snap(final int gridSize) {
         final double newX = MathUtil.snapToGrid(x, gridSize);
         final double newY = MathUtil.snapToGrid(y, gridSize);
         return new Vector(newX, newY);
