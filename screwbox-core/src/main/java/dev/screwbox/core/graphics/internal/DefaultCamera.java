@@ -11,6 +11,9 @@ import dev.screwbox.core.loop.internal.Updatable;
 import dev.screwbox.core.utils.Pixelperfect;
 import dev.screwbox.core.utils.Validate;
 
+import java.util.Objects;
+import java.util.Optional;
+
 import static dev.screwbox.core.Vector.$;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
@@ -28,6 +31,7 @@ public class DefaultCamera implements Camera, Updatable {
     private double maxZoom = 5;
     private Angle swing = Angle.none();
     private ActiveCameraShake activeShake;
+    private Double pixelSnap;
 
     public DefaultCamera(final Canvas canvas) {
         this.canvas = canvas;
@@ -145,8 +149,6 @@ public class DefaultCamera implements Camera, Updatable {
         updateFocus();
     }
 
-    private Double pixelSnap;//TODO configure
-
     private void updateFocus() {
         final var notPerfectFocus = this.position.add(shake);
         setFocus(isNull(pixelSnap)
@@ -155,7 +157,25 @@ public class DefaultCamera implements Camera, Updatable {
         //TODO add option to enforce pixelperfect camera!
     }
 
+    @Override
+    public Camera enablePixelSnapping(final double pixelSnap) {
+        this.pixelSnap = Objects.requireNonNull(pixelSnap, "pixel snap must not be null");
+        return this;
+    }
+
+    @Override
+    public Optional<Double> pixelSnap() {
+        return Optional.ofNullable(pixelSnap);
+    }
+
+    @Override
+    public Camera disablePixelSnapping() {
+        this.pixelSnap = null;
+        return this;
+    }
+
     public void setFocus(final Vector focus) {
         this.focus = focus;
     }
+
 }

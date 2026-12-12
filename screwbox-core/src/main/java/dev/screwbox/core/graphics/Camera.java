@@ -5,6 +5,8 @@ import dev.screwbox.core.Angle;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.graphics.options.CameraShakeOptions;
 
+import java.util.Optional;
+
 /**
  * Get information abound the {@link Camera} like {@link Camera#position()}. Change {@link Camera} settings like {@link Camera#zoom()}.
  */
@@ -65,6 +67,14 @@ public interface Camera {
      * @see #isShaking()
      */
     Camera stopShaking();
+
+    //TODO document and test below
+    //TODO changelog
+    Camera enablePixelSnapping(double pixelSnap);
+
+    Optional<Double> pixelSnap();
+
+    Camera disablePixelSnapping();
 
     /**
      * Returns {@code true} if {@link Camera} is currently shaking.
