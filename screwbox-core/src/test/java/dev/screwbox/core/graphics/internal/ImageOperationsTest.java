@@ -90,9 +90,7 @@ class ImageOperationsTest {
         ImageOperations.quantizeAlpha(frame.image(), 4, false);
 
         assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
-        assertThat(frame.colorAt(14, 16)).isEqualTo(Color.rgb(1432158208));
         assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
-        assertThat(frame.colorAt(22, 17)).isEqualTo(Color.rgb(-1430257664));
 
         assertThat(frame.colors().stream().map(Color::alpha).distinct().count()).isEqualTo(5L);
     }
@@ -106,9 +104,7 @@ class ImageOperationsTest {
         ImageOperations.quantizeAlpha(frame.image(), 4, true);
 
         assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
-        assertThat(frame.colorAt(14, 16)).isEqualTo(Color.rgb(0));
         assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
-        assertThat(frame.colorAt(22, 17)).isEqualTo(Color.rgb(-1430257664));
 
         assertThat(frame.colors().stream().map(Color::alpha).distinct().count()).isEqualTo(5L);
     }

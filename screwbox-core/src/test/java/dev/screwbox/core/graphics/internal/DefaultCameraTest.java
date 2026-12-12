@@ -1,6 +1,7 @@
 package dev.screwbox.core.graphics.internal;
 
 import dev.screwbox.core.Angle;
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.graphics.Canvas;
 import dev.screwbox.core.graphics.options.CameraShakeOptions;
 import dev.screwbox.core.test.TestSupport;
@@ -170,5 +171,13 @@ class DefaultCameraTest {
         assertThat(camera.focus()).isNotEqualTo(camera.position());
         assertThat(camera.swing()).isNotEqualTo(Angle.none());
     }
-
+//
+//    @Test
+//    void setPixelSnap_twelve_updatesPixelSnap() {
+//        camera.setPixelSnap(4.0*16);
+//        camera.setPosition(Vector.$(10.4,29.1));
+//        camera.update();
+////        assertThat(camera.pixelSnap()).isEqualTo(4.0);
+//        assertThat(camera.position()).isEqualTo(Vector.$(10,29));
+//    }
 }
