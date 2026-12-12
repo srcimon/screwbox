@@ -14,6 +14,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.offset;
@@ -85,10 +86,11 @@ class ImageOperationsTest {
     @Test
         //TODO finish up
     void xxx() {
-        var image = ImageOperations.createImage(64, 64);
+        var image =  new BufferedImage(64, 64, TYPE_INT_ARGB);
         var frame = Frame.fromImage(image);
         frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
-        ImageOperations.quantizeAlpha(frame.image(), 8, false);
+        ImageOperations.quantizeAlpha(frame.image(), 4, false);
+//        frame.exportPng("demo.png");
         TestSupport.verifyIsSameImage(frame.image(), "utils/demo.png");
     }
 }
