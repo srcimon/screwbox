@@ -1,5 +1,7 @@
 package dev.screwbox.core.graphics;
 
+import dev.screwbox.core.utils.Validate;
+
 import java.util.EventObject;
 
 /**
@@ -151,8 +153,13 @@ public class GraphicsConfigurationEvent extends EventObject {
         return changedProperty;
     }
 
-    //TODO new feature, change
+    /**
+     * Returns {@code true} if the {@link #changedProperty()} matches one of the specified configuration properties.
+     *
+     * @since 3.43.0
+     */
     public boolean matchesOneOf(final ConfigurationProperty... properties) {
+        Validate.positive(properties.length, "at least one property must be specified");
         for (final var property : properties) {
             if (property == changedProperty) {
                 return true;
