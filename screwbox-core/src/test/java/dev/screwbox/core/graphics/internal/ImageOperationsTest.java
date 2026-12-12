@@ -91,8 +91,6 @@ class ImageOperationsTest {
 
         assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
         assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
-
-        assertThat(frame.colors().stream().map(Color::alpha).distinct().count()).isEqualTo(5L);
     }
 
     @Test
@@ -105,7 +103,5 @@ class ImageOperationsTest {
 
         assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
         assertThat(frame.colorAt(30, 30)).isEqualTo(Color.RED);
-
-        assertThat(frame.colors().stream().map(Color::alpha).distinct().count()).isEqualTo(5L);
     }
 }

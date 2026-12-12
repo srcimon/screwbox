@@ -251,9 +251,7 @@ public class DefaultLight implements Light, Updatable {
 
     private Viewport createStaticViewport(final Viewport viewport) {
         final var staticCamera = new DefaultCamera(viewport.canvas());
-        staticCamera.setZoomRestriction(viewport.camera().minZoom(), viewport.camera().maxZoom());
-        staticCamera.setZoom(viewport.camera().zoom());
-        staticCamera.setFocus(viewport.camera().focus());
+        staticCamera.applyConfigFrom(viewport.camera());
         return new DefaultViewport((DefaultCanvas) viewport.canvas(), staticCamera);
     }
 

@@ -1,6 +1,5 @@
 package dev.screwbox.core.graphics.internal;
 
-import dev.screwbox.core.graphics.Camera;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ScreenBounds;
 import dev.screwbox.core.graphics.SplitScreenOptions;
@@ -67,22 +66,13 @@ public class ViewportManager implements Updatable {
     private DefaultViewport createViewport() {
         final var canvas = new DefaultCanvas(renderPipeline.renderer(), new ScreenBounds(0, 0, 1, 1));
         final var camera = new DefaultCamera(canvas);
-        applyCameraSettingsToOtherCamera(defaultViewport.camera(), camera);
+        camera.applyConfigFrom(defaultViewport.camera());
         return new DefaultViewport(canvas, camera);
-    }
-
-    //TODO clone?
-    private void applyCameraSettingsToOtherCamera(final Camera from, final DefaultCamera to) {
-        to.setPosition(from.position());
-        to.setZoom(from.zoom());
-        to.setZoomRestriction(from.minZoom(), from.maxZoom());
-        to.setPixelSnap(from.pixelSnap());
-        to.setFocus(from.focus());
     }
 
     public void disableSplitscreenMode() {
         if (!splitScreenViewports.isEmpty()) {
-            applyCameraSettingsToOtherCamera(splitScreenViewports.getFirst().camera(), defaultViewport.camera());
+            defaultViewport.camera().applyConfigFrom(splitScreenViewports.getFirst().camera());
         }
         splitScreenViewports.clear();
         splitScreenViewportsCorrectType.clear();
