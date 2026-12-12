@@ -410,6 +410,36 @@ class GraphicsConfigurationTest {
             .hasMessage("indirect light ray spacing must be in range 0.1 to 4.0 (actual value: 0.0)");
     }
 
+    @Test
+    void enableDitheredLightStepping_validStepCount_enablesLightSteppingAndNotifiesListeners() {
+        graphicsConfiguration.enableDitheredLightStepping(4);
+
+        assertThat(graphicsConfiguration.lightStepCount()).isEqualTo(4);
+        assertThat(graphicsConfiguration.isLightDitheringEnabled()).isTrue();
+        verifyEventPosted(LIGHT_STEPPING, times(1));
+    }
+
+    @Test
+    void enableSmoothLightStepping_validStepCount_enablesLightSteppingAndNotifiesListeners() {
+        graphicsConfiguration.enableSmoothLightStepping(7);
+
+        assertThat(graphicsConfiguration.lightStepCount()).isEqualTo(7);
+        assertThat(graphicsConfiguration.isLightDitheringEnabled()).isFalse();
+        verifyEventPosted(LIGHT_STEPPING, times(1));
+    }
+
+    @Test
+    void disableLightStepping_ditheredLightSteppingIsEnabled_disablesLightSteppingAndNotifiesListeners() {
+        graphicsConfiguration.enableDitheredLightStepping(7);
+
+        graphicsConfiguration.disableLightStepping();
+
+        assertThat(graphicsConfiguration.lightStepCount()).isNull();
+        assertThat(graphicsConfiguration.isLightDitheringEnabled()).isFalse();
+
+        verifyEventPosted(LIGHT_STEPPING, times(2));
+    }
+
     private void verifyEventPosted(final GraphicsConfigurationEvent.ConfigurationProperty configurationProperty, final VerificationMode times) {
         verify(graphicsConfigListener, times)
             .configurationChanged(argThat(event -> event.changedProperty().equals(configurationProperty)));
