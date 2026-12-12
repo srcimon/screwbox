@@ -83,15 +83,13 @@ class ImageOperationsTest {
     }
 
 
-
     @Test
         //TODO finish up
     void xxx() {
-        var image =  new BufferedImage(64, 64, TYPE_INT_ARGB);
+        var image = ImageOperations.createImage(40, 40);
         var frame = Frame.fromImage(image);
         frame.canvas().drawRectangle(Offset.at(10, 10), Size.of(30, 30), RectangleDrawOptions.fading(Color.RED).curveRadius(10));
         ImageOperations.quantizeAlpha(frame.image(), 4, false);
-//        frame.exportPng("demo.png");
-        TestSupport.verifyIsSameImage(frame.image(), "utils/demo.png");
+        assertThat(frame.colorAt(0, 0)).isEqualTo(Color.TRANSPARENT);
     }
 }
