@@ -40,8 +40,8 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
     }
 
     private Vector pixelPerfectFocus() {
-        // Keep correction vector stable until zoom level MAX_CORRECTION_PIXELS -> stable result
-        // Then use dynamic correction -> instable but keeps correction offset in range of MAX_CORRECTION_PIXELS pixels
+        // Keep correction vector stable until zoom level is more than MAX_CORRECTION_PIXELS -> stable result
+        // Then use dynamic correction -> less staböe result but keeps correction offset in range of MAX_CORRECTION_PIXELS pixels
         final double pixelPerfectZoom = Math.max(camera.zoom(), MAX_CORRECTION_PIXELS);
         return Pixelperfect.zoomedVector(camera.focus(), pixelPerfectZoom);
     }
