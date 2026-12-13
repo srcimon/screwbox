@@ -21,3 +21,4 @@
 - Bump Node dependencies
 - Bump Mockito to 5.25.0
 - Bump actions/setup-java to v6.3.0
+- Removed pinning for Maven 3.9.9 (#1109)
