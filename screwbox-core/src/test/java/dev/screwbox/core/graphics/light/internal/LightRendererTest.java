@@ -74,7 +74,7 @@ class LightRendererTest {
 
     @Test
     void renderLight_lightIsBlockedByOccluder_isBlack() {
-        lightRenderer.addPointLight($(4, 4), 40, Color.BLACK);
+        lightRenderer.addPointLight($(6, 6), 40, Color.BLACK);
         lightPhysics.addAffectedByShadowOccluder($$(0, 0, 10, 10));
 
         var sprite = lightRenderer.renderLight();
