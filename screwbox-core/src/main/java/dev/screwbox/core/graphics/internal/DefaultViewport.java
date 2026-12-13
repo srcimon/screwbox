@@ -10,6 +10,8 @@ import dev.screwbox.core.utils.Pixelperfect;
 
 public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implements Viewport {
 
+    public static final int MAX_CORRECTION_PIXELS = 16;
+
     public void updateClip(final ScreenBounds clip) {
         this.canvas.updateClip(clip);
     }
@@ -23,7 +25,7 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
 
     @Override
     public Offset pixelperfectOffset() {
-        final var perfectFocus = Pixelperfect.zoomedVector(camera.focus(), camera.zoom());
+        final var perfectFocus = pixelPerfectFocus();
 
         final var delta = camera.focus().subtract(perfectFocus);
         return Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
@@ -31,12 +33,17 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
 
     @Override
     public Offset toCanvasPixelperfect(final Vector position) {
-        final double perfectX = Pixelperfect.zoomedValue(camera.focus().x(), camera.zoom());
-        final double perfectY = Pixelperfect.zoomedValue(camera.focus().y(), camera.zoom());
-
-        final double x = (position.x() - perfectX) * camera.zoom() + (canvas.width() / 2.0);
-        final double y = (position.y() - perfectY) * camera.zoom() + (canvas.height() / 2.0);
+        final var perfectFocus = pixelPerfectFocus();
+        final double x = (position.x() - perfectFocus.x()) * camera.zoom() + (canvas.width() / 2.0);
+        final double y = (position.y() - perfectFocus.y()) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);
+    }
+
+    private Vector pixelPerfectFocus() {
+        // Keep correction vector stable until zoom level is more than MAX_CORRECTION_PIXELS -> stable result
+        // Then use dynamic correction -> less staböe result but keeps correction offset in range of MAX_CORRECTION_PIXELS pixels
+        final double pixelPerfectZoom = Math.max(camera.zoom(), MAX_CORRECTION_PIXELS);
+        return Pixelperfect.zoomedVector(camera.focus(), pixelPerfectZoom);
     }
 
     @Override

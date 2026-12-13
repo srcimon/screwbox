@@ -26,8 +26,7 @@ public interface Viewport {
     /**
      * Returns the {@link Offset} on the viewport of the specified {@link Vector} in the {@link World}.
      * Snaps the {@link Offset} pixel perfect. Results should be drawn using {@link #pixelperfectOffset()}.
-     * Only usefull in edge cases where drawing a larger image with custom projections like a light map.
-     * Should be avoided otherwise
+     * Only usefull in certain edge cases where drawing a larger image with custom projections e.g. a light map.
      *
      * @since 4.42.0
      */
@@ -36,8 +35,7 @@ public interface Viewport {
     /**
      * Returns the {@link ScreenBounds} on the viewport of the specified {@link Bounds} in the {@link World}.
      * Snaps the {@link ScreenBounds} pixel perfect. Results should be drawn using {@link #pixelperfectOffset()}.
-     * Only usefull in edge cases where drawing a larger image with custom projections like a light map.
-     * Should be avoided otherwise
+     * Only usefull in certain edge cases where drawing a larger image with custom projections e.g. a light map.
      *
      * @since 4.42.0
      */

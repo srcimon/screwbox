@@ -74,7 +74,6 @@ public class DefaultCamera implements Camera, Updatable {
             Math.max(1, bounds.height() - visibleArea.height()));
 
         final double movementX = Math.clamp(delta.x(), legalPositionArea.minX() - position().x(), legalPositionArea.maxX() - position().x());
-
         final double movementY = Math.clamp(delta.y(), legalPositionArea.minY() - position().y(), legalPositionArea.maxY() - position().y());
 
         move($(movementX, movementY));

@@ -7,6 +7,7 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ScreenBounds;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.internal.AwtMapper;
+import dev.screwbox.core.graphics.internal.DefaultViewport;
 import dev.screwbox.core.graphics.internal.ImageOperations;
 import dev.screwbox.core.graphics.internal.renderer.DefaultRenderer;
 import dev.screwbox.core.graphics.light.ShadowOptions;
@@ -48,7 +49,6 @@ final class Lightmap {
 
     }
 
-    private static final int PIXELPERFECT_COMPENSATION = 16;
     private static final Composite LIGHTMAP_BLEND_COMPOSITE = new LightmapBlendComposite(Percent.max());
     private static final java.awt.Color FADE_TO_COLOR = AwtMapper.toAwtColor(Color.TRANSPARENT);
     private final BufferedImage image;
@@ -70,8 +70,8 @@ final class Lightmap {
 
     public Lightmap(final Size size, final int scale, final GraphicsConfiguration configuration) {
         this.image = ImageOperations.createImage(
-            Math.max(1, size.width() / scale) + PIXELPERFECT_COMPENSATION,
-            Math.max(1, size.height() / scale) + PIXELPERFECT_COMPENSATION);
+            Math.max(1, size.width() / scale) + DefaultViewport.MAX_CORRECTION_PIXELS,
+            Math.max(1, size.height() / scale) + DefaultViewport.MAX_CORRECTION_PIXELS);
         this.scale = scale;
         this.graphics = image.createGraphics();
         ImageOperations.applyHighPerformanceRenderingHints(this.graphics);

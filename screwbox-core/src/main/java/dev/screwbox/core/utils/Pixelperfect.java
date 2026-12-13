@@ -15,7 +15,7 @@ public final class Pixelperfect {
     }
 
     /**
-     * Caclulates a pixel-perfect value using the specified zoom.
+     * Caclulates a pixel-perfect value specific for the provided zoom.
      *
      * @since 4.42.0
      */
@@ -25,7 +25,7 @@ public final class Pixelperfect {
     }
 
     /**
-     * Caclulates a pixel-perfect {@link Vector position} using the specified zoom.
+     * Caclulates a pixel-perfect {@link Vector position} specific for the provided zoom.
      *
      * @since 4.42.0
      */
@@ -34,14 +34,16 @@ public final class Pixelperfect {
     }
 
     /**
-     * Caclulates a pixel-perfect value.
+     * Caclulates a pixel-perfect value. Will snap the value to 1 / 16 of a pixel which eliminates mostly all rounding
+     * errors when drawing.
      */
     public static double value(final double value) {
         return floor(value * 16.0) / 16.0;
     }
 
     /**
-     * Caclulates a pixel-perfect {@link Vector position}.
+     * Caclulates a pixel-perfect {@link Vector position}. Will snap the axis values to1 / 16 of a pixel which
+     * eliminates mostly all rounding errors when drawing.
      */
     public static Vector vector(final Vector vector) {
         return Vector.of(value(vector.x()), value(vector.y()));
