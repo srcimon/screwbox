@@ -10,7 +10,7 @@ import dev.screwbox.core.utils.Pixelperfect;
 
 public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implements Viewport {
 
-    private static final int PIXELPERFECT_ZOOM = 16;
+    public static final int MAX_CORRECTION_PIXELS = 16;
 
     public void updateClip(final ScreenBounds clip) {
         this.canvas.updateClip(clip);
@@ -23,22 +23,12 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
         return Offset.at(x, y);
     }
 
-    static int max=0;
     @Override
     public Offset pixelperfectOffset() {
         final var perfectFocus = pixelPerfectFocus();
 
         final var delta = camera.focus().subtract(perfectFocus);
-        Offset at = Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
-        if(at.x()<max) {
-            max = at.x();
-            System.out.println(max);
-        }
-        if(at.y()<max) {
-            max = at.y();
-            System.out.println(max);
-        }
-        return at;
+        return Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
     }
 
     @Override
@@ -50,7 +40,10 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
     }
 
     private Vector pixelPerfectFocus() {
-        return Pixelperfect.zoomedVector(camera.focus(), PIXELPERFECT_ZOOM);
+        // Keep correction vector stable until zoom level MAX_CORRECTION_PIXELS -> stable result
+        // Then use dynamic correction -> instable but keeps correction offset in range of MAX_CORRECTION_PIXELS pixels
+        final double pixelPerfectZoom = Math.max(camera.zoom(), MAX_CORRECTION_PIXELS);
+        return Pixelperfect.zoomedVector(camera.focus(), pixelPerfectZoom);
     }
 
     @Override
