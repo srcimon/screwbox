@@ -32,9 +32,12 @@ public class ReflectionRenderSystem implements EntitySystem {
 
     @Override
     public void update(final Engine engine) {
-        final List<Entity> renderEntities = engine.environment().fetchAll(RENDERS);
         final List<Entity> mirrors = engine.environment().fetchAll(MIRRORS);
-        if (!renderEntities.isEmpty() && !mirrors.isEmpty()) {
+        if (mirrors.isEmpty()) {
+            return;
+        }
+        final List<Entity> renderEntities = engine.environment().fetchAll(RENDERS);
+        if (!renderEntities.isEmpty()) {
             for (final var viewport : engine.graphics().viewports()) {
                 renderReflectionsOnViewport(renderEntities, engine, mirrors, viewport);
             }
