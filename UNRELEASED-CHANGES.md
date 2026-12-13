@@ -19,4 +19,5 @@
 ### 📦 Dependency updates
 
 - Bump Node dependencies
-- Bumo Mockito to 5.25.0
+- Bump Mockito to 5.25.0
+- Bump actions/setup-java to v6.3.0
