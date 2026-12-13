@@ -9,7 +9,7 @@
 - Eliminated sudden internal flow surges at smoke simulation boundaries
 - Fixed wrong light offset on camera shake
 - Normalized imported images to `ARGB` format to ensure compatibility with internal rendering tools
-- Use fixed pixel perfect zoom in viewport to reduce light shimmering when zooming
+- Use fixed pixel perfect zoom in viewport up to zoom level 16 to reduce light shimmering when zooming
 
 ### 🧽 Cleanup & refactoring
 
