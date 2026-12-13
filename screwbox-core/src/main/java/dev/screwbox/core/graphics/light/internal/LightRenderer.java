@@ -117,14 +117,15 @@ class LightRenderer {
 
     public void addDirectionalLight(final Line source, final double distance, final Color color) {
         final var lightBox = new DirectionalLightBox(source, distance);
-        if (lightBox.intersects(viewport.visibleArea()) && !lightPhysics.isOccluded(source)) {
+        if (lightBox.intersects(viewport.visibleArea())) {
             tasks.add(() -> {
-                final var start = viewport.toCanvas(source.center());
-                final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
-                final List<Vector> worldArea = lightPhysics.calculateArea(lightBox);
-                final var area = mapToLightMap(worldArea);
-                lightmap.addDirectionalLight(new Lightmap.DirectionalLight(start, end, area, color));
-
+                if(!lightPhysics.isOccluded(source)) {
+                    final var start = viewport.toCanvas(source.center());
+                    final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
+                    final List<Vector> worldArea = lightPhysics.calculateArea(lightBox);
+                    final var area = mapToLightMap(worldArea);
+                    lightmap.addDirectionalLight(new Lightmap.DirectionalLight(start, end, area, color));
+                }
             });
         }
     }
