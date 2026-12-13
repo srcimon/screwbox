@@ -6,11 +6,8 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.ScreenBounds;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Viewport;
-import dev.screwbox.core.utils.Pixelperfect;
 
 public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implements Viewport {
-
-    private static final int PIXELPERFECT_ZOOM = 16;
 
     public void updateClip(final ScreenBounds clip) {
         this.canvas.updateClip(clip);
@@ -25,19 +22,17 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
 
     @Override
     public Offset pixelperfectOffset() {
-        final var perfectFocus = Pixelperfect.zoomedVector(camera.focus(), PIXELPERFECT_ZOOM);
-
+        final var perfectFocus = camera.focus().snap(1);
         final var delta = camera.focus().subtract(perfectFocus);
         return Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
     }
 
     @Override
     public Offset toCanvasPixelperfect(final Vector position) {
-        final double perfectX = Pixelperfect.zoomedValue(camera.focus().x(), PIXELPERFECT_ZOOM);
-        final double perfectY = Pixelperfect.zoomedValue(camera.focus().y(), PIXELPERFECT_ZOOM);
+        final var pixelPerfect = camera.focus().snap(1);
 
-        final double x = (position.x() - perfectX) * camera.zoom() + (canvas.width() / 2.0);
-        final double y = (position.y() - perfectY) * camera.zoom() + (canvas.height() / 2.0);
+        final double x = (position.x() - pixelPerfect.x()) * camera.zoom() + (canvas.width() / 2.0);
+        final double y = (position.y() - pixelPerfect.y()) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);
     }
 
