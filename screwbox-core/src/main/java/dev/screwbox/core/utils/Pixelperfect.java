@@ -15,22 +15,20 @@ public final class Pixelperfect {
     }
 
     /**
-     * Caclulates a pixel-perfect value using the specified zoom.
+     * Caclulates a pixel-perfect value specific for the provided zoom.
      *
      * @since 4.42.0
      */
-    //TODO get rid of
     public static double zoomedValue(final double value, final double zoom) {
         final double factor = zoom / 16.0;
         return floor(value * factor) / factor;
     }
 
     /**
-     * Caclulates a pixel-perfect {@link Vector position} using the specified zoom.
+     * Caclulates a pixel-perfect {@link Vector position} specific for the provided zoom.
      *
      * @since 4.42.0
      */
-    //TODO get rid of
     public static Vector zoomedVector(final Vector vector, final double zoom) {
         return Vector.of(zoomedValue(vector.x(), zoom), zoomedValue(vector.y(), zoom));
     }
