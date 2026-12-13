@@ -19,3 +19,4 @@
 ### 📦 Dependency updates
 
 - Bump Node dependencies
+- Bumo Mockito to 5.25.0
