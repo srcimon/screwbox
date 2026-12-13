@@ -2,9 +2,11 @@ package dev.screwbox.core.graphics.light.internal;
 
 import dev.screwbox.core.Angle;
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.Duration;
 import dev.screwbox.core.Line;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.Polygon;
+import dev.screwbox.core.Time;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Canvas;
@@ -99,20 +101,18 @@ class LightRenderer {
     }
 
     private void addIndirectLight(final Bounds lightBox, final Percent opacity, final double minAngle, final double maxAngle) {
-        if (configuration.isIndirectLightEnabled()) {
-            final var indirectLights = lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle);
-            final var screenBox = viewport.toCanvasPixelperfect(lightBox);
-            final List<Lightmap.LightRay> rays = new ArrayList<>();
-            for (final var indirectLight : indirectLights) {
-                final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
-                final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
+        final var indirectLights = lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle);
+        final var screenBox = viewport.toCanvasPixelperfect(lightBox);
+        final List<Lightmap.LightRay> rays = new ArrayList<>();
+        for (final var indirectLight : indirectLights) {
+            final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
+            final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
 
-                final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
-                final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
-                rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
-            }
-            lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
+            final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
+            final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
+            rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
         }
+        lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
     }
 
     public void addDirectionalLight(final Line source, final double distance, final Color color) {
@@ -187,9 +187,11 @@ class LightRenderer {
 
     public Asset<Sprite> renderLight() {
         final var asset = Asset.asset(() -> {
+            Time t = Time.now();
             for (final var task : tasks) {
                 task.run();
             }
+            System.out.println(Duration.since(t).nanos());
             final BufferedImage image = lightmap.createImage();
             postFilter.accept(image);
             return Sprite.fromImage(image);
