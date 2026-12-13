@@ -127,6 +127,9 @@ final class Lightmap {
         for (final var areaLight : areaLights) {
             renderAreaLight(areaLight);
         }
+
+        graphics.setComposite(LIGHTMAP_BLEND_COMPOSITE);
+        graphics.setStroke(indirectLightSourceStroke);
         for (final var indirectLightSource : indirectLightSources) {
             renderIndirectLightSource(indirectLightSource);
         }
@@ -246,9 +249,6 @@ final class Lightmap {
     }
 
     private void renderIndirectLightSource(final IndirectLightSource indirectLightSource) {
-        graphics.setComposite(LIGHTMAP_BLEND_COMPOSITE);
-
-        graphics.setStroke(indirectLightSourceStroke);
         applyBackdropOccludersClip(indirectLightSource.box.center(), boundsToRectangle(indirectLightSource.box()), null);
 
         for (final var ray : indirectLightSource.rays) {
