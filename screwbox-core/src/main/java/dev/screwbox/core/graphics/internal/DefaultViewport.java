@@ -23,22 +23,34 @@ public record DefaultViewport(DefaultCanvas canvas, DefaultCamera camera) implem
         return Offset.at(x, y);
     }
 
+    static int max=0;
     @Override
     public Offset pixelperfectOffset() {
-        final var perfectFocus = Pixelperfect.zoomedVector(camera.focus(), PIXELPERFECT_ZOOM);
+        final var perfectFocus = pixelPerfectFocus();
 
         final var delta = camera.focus().subtract(perfectFocus);
-        return Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
+        Offset at = Offset.at(-delta.x() * camera.zoom(), -delta.y() * camera.zoom());
+        if(at.x()<max) {
+            max = at.x();
+            System.out.println(max);
+        }
+        if(at.y()<max) {
+            max = at.y();
+            System.out.println(max);
+        }
+        return at;
     }
 
     @Override
     public Offset toCanvasPixelperfect(final Vector position) {
-        final double perfectX = Pixelperfect.zoomedValue(camera.focus().x(), PIXELPERFECT_ZOOM);
-        final double perfectY = Pixelperfect.zoomedValue(camera.focus().y(), PIXELPERFECT_ZOOM);
-
-        final double x = (position.x() - perfectX) * camera.zoom() + (canvas.width() / 2.0);
-        final double y = (position.y() - perfectY) * camera.zoom() + (canvas.height() / 2.0);
+        final var perfectFocus = pixelPerfectFocus();
+        final double x = (position.x() - perfectFocus.x()) * camera.zoom() + (canvas.width() / 2.0);
+        final double y = (position.y() - perfectFocus.y()) * camera.zoom() + (canvas.height() / 2.0);
         return Offset.at(x, y);
+    }
+
+    private Vector pixelPerfectFocus() {
+        return Pixelperfect.zoomedVector(camera.focus(), PIXELPERFECT_ZOOM);
     }
 
     @Override
