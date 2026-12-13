@@ -160,20 +160,17 @@ public class LightPhysics {
 
                 if (depth > 0) {
                     final Line indirectLightRay = isNull(bounce) ? raycast : Line.between(raycast.start(), bounce.start());
-
                     final var rawStart = Percent.complement(0.0 / remainingRadius);
                     final var rawEnd = Percent.complement(rayLength / remainingRadius);
-
                     final var reflectionDampening = Math.pow(lossConfig, depth);
                     final var startStrength = rawStart.multiply(intensityConfig * reflectionDampening);
                     final var endStrength = rawEnd.multiply(reflectionDampening);
-
                     lights.add(new IndirectLight(indirectLightRay, startStrength, endStrength));
                 }
 
                 final double lengthBudget = (remainingRadius - rayLength) * lengthLossConfig;
 
-                if (isNull(bounce) || lengthBudget <= 1 || rayLength <= 1 || depth >= configuration.maxLightBounces()) {
+                if (isNull(bounce) || depth >= configuration.maxLightBounces()|| lengthBudget <= 1 || rayLength <= 1) {
                     break;
                 }
 
