@@ -31,10 +31,10 @@ class LightRenderer {
 
     private final List<Runnable> postDrawingTasks = new ArrayList<>();
     private final ExecutorService executor;
-    Viewport viewport; // do not use in async context to avoid flickering!
     private final LightPhysics lightPhysics;
     private final Consumer<BufferedImage> postFilter;
     private final GraphicsConfiguration configuration;
+    private Viewport viewport;
     private final Lightmap lightmap;
 
     private final List<Runnable> tasks = new ArrayList<>();
@@ -98,14 +98,16 @@ class LightRenderer {
                 lightmap.addPointLight(new Lightmap.PointLight(offset, screenRadius, area, color));
             });
             if (configuration.isIndirectLightEnabled()) {
-                final var screenBox = viewport.toCanvasPixelperfect(lightBox);
-                final List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
-                for (final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
-                    final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
-                    final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
-                    indirectLights.add(new TranslatedIndirectLight(start, end, indirectLight));
-                }
-                tasks.add(() -> addIndirectLight(screenBox, color.opacity(), indirectLights));
+                tasks.add(() -> {
+                    final var screenBox = viewport.toCanvasPixelperfect(lightBox);
+                    final List<TranslatedIndirectLight> indirectLights = new ArrayList<>();
+                    for (final var indirectLight : lightPhysics.calculateIndirectLights(lightBox, minAngle, maxAngle)) {
+                        final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
+                        final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
+                        indirectLights.add(new TranslatedIndirectLight(start, end, indirectLight));
+                    }
+                    addIndirectLight(screenBox, color.opacity(), indirectLights);
+                });
             }
         }
     }
@@ -123,9 +125,9 @@ class LightRenderer {
     public void addDirectionalLight(final Line source, final double distance, final Color color) {
         final var lightBox = new DirectionalLightBox(source, distance);
         if (lightBox.intersects(viewport.visibleArea()) && !lightPhysics.isOccluded(source)) {
-            final var start = viewport.toCanvas(source.center());
-            final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
             tasks.add(() -> {
+                final var start = viewport.toCanvas(source.center());
+                final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
                 final List<Vector> worldArea = lightPhysics.calculateArea(lightBox);
                 final var area = mapToLightMap(worldArea);
                 lightmap.addDirectionalLight(new Lightmap.DirectionalLight(start, end, area, color));
@@ -135,9 +137,9 @@ class LightRenderer {
     }
 
     public void addSpotLight(final Vector position, final double radius, final Color color) {
-        final Offset offset = viewport.toCanvasPixelperfect(position);
-        final int distance = viewport.toCanvas(radius);
         tasks.add(() -> {
+            final Offset offset = viewport.toCanvasPixelperfect(position);
+            final int distance = viewport.toCanvas(radius);
             final Bounds lightBox = createLightbox(position, radius);
             if (isVisible(lightBox)) {
                 lightmap.addSpotlight(new Lightmap.SpotLight(offset, distance, color));
@@ -241,7 +243,11 @@ class LightRenderer {
         return Bounds.atPosition(position, radius * 2, radius * 2);
     }
 
-    public void updateViewport(Viewport viewport) {
+    public void updateViewport(final Viewport viewport) {
         this.viewport = viewport;
+    }
+
+    public Viewport viewport() {
+        return viewport;
     }
 }

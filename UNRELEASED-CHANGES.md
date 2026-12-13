@@ -3,6 +3,7 @@
 - Customize light rendering with light stepping and dithering effect
 - Easy property match for `GraphicsConfigurationEvent`
 - Configure pixel snapping of the `Camera`
+- Moved light rendering code back into asynchronous context (after it was moved out in 4.42.0) to improve performance
 
 ### 🪛 Bug Fixes
 
