@@ -2,15 +2,20 @@ package dev.screwbox.core;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import static dev.screwbox.core.Vector.$;
 import static java.util.Collections.emptyList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.offset;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LineTest {
 
@@ -32,6 +37,7 @@ class LineTest {
 
         assertThat(intersections).containsExactly($(0, 0), $(40, 0));
     }
+
 
     @Test
     void intersectionPoint_intersect_returnIntersectionPoint() {
@@ -313,5 +319,23 @@ class LineTest {
         assertThat(line)
             .isNotEqualTo(otherStart)
             .isNotEqualTo(otherEnd);
+    }
+
+    @Test
+    void xxx() {
+        var ray = Line.between($(150,40),$(50,0));
+        var wall = Line.between($(0,0),$(100,0));
+
+        assertThat(ray.intersectionPoint(wall)).isNotNull();
+        assertThat(ray.intersects(wall)).isTrue();
+    }
+
+    @Test
+    void xxx2() {
+        var ray = Line.between($(-100,40),$(0,40));
+        var wall = Line.between($(0,0),$(0,201));
+
+        assertThat(ray.intersectionPoint(wall)).isNotNull();
+        assertThat(ray.intersects(wall)).isTrue();
     }
 }
