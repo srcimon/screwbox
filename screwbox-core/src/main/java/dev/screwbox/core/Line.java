@@ -179,12 +179,12 @@ public final class Line implements Serializable, Comparable<Line> {
         final double thisOtherYDelta = start.y() - other.start.y();
 
         final double nominatorB = xDelta * thisOtherYDelta - yDelta * thisOtherXDelta;
-        if (((nominatorB <= 0) == nominatorIsPositive || (nominatorB >= nominator) == nominatorIsPositive)) {
+        if ((nominatorB < 0) == nominatorIsPositive || (nominatorB > nominator) == nominatorIsPositive) {
             return null;
         }
 
         final double nominatorC = fromToXDelta * thisOtherYDelta - fromToYDelta * thisOtherXDelta;
-        if (((nominatorC <= 0) == nominatorIsPositive || (nominatorC >= nominator) == nominatorIsPositive)) {
+        if ((nominatorC < 0) == nominatorIsPositive || (nominatorC > nominator) == nominatorIsPositive) {
             return null;
         }
 

@@ -46,8 +46,8 @@ public class Player implements Blueprint<GameObject> {
             .add(new CameraLeadComponent(), config -> config.yModifier = 0.25)
             .add(new CameraTargetComponent(),
                 new GlowComponent(45, Color.WHITE.opacity(0.3)),
-                new PointLightComponent(64, Color.BLACK),
-                new SpotLightComponent(64, Color.BLACK.opacity(0.4)),
+                new PointLightComponent(150, Color.BLACK),
+                new SpotLightComponent(150, Color.BLACK.opacity(0.4)),
                 new StateComponent(new PlayerStandingState()),
                 new PhysicsComponent(),
                 new CollisionDetailsComponent(),
