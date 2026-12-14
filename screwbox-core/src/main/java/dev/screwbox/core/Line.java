@@ -82,12 +82,12 @@ public final class Line implements Serializable, Comparable<Line> {
         final double thisOtherYDelta = start.y() - otherStartY;
 
         final double nominatorB = xDelta * thisOtherYDelta - yDelta * thisOtherXDelta;
-        if (((nominatorB <= 0.0) == nominatorIsPositive || (nominatorB >= nominator) == nominatorIsPositive)) {
+        if ((nominatorB < 0) == nominatorIsPositive || (nominatorB > nominator) == nominatorIsPositive) {
             return false;
         }
 
         final double nominatorC = fromToXDelta * thisOtherYDelta - fromToYDelta * thisOtherXDelta;
-        return !((nominatorC <= 0.0) == nominatorIsPositive || (nominatorC >= nominator) == nominatorIsPositive);
+        return !((nominatorC < 0) == nominatorIsPositive || (nominatorC > nominator) == nominatorIsPositive);
     }
 
     /**
