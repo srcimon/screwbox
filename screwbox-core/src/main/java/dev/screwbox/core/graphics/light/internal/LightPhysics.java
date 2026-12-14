@@ -213,7 +213,7 @@ public class LightPhysics {
         return false;
     }
 
-    public List<Vector> calculateArea(final Bounds lightBox, double minAngle, double maxAngle) {
+    public List<Vector> calculateArea(final Bounds lightBox, final double minAngle, final double maxAngle) {
         final List<FastSortingLine> area = new ArrayList<>();
 
         final var relevantOccluders = allIntersecting(lightBox);
