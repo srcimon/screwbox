@@ -12,6 +12,7 @@
 - Normalized imported images to `ARGB` format to ensure compatibility with internal rendering tools
 - Use fixed pixel perfect zoom in viewport up to zoom level 16 to reduce light shimmering when zooming
 - Order of light operation no longer matters for rendering result
+- Fixed line intersections not found in certain edge cases
 
 ### 🧽 Cleanup & refactoring
 

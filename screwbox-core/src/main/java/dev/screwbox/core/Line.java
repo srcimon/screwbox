@@ -87,7 +87,9 @@ public final class Line implements Serializable, Comparable<Line> {
         }
 
         final double nominatorC = fromToXDelta * thisOtherYDelta - fromToYDelta * thisOtherXDelta;
-        return !((nominatorC < 0) == nominatorIsPositive || (nominatorC > nominator) == nominatorIsPositive);
+        return nominatorIsPositive
+            ? (nominatorC >= 0 && nominatorC <= nominator)
+            : (nominatorC <= 0 && nominatorC >= nominator);
     }
 
     /**
