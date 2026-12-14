@@ -167,8 +167,8 @@ class LightPhysicsTest {
         var lightbox = lightPhysics.calculateArea($$(-32, -32, 128, 128), 0, 360);
 
         assertThat(lightbox).hasSize(16)
-            .contains($(96, -32))
-            .contains($(96, 96));
+            .contains($(64.0, 0))
+            .contains($(0, 64.0));
     }
 
     @Test

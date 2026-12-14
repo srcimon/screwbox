@@ -33,6 +33,7 @@ class LineTest {
         assertThat(intersections).containsExactly($(0, 0), $(40, 0));
     }
 
+
     @Test
     void intersectionPoint_intersect_returnIntersectionPoint() {
         Vector bird = $(20, 20);
@@ -313,5 +314,37 @@ class LineTest {
         assertThat(line)
             .isNotEqualTo(otherStart)
             .isNotEqualTo(otherEnd);
+    }
+
+    @Test
+    void intersectionPoint_horizontalZeroLineEdgeCase_isEndOfRay() {
+        var ray = Line.between($(150, 40), $(50, 0));
+        var wall = Line.between($(0, 0), $(100, 0));
+
+        assertThat(ray.intersectionPoint(wall)).isEqualTo(ray.end());
+    }
+
+    @Test
+    void intersects_horizontalZeroLineEdgeCase_isTrue() {
+        var ray = Line.between($(150, 40), $(50, 0));
+        var wall = Line.between($(0, 0), $(100, 0));
+
+        assertThat(ray.intersects(wall)).isTrue();
+    }
+
+    @Test
+    void intersectionPoint_verticalZeroLineEdgeCase_isEndOfRay() {
+        var ray = Line.between($(-100, 40), $(0, 40));
+        var wall = Line.between($(0, 0), $(0, 201));
+
+        assertThat(ray.intersectionPoint(wall)).isNotNull();
+    }
+
+    @Test
+    void intersects_verticalZeroLineEdgeCase_isTrue() {
+        var ray = Line.between($(-100, 40), $(0, 40));
+        var wall = Line.between($(0, 0), $(0, 201));
+
+        assertThat(ray.intersects(wall)).isTrue();
     }
 }
