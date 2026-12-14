@@ -82,14 +82,12 @@ public final class Line implements Serializable, Comparable<Line> {
         final double thisOtherYDelta = start.y() - otherStartY;
 
         final double nominatorB = xDelta * thisOtherYDelta - yDelta * thisOtherXDelta;
-        if ((nominatorB < 0) == nominatorIsPositive || (nominatorB > nominator) == nominatorIsPositive) {
+        if (((nominatorB <= 0.0) == nominatorIsPositive || (nominatorB >= nominator) == nominatorIsPositive)) {
             return false;
         }
 
         final double nominatorC = fromToXDelta * thisOtherYDelta - fromToYDelta * thisOtherXDelta;
-        return nominatorIsPositive
-            ? (nominatorC >= 0 && nominatorC <= nominator)
-            : (nominatorC <= 0 && nominatorC >= nominator);
+        return !((nominatorC <= 0.0) == nominatorIsPositive || (nominatorC >= nominator) == nominatorIsPositive);
     }
 
     /**
@@ -167,26 +165,29 @@ public final class Line implements Serializable, Comparable<Line> {
         if (other.start.isSameAs(start) || other.end.isSameAs(start)) {
             return start;
         }
+
+        final double otherStartX = other.start.x();
+        final double otherStartY = other.start.y();
         final double xDelta = end.x() - start.x();
         final double yDelta = end.y() - start.y();
-        final double fromToXDelta = other.end.x() - other.start.x();
-        final double fromToYDelta = other.end.y() - other.start.y();
+        final double fromToXDelta = other.end.x() - otherStartX;
+        final double fromToYDelta = other.end.y() - otherStartY;
         final double nominator = xDelta * fromToYDelta - fromToXDelta * yDelta;
 
-        if (nominator == 0) {
+        if (nominator == 0.0) {
             return null;
         }
-        final boolean nominatorIsPositive = nominator > 0;
-        final double thisOtherXDelta = start.x() - other.start.x();
-        final double thisOtherYDelta = start.y() - other.start.y();
 
+        final double thisOtherXDelta = start.x() - otherStartX;
+        final double thisOtherYDelta = start.y() - otherStartY;
         final double nominatorB = xDelta * thisOtherYDelta - yDelta * thisOtherXDelta;
-        if ((nominatorB < 0) == nominatorIsPositive || (nominatorB > nominator) == nominatorIsPositive) {
-            return null;
-        }
-
         final double nominatorC = fromToXDelta * thisOtherYDelta - fromToYDelta * thisOtherXDelta;
-        if ((nominatorC < 0) == nominatorIsPositive || (nominatorC > nominator) == nominatorIsPositive) {
+
+        final boolean isWithinSegments = nominator > 0.0
+            ? (nominatorB >= 0.0 && nominatorB <= nominator && nominatorC >= 0.0 && nominatorC <= nominator)
+            : (nominatorB <= 0.0 && nominatorB >= nominator && nominatorC <= 0.0 && nominatorC >= nominator);
+
+        if (!isWithinSegments) {
             return null;
         }
 
