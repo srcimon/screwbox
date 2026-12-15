@@ -18,14 +18,17 @@ public class DeflectionSystem implements EntitySystem {
     public void update(Engine engine) {
         final var colliders = engine.environment().fetchAll(COLLIDERS);
         final var physics = engine.environment().fetchAll(PHYSICS);
+        
         colliders.forEach(collider -> {
             engine.graphics().world().drawRectangle(collider.bounds(), RectangleDrawOptions.outline(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
             engine.graphics().world().drawLine(collider.bounds().origin(), collider.bounds().bottomRight(), LineDrawOptions.color(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
         });
 
-        physics.forEach(collider -> {
-            engine.graphics().world().drawRectangle(collider.bounds(), RectangleDrawOptions.outline(Color.GREEN).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
-            engine.graphics().world().drawLine(collider.bounds().origin(), collider.bounds().bottomRight(), LineDrawOptions.color(Color.GREEN).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
+        physics.forEach(p -> {
+            
+            engine.graphics().world().drawRectangle(p.bounds(), RectangleDrawOptions.outline(Color.GREEN).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
+            engine.graphics().world().drawLine(p.bounds().origin(), p.bounds().bottomRight(), LineDrawOptions.color(Color.GREEN).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
+            engine.graphics().world().drawLine(p.position(), p.position().add(p.get(PhysicsComponent.class).velocity), LineDrawOptions.color(Color.GREEN).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
         });
         //TODO remove
     }
