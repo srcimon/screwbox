@@ -45,14 +45,19 @@ public class AutoTileSystem implements EntitySystem {
     }
 
     private boolean mustUpdateTiles(final List<Entity> autoTiles) {
-        double hash = 0;
-        for (var e : autoTiles) {
-            Vector position = e.position();
-            hash += hash * 0.83 + position.x() * 3.1 + position.y() * 5.21;
-        }
+        double hash = buildHash(autoTiles);
         final boolean isChanged = hash != lastHash;
         lastHash = hash;
         return isChanged || autoTiles.getFirst().get(AutoTileComponent.class).lastUpdate.isUnset(); // unset updates indicate an outdated hash
+    }
+
+    private static double buildHash(final List<Entity> autoTiles) {
+        double hash = 0;
+        for (var e : autoTiles) {
+            final Vector position = e.position();
+            hash += hash * 0.83 + position.x() * 3.1 + position.y() * 5.21;
+        }
+        return hash;
     }
 
     private Map<Offset, TileIndexEntry> buildIndex(final List<Entity> autoTiles) {
