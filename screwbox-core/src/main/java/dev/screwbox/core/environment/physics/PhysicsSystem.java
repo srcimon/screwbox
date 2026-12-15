@@ -5,6 +5,10 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
+import dev.screwbox.core.environment.Order;
+import dev.screwbox.core.graphics.Color;
+import dev.screwbox.core.graphics.options.LineDrawOptions;
+import dev.screwbox.core.graphics.options.RectangleDrawOptions;
 import dev.screwbox.core.utils.internal.CollisionCheck;
 import dev.screwbox.core.utils.internal.CollisionResolver;
 
@@ -23,6 +27,12 @@ public class PhysicsSystem implements EntitySystem {
     public void update(final Engine engine) {
         final double delta = engine.loop().delta();
         final var colliders = engine.environment().fetchAll(COLLIDERS);
+
+        colliders.forEach(collider -> {
+            engine.graphics().world().drawRectangle(collider.bounds(), RectangleDrawOptions.outline(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
+            engine.graphics().world().drawLine(collider.bounds().origin(), collider.bounds().bottomRight(), LineDrawOptions.color(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
+        });
+        //TODO remove
         for (final Entity entity : engine.environment().fetchAll(PHYSICS)) {
             final var physicsBody = entity.get(PhysicsComponent.class);
             physicsBody.velocity = physicsBody.velocity.limit(physicsBody.maxVelocity);
