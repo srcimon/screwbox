@@ -24,7 +24,7 @@ import dev.screwbox.core.utils.Validate;
  * @see Canvas#drawRectangle(Offset, Size, RectangleDrawOptions)
  * @see World#drawRectangle(Bounds, RectangleDrawOptions)
  */
-public record RectangleDrawOptions(Style style, Color color, int strokeWidth, Angle rotation, int curveRadius,
+public record RectangleDrawOptions(Style style, Color color, double strokeWidth, Angle rotation, int curveRadius,
                                    int drawOrder) {
 
     /**
@@ -50,7 +50,6 @@ public record RectangleDrawOptions(Style style, Color color, int strokeWidth, An
     }
 
     public RectangleDrawOptions {
-        Validate.isFalse(Style.OUTLINE != style && strokeWidth != 1, "stroke width is only used when drawing outline of rectangles");
         Validate.positive(strokeWidth, "stroke width must be positive");
         Validate.zeroOrPositive(curveRadius, "curve radius must be positive");
     }
@@ -85,7 +84,7 @@ public record RectangleDrawOptions(Style style, Color color, int strokeWidth, An
     /**
      * Sets the {@link #strokeWidth()} when drawing {@link #outline(Color)}. Not used when using {@link #filled(Color)}.
      */
-    public RectangleDrawOptions strokeWidth(final int strokeWidth) {
+    public RectangleDrawOptions strokeWidth(final double strokeWidth) {
         return new RectangleDrawOptions(style, color, strokeWidth, rotation, curveRadius, drawOrder);
     }
 

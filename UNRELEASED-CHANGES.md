@@ -1,6 +1,6 @@
 ### 🚀 Features & improvements
 
-- ...
+- Stroke width of rectangles scales with zoom
 
 ### 🪛 Bug Fixes
 
