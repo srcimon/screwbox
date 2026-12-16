@@ -32,34 +32,25 @@ public class DeflectionSystem implements EntitySystem {
         visualizePhysicsAndColliders(engine, colliderEntities, physicsEntities);
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
-            if (!physics.velocity.isZero()) {
-                processMotion(engine, physicsEntity, physics);
+            final var cast = physics.velocity.multiply(engine.loop().delta());
+            final var bounds = physicsEntity.bounds();
+            final var vel = physics.velocity;
 
+            if (vel.x() != 0) {
+                boolean movingRight = vel.x() > 0;
+                var cornerA = movingRight ? bounds.topRight() : bounds.origin();
+                var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
+                deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.y(1));
+            }
+
+            if (vel.y() != 0) {
+                boolean movingDown = vel.y() > 0;
+                var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
+                var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
+                deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.x(1));
             }
         }
     }
-
-
-    private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
-        final var cast = physics.velocity.multiply(engine.loop().delta());
-        final var bounds = physicsEntity.bounds();
-        final var vel = physics.velocity;
-
-        if (vel.x() != 0) {
-            boolean movingRight = vel.x() > 0;
-            var cornerA = movingRight ? bounds.topRight() : bounds.origin();
-            var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
-            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.y(1));
-        }
-
-        if (vel.y() != 0) {
-            boolean movingDown = vel.y() > 0;
-            var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
-            var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
-            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.x(1));
-        }
-    }
-
 
     private static void deflect(
         Engine engine,
