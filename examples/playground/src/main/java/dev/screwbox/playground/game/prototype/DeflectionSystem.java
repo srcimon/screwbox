@@ -71,7 +71,7 @@ public class DeflectionSystem implements EntitySystem {
             nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
             hitBounds = hitA.get().bounds();
             checkCorner = cornerB;
-            if (nudgeDir.y() != 0) {
+            if (isHorizontal) {
                 overlap = hitBounds.maxY() - bounds.minY();
             } else {
                 overlap = hitBounds.maxX() - bounds.minX();
@@ -80,7 +80,7 @@ public class DeflectionSystem implements EntitySystem {
             nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
             hitBounds = hitB.get().bounds();
             checkCorner = cornerA;
-            if (nudgeDir.y() != 0) {
+            if (isHorizontal) {
                 overlap = hitBounds.minY() - bounds.maxY();
             } else {
                 overlap = hitBounds.minX() - bounds.maxX();
