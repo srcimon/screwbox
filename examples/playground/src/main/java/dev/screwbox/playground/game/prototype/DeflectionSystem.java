@@ -35,16 +35,15 @@ public class DeflectionSystem implements EntitySystem {
 
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
-            if (physics.velocity.x() > 0) {
-                processMotion(engine, physicsEntity, physics, true);
-            } else if (physics.velocity.x() < 0) {
-                processMotion(engine, physicsEntity, physics, false);
+            if (!physics.velocity.isZero()) {
+                processMotion(engine, physicsEntity, physics);
             }
         }
     }
 
 
-    private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics, boolean movingRight) {
+    private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
+        boolean movingRight = physics.velocity.x() > 0;
         double castDist = physics.velocity.x() * engine.loop().delta();
         var topCorner = movingRight ? physicsEntity.bounds().topRight() : physicsEntity.bounds().origin();
         var bottomCorner = movingRight ? physicsEntity.bounds().bottomRight() : physicsEntity.bounds().bottomLeft();
@@ -112,7 +111,6 @@ public class DeflectionSystem implements EntitySystem {
             visualizeLine(engine, Line.between(p.position(), p.position().add(p.get(PhysicsComponent.class).velocity)), color);
         });
     }
-
 
 
     private static void visualizeLine(Engine engine, Line line, Color color) {
