@@ -17,37 +17,37 @@ import java.util.function.Predicate;
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
 @ExecutionOrder(SIMULATION_PREPARE)
-public class DeflectionSystem implements EntitySystem {
+public class CornerCorrectionSystem implements EntitySystem {
 
-    private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
+    private static final Archetype PHYSICS = Archetype.ofSpacial(CornerCorrectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    record NudgeCheck(Predicate<Vector> activation,
-                      Function<Bounds, Vector> corner,
-                      Function<Bounds, Vector> checkCorner,
-                      boolean isHorizontal) {
+    private static final List<CornerCheck> CHECKS = List.of(
+        new CornerCheck(velocity -> velocity.x() > 0, Bounds::topRight, Bounds::bottomRight, true),
+        new CornerCheck(velocity -> velocity.x() < 0, Bounds::origin, Bounds::bottomLeft, true),
+        new CornerCheck(velocity -> velocity.y() > 0, Bounds::bottomLeft, Bounds::bottomRight, false),
+        new CornerCheck(velocity -> velocity.y() < 0, Bounds::origin, Bounds::topRight, false)
+    );
 
-        public void checkAndDeflect(Engine engine, Entity physicsEntity) {
+    record CornerCheck(Predicate<Vector> activation,
+                       Function<Bounds, Vector> corner,
+                       Function<Bounds, Vector> checkCorner,
+                       boolean isHorizontal) {
+
+        public void checkAndCorrect(Engine engine, Entity physicsEntity) {
             Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
             deflectNudge(engine, physicsEntity, true, nudge);
         }
     }
-
-    List<NudgeCheck> nudgeChecks = List.of(
-        new NudgeCheck(velocity -> velocity.x() > 0, Bounds::topRight, Bounds::bottomRight, true),
-        new NudgeCheck(velocity -> velocity.x() < 0, Bounds::origin, Bounds::bottomLeft, true),
-        new NudgeCheck(velocity -> velocity.y() > 0, Bounds::bottomLeft, Bounds::bottomRight, false),
-        new NudgeCheck(velocity -> velocity.y() < 0, Bounds::origin, Bounds::topRight, false)
-    );
 
     public void update(final Engine engine) {
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         for (final var physicsEntity : physicsEntities) {
             final var physics = physicsEntity.get(PhysicsComponent.class);
 
-            for (final var check : nudgeChecks) {
+            for (final var check : CHECKS) {
                 if (check.activation.test(physics.velocity)) {
-                    check.checkAndDeflect(engine, physicsEntity);
+                    check.checkAndCorrect(engine, physicsEntity);
                 }
             }
         }
@@ -58,7 +58,7 @@ public class DeflectionSystem implements EntitySystem {
             return;
         }
 
-        final var deflection = entity.get(DeflectionComponent.class);
+        final var deflection = entity.get(CornerCorrectionComponent.class);
         if (Math.abs(nudge.overlap()) > deflection.graceDistance) {
             return;
         }
