@@ -33,12 +33,12 @@ public class CornerCorrectionSystem implements EntitySystem {
 
     public void update(final Engine engine) {
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
-        for (final var physicsEntity : physicsEntities) {
-            final var physics = physicsEntity.get(PhysicsComponent.class);
+        for (final var entity : physicsEntities) {
+            final var physics = entity.get(PhysicsComponent.class);
 
             for (final var check : CHECKS) {
                 if (check.activation.test(physics.velocity)) {
-                    check.checkAndCorrect(engine, physicsEntity);
+                    check.checkAndApplyCorrection(engine, entity);
                 }
             }
         }
@@ -49,30 +49,31 @@ public class CornerCorrectionSystem implements EntitySystem {
                        Function<Bounds, Vector> checkCorner,
                        boolean isHorizontal) {
 
-        public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
-            final Vector currentCorner = corner.apply(physicsEntity.bounds());
-            final Vector currentCheckCorner = checkCorner.apply(physicsEntity.bounds());
-            final Nudge nudge = getResult(engine, physicsEntity, currentCorner, currentCheckCorner, isHorizontal);
+        public void checkAndApplyCorrection(final Engine engine, final Entity entity) {
+            final Bounds bounds = entity.bounds();
+            final Vector currentCorner = corner.apply(bounds);
+            final Vector currentCheckCorner = checkCorner.apply(bounds);
+            final Nudge nudge = getResult(engine, entity, currentCorner, currentCheckCorner);
             if (nonNull(nudge)) {
-                final var config = physicsEntity.get(CornerCorrectionComponent.class);
+                final var config = entity.get(CornerCorrectionComponent.class);
                 if (Math.abs(nudge.overlap()) <= config.graceDistance) {
                     final boolean canCorrect = engine.navigation().raycastFrom(isHorizontal
                             ? nudge.checkCorner().addY(nudge.overlap())
                             : nudge.checkCorner().addX(nudge.overlap()))
                         .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                        .ignoringEntities(physicsEntity)
+                        .ignoringEntities(entity)
                         .casting(nudge.cast())
                         .noHit();
 
                     if (canCorrect) {
                         double magnitude = config.velocity * engine.loop().delta();
-                        physicsEntity.moveBy(nudge.direction().multiply(magnitude));
+                        entity.moveBy(nudge.direction().multiply(magnitude));
                     }
                 }
             }
         }
 
-        private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner, boolean isHorizontal) {
+        private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner) {
             final var entityMotion = entity.get(PhysicsComponent.class).velocity.multiply(engine.loop().delta());
             final var bounds = entity.bounds();
 
