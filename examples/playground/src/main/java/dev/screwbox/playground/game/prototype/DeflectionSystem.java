@@ -1,12 +1,12 @@
 package dev.screwbox.playground.game.prototype;
 
-import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Line;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
+import dev.screwbox.core.environment.ExecutionOrder;
 import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
@@ -15,14 +15,18 @@ import dev.screwbox.core.graphics.options.LineDrawOptions;
 import dev.screwbox.core.graphics.options.RectangleDrawOptions;
 import dev.screwbox.core.navigation.Borders;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
+
+@ExecutionOrder(SIMULATION_PREPARE)
 public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    static double graceDistance =8;
+    static double graceDistance = 25;
+    static double graceSpeed = 100;
+
     @Override
     public void update(Engine engine) {
 
@@ -34,42 +38,45 @@ public class DeflectionSystem implements EntitySystem {
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
             if (physics.velocity.x() > 0) {
-                boolean isBlockedOnTop = engine.navigation().raycastFrom(physicsEntity.bounds().topRight())
+                var entityOnTop = engine.navigation().raycastFrom(physicsEntity.bounds().topRight())
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                     .ignoringEntities(physicsEntity)
                     .checkingBorders(Borders.VERTICAL)
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
-                    .hasHit();
+                    .selectAnyEntity();
 
-                boolean isBlockedOnBottom = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight())
+                var entityOnBottom  = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight())
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                     .ignoringEntities(physicsEntity)
                     .checkingBorders(Borders.VERTICAL)
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
-                    .hasHit();
+                    .selectAnyEntity();
 
-                boolean isBlockedOnTopGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().topRight().addY(-graceDistance))
-                    .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(physicsEntity)
-                    .checkingBorders(Borders.VERTICAL)
-                    .castingHorizontal(physics.velocity.x() * engine.loop().delta())
-                    .hasHit();
 
-                boolean isBlockedOnBottomGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight().addY(graceDistance))
-                    .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(physicsEntity)
-                    .checkingBorders(Borders.VERTICAL)
-                    .castingHorizontal(physics.velocity.x() * engine.loop().delta())
-                    .hasHit();
+                if (entityOnTop.isPresent() && entityOnBottom.isEmpty()) {
+                    var overlapY = entityOnTop.get().bounds().maxY()-physicsEntity.bounds().minY();
+                    boolean isBlockedOnBottomGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight().addY(overlapY))
+                        .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                        .ignoringEntities(physicsEntity)
+                        .checkingBorders(Borders.VERTICAL)
+                        .castingHorizontal(physics.velocity.x() * engine.loop().delta())
+                        .hasHit();
 
-                if(isBlockedOnTop && !isBlockedOnBottom) {
-                    if(!isBlockedOnBottomGraceDistance) {
-                        physicsEntity.moveBy(Vector.y(graceDistance*engine.loop().delta()*11));
+                    if (!isBlockedOnBottomGraceDistance) {
+                        physicsEntity.moveBy(Vector.y(graceSpeed * engine.loop().delta() ));
                     }
                 }
-                if(!isBlockedOnTop && isBlockedOnBottom) {
-                    if(!isBlockedOnTopGraceDistance) {
-                        physicsEntity.moveBy(Vector.y(graceDistance*engine.loop().delta()*-11));
+                if (entityOnTop.isEmpty() && entityOnBottom.isPresent()) {
+                    var overlapY = entityOnBottom.get().bounds().minY()-physicsEntity.bounds().maxY();
+
+                    boolean isBlockedOnTopGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().topRight().addY(overlapY))
+                        .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                        .ignoringEntities(physicsEntity)
+                        .checkingBorders(Borders.VERTICAL)
+                        .castingHorizontal(physics.velocity.x() * engine.loop().delta())
+                        .hasHit();
+                    if (!isBlockedOnTopGraceDistance) {
+                        physicsEntity.moveBy(Vector.y(-graceSpeed * engine.loop().delta() ));
                     }
                 }
             }
