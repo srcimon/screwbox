@@ -63,13 +63,12 @@ public class DeflectionSystem implements EntitySystem {
 
         // Determine which corner is hit and the corresponding nudge direction
         Vector nudgeDir;
-        Bounds hitBounds;
         Vector checkCorner;
         double overlap;
 
         if (hitA.isPresent() && hitB.isEmpty()) {
             nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
-            hitBounds = hitA.get().bounds();
+            Bounds hitBounds = hitA.get().bounds();
             checkCorner = cornerB;
             if (isHorizontal) {
                 overlap = hitBounds.maxY() - bounds.minY();
@@ -78,7 +77,7 @@ public class DeflectionSystem implements EntitySystem {
             }
         } else if(hitB.isPresent() && hitA.isEmpty()) {
             nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
-            hitBounds = hitB.get().bounds();
+            Bounds hitBounds = hitB.get().bounds();
             checkCorner = cornerA;
             if (isHorizontal) {
                 overlap = hitBounds.minY() - bounds.maxY();
@@ -94,7 +93,7 @@ public class DeflectionSystem implements EntitySystem {
             return;
         }
 
-        Vector checkOrigin = nudgeDir.y() != 0 ? checkCorner.addY(overlap) : checkCorner.addX(overlap);
+        Vector checkOrigin = isHorizontal ? checkCorner.addY(overlap) : checkCorner.addX(overlap);
 
         boolean isFree = engine.navigation().raycastFrom(checkOrigin)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
