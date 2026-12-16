@@ -21,6 +21,7 @@ import static java.util.Objects.nonNull;
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerCorrectionSystem implements EntitySystem {
 
+    private static final double EPSILON = 0.01;
     private static final Archetype PHYSICS = Archetype.ofSpacial(CornerCorrectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
@@ -51,55 +52,71 @@ public class CornerCorrectionSystem implements EntitySystem {
 
         public void checkAndApplyCorrection(final Engine engine, final Entity entity) {
             final Bounds bounds = entity.bounds();
-            final Vector currentCorner = corner.apply(bounds);
-            final Vector currentCheckCorner = checkCorner.apply(bounds);
+
+
+            final Vector inset = isHorizontal ? Vector.y(EPSILON) : Vector.x(EPSILON); // slightly inward to ignore flush walls
+            final Vector currentCorner = corner.apply(bounds).add(inset);
+            final Vector currentCheckCorner = checkCorner.apply(bounds).subtract(inset);
+
             final Nudge nudge = getResult(engine, entity, currentCorner, currentCheckCorner);
             if (nonNull(nudge)) {
                 final var config = entity.get(CornerCorrectionComponent.class);
-                if (Math.abs(nudge.overlap()) <= config.graceDistance) {
-                    final boolean canCorrect = engine.navigation().raycastFrom(isHorizontal
-                            ? nudge.checkCorner().addY(nudge.overlap())
-                            : nudge.checkCorner().addX(nudge.overlap()))
-                        .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                final double absOverlap = Math.abs(nudge.overlap());
+
+                if (absOverlap > 0 && absOverlap <= config.graceDistance) {
+                    final Vector testOrigin = isHorizontal
+                        ? nudge.checkCorner().addY(nudge.overlap())
+                        : nudge.checkCorner().addX(nudge.overlap());
+
+                    final boolean canCorrect = engine.navigation().raycastFrom(testOrigin)
+                        .checkingFor(COLLIDERS)
                         .ignoringEntities(entity)
                         .casting(nudge.cast())
                         .noHit();
 
                     if (canCorrect) {
-                        double magnitude = config.velocity * engine.loop().delta();
+                        // Clamp magnitude so the entity aligns cleanly without overshooting
+                        double magnitude = Math.min(absOverlap, config.velocity * engine.loop().delta());
                         entity.moveBy(nudge.direction().multiply(magnitude));
                     }
                 }
             }
         }
 
-        private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner) {
-            final var entityMotion = entity.get(PhysicsComponent.class).velocity.multiply(engine.loop().delta());
+        private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector cornerB) {
+            final var velocity = entity.get(PhysicsComponent.class).velocity;
+            final double delta = engine.loop().delta();
+
+            // Only cast along the axis currently being checked
+            final var axisMotion = isHorizontal
+                ? Vector.x(velocity.x() * delta)
+                : Vector.y(velocity.y() * delta);
+
             final var bounds = entity.bounds();
 
             var hitA = engine.navigation().raycastFrom(cornerA)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
-                .casting(entityMotion)
+                .casting(axisMotion)
                 .selectAnyEntity();
 
-            var hitB = engine.navigation().raycastFrom(checkCorner)
+            var hitB = engine.navigation().raycastFrom(cornerB)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
-                .casting(entityMotion)
+                .casting(axisMotion)
                 .selectAnyEntity();
 
             if (hitA.isPresent() && hitB.isEmpty()) {
                 final var nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Nudge(entityMotion, nudgeDir, checkCorner, overlap);
+                return new Nudge(axisMotion, nudgeDir, cornerB, overlap);
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Nudge(entityMotion, nudgeDir, cornerA, overlap);
+                return new Nudge(axisMotion, nudgeDir, cornerA, overlap);
             }
             return null;
         }
