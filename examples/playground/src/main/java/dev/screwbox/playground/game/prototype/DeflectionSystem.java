@@ -1,20 +1,13 @@
 package dev.screwbox.playground.game.prototype;
 
 import dev.screwbox.core.Engine;
-import dev.screwbox.core.Line;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
-import dev.screwbox.core.graphics.Color;
-import dev.screwbox.core.graphics.options.LineDrawOptions;
-import dev.screwbox.core.graphics.options.RectangleDrawOptions;
-
-import java.util.List;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
@@ -23,10 +16,9 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    public void update(Engine engine) {
+    public void update(final Engine engine) {
         final var colliderEntities = engine.environment().fetchAll(COLLIDERS);
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
-        visualizePhysicsAndColliders(engine, colliderEntities, physicsEntities);
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
             final var bounds = physicsEntity.bounds();
@@ -82,31 +74,18 @@ public class DeflectionSystem implements EntitySystem {
         double overlap;
 
         if (hitA.isPresent()) {
-            // A is hit. Nudge towards B.
-            // baseNudgeDir is the direction towards B (e.g. Down or Right)
             nudgeDir = baseNudgeDir;
             hitEntity = hitA.get();
             checkCorner = cornerB;
-
-            // Calculate overlap relative to the hit corner's side
-            // If Y nudge: A is Top. Overlap = Wall.Bottom - Entity.Top
-            // If X nudge: A is Left. Overlap = Wall.Right - Entity.Left
-            // We can derive this from the axis of baseNudgeDir
             if (nudgeDir.y() != 0) {
                 overlap = hitEntity.bounds().maxY() - bounds.minY();
             } else {
                 overlap = hitEntity.bounds().maxX() - bounds.minX();
             }
         } else {
-            // B is hit. Nudge towards A.
-            // Direction is opposite of baseNudgeDir (e.g. Up or Left)
             nudgeDir = baseNudgeDir.multiply(-1);
             hitEntity = hitB.get();
             checkCorner = cornerA;
-
-            // Calculate overlap relative to the hit corner's side
-            // If Y nudge: B is Bottom. Overlap = Wall.Top - Entity.Bottom
-            // If X nudge: B is Right. Overlap = Wall.Left - Entity.Right
             if (nudgeDir.y() != 0) {
                 overlap = hitEntity.bounds().minY() - bounds.maxY();
             } else {
@@ -122,39 +101,19 @@ public class DeflectionSystem implements EntitySystem {
         // Check if the space in the nudge direction is actually clear
         Vector checkOrigin = nudgeDir.y() != 0 ? checkCorner.addY(overlap) : checkCorner.addX(overlap);
 
-        boolean blocked = engine.navigation().raycastFrom(checkOrigin)
+        boolean isFree = engine.navigation().raycastFrom(checkOrigin)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
             .ignoringEntities(entity)
             .casting(cast)
-            .hasHit();
+            .noHit();
 
-        if (!blocked) {
+        if (isFree) {
             double magnitude = deflection.graceSpeed * engine.loop().delta();
             entity.moveBy(nudgeDir.multiply(magnitude));
         }
     }
 
-    private static void visualizePhysicsAndColliders(Engine engine, List<Entity> colliderEntities, List<Entity> physicsEntities) {
-        colliderEntities.forEach(collider -> {
-            engine.graphics().world().drawRectangle(collider.bounds(), RectangleDrawOptions.outline(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
-            engine.graphics().world().drawLine(collider.bounds().origin(), collider.bounds().bottomRight(), LineDrawOptions.color(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
-        });
-
-        physicsEntities.forEach(p -> {
-            engine.graphics().world().drawRectangle(p.bounds(), RectangleDrawOptions.outline(Color.GREEN).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
-            var line = Line.between(p.bounds().origin(), p.bounds().bottomLeft());
-            Color color = Color.GREEN;
-            visualizeLine(engine, line, color);
-            visualizeLine(engine, Line.between(p.position(), p.position().add(p.get(PhysicsComponent.class).velocity)), color);
-        });
-    }
-
 
     //TODO add ignoreingEntitiesNotInBounds for performance
     //TODO reduce checked borders for performance
-
-    private static void visualizeLine(Engine engine, Line line, Color color) {
-        engine.graphics().world().drawLine(line, LineDrawOptions.color(color).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
-    }
-    //TODO engine.debug().hightlight(entity, Color.RED);
 }
