@@ -30,19 +30,18 @@ public class DeflectionSystem implements EntitySystem {
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
             final var bounds = physicsEntity.bounds();
-            final var vel = physics.velocity;
 
-            if (vel.x() != 0) {
-                boolean movingRight = vel.x() > 0;
-                var cornerA = movingRight ? bounds.topRight() : bounds.origin();
-                var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
+            if (physics.velocity.x() != 0) {
+                final boolean movingRight = physics.velocity.x() > 0;
+                final var cornerA = movingRight ? bounds.topRight() : bounds.origin();
+                final var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
                 deflect(engine, physicsEntity, cornerA, cornerB, Vector.y(1));
             }
 
-            if (vel.y() != 0) {
-                boolean movingDown = vel.y() > 0;
-                var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
-                var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
+            if (physics.velocity.y() != 0) {
+                final boolean movingDown = physics.velocity.y() > 0;
+                final var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
+                final var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
                 deflect(engine, physicsEntity, cornerA, cornerB, Vector.x(1));
             }
         }
