@@ -1,5 +1,6 @@
 package dev.screwbox.playground.game.prototype;
 
+import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
@@ -62,27 +63,27 @@ public class DeflectionSystem implements EntitySystem {
 
         // Determine which corner is hit and the corresponding nudge direction
         Vector nudgeDir;
-        Entity hitEntity;
+        Bounds hitBounds;
         Vector checkCorner;
         double overlap;
 
         if (hitA.isPresent() && hitB.isEmpty()) {
             nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
-            hitEntity = hitA.get();
+            hitBounds = hitA.get().bounds();
             checkCorner = cornerB;
             if (nudgeDir.y() != 0) {
-                overlap = hitEntity.bounds().maxY() - bounds.minY();
+                overlap = hitBounds.maxY() - bounds.minY();
             } else {
-                overlap = hitEntity.bounds().maxX() - bounds.minX();
+                overlap = hitBounds.maxX() - bounds.minX();
             }
         } else if(hitB.isPresent() && hitA.isEmpty()) {
             nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
-            hitEntity = hitB.get();
+            hitBounds = hitB.get().bounds();
             checkCorner = cornerA;
             if (nudgeDir.y() != 0) {
-                overlap = hitEntity.bounds().minY() - bounds.maxY();
+                overlap = hitBounds.minY() - bounds.maxY();
             } else {
-                overlap = hitEntity.bounds().minX() - bounds.maxX();
+                overlap = hitBounds.minX() - bounds.maxX();
             }
         } else {
             return;
