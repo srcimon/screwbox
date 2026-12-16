@@ -23,9 +23,6 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    static double graceDistance = 14;
-    static double graceSpeed = 50;
-
     public void update(Engine engine) {
         final var colliderEntities = engine.environment().fetchAll(COLLIDERS);
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
@@ -61,6 +58,7 @@ public class DeflectionSystem implements EntitySystem {
         Vector baseNudgeDir
     ) {
         final var physics = entity.get(PhysicsComponent.class);
+        final var deflection = entity.get(DeflectionComponent.class);
         final var bounds = entity.bounds();
 
         var hitA = engine.navigation().raycastFrom(cornerA)
@@ -75,9 +73,9 @@ public class DeflectionSystem implements EntitySystem {
             .casting(cast)
             .selectAnyEntity();
 
-        // We only act if exactly one corner is blocked
-        if (hitA.isPresent() && hitB.isPresent()) return;
-        if (hitA.isEmpty() && hitB.isEmpty()) return;
+        if ((hitA.isPresent() && hitB.isPresent()) || (hitA.isEmpty() && hitB.isEmpty())) {
+            return;
+        }
 
         // Determine which corner is hit and the corresponding nudge direction
         Vector nudgeDir;
@@ -118,13 +116,10 @@ public class DeflectionSystem implements EntitySystem {
             }
         }
 
-        // Check player intent: Are they moving into the wall?
-        // If dot product is negative, they are moving opposite to nudgeDir (into the wall).
         boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
-        if (isMovingIntoWall) return;
-
-        // Check if overlap is small enough to "nudge" rather than "block"
-        if (Math.abs(overlap) > graceDistance) return;
+        if (isMovingIntoWall || Math.abs(overlap) > deflection.graceDistance) {
+            return;
+        }
 
         // Check if the space in the nudge direction is actually clear
         Vector checkOrigin = nudgeDir.y() != 0 ? checkCorner.addY(overlap) : checkCorner.addX(overlap);
@@ -136,7 +131,7 @@ public class DeflectionSystem implements EntitySystem {
             .hasHit();
 
         if (!blocked) {
-            double magnitude = graceSpeed * engine.loop().delta();
+            double magnitude = deflection.graceSpeed * engine.loop().delta();
             entity.moveBy(nudgeDir.multiply(magnitude));
         }
     }
