@@ -61,15 +61,14 @@ public class CornerCorrectionSystem implements EntitySystem {
             if (nonNull(correction)) {
                 final var config = entity.get(CornerCorrectionComponent.class);
                 if (Math.abs(correction.overlap()) <= config.graceDistance) {
-                    final Vector testOrigin = isHorizontal
-                        ? correction.checkCorner().addY(correction.overlap())
-                        : correction.checkCorner().addX(correction.overlap());
-
-                    boolean isSpaceForCorrection = engine.navigation().raycastFrom(testOrigin)
+                    final boolean isSpaceForCorrection = engine.navigation().raycastFrom(isHorizontal
+                            ? correction.checkCorner().addY(correction.overlap())
+                            : correction.checkCorner().addX(correction.overlap()))
                         .checkingFor(COLLIDERS)
                         .ignoringEntities(entity)
                         .casting(correction.axisMotion())
                         .noHit();
+
                     if (isSpaceForCorrection) {
                         final double magnitude = config.velocity * engine.loop().delta();
                         entity.moveBy(correction.direction().multiply(magnitude));
@@ -88,13 +87,13 @@ public class CornerCorrectionSystem implements EntitySystem {
 
             final var bounds = entity.bounds();
 
-            var hitA = engine.navigation().raycastFrom(cornerA)
+            final var hitA = engine.navigation().raycastFrom(cornerA)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
                 .casting(axisMotion)
                 .selectAnyEntity();
 
-            var hitB = engine.navigation().raycastFrom(cornerB)
+            final var hitB = engine.navigation().raycastFrom(cornerB)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
                 .casting(axisMotion)
