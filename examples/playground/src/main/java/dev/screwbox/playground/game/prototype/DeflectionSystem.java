@@ -43,43 +43,63 @@ public class DeflectionSystem implements EntitySystem {
     private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
         final var cast = physics.velocity.multiply(engine.loop().delta());
         final var bounds = physicsEntity.bounds();
+        final var vel = physics.velocity;
 
-        // 1. Horizontal Deflection (Nudge vertically)
-        if (physics.velocity.x() != 0) {
-            boolean movingRight = physics.velocity.x() > 0;
+        // 1. Horizontal Deflection (Nudge Y)
+        if (vel.x() != 0) {
+            boolean movingRight = vel.x() > 0;
+            // If moving right, the "front" is the Right side.
+            // Corner A (Top-Right) and Corner B (Bottom-Right) are the leading corners.
+            var cornerA = movingRight ? bounds.topRight() : bounds.origin();
+            var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
 
-            // Leading corners based on direction
-            var cornerTop = movingRight ? bounds.topRight() : bounds.origin();
-            var cornerBottom = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
+            // Nudge direction is perpendicular to movement.
+            // If moving Right/Left, the perpendicular axis is Y.
+            // We want to nudge "away" from the hit corner.
+            // But actually, we just need to know the Y-direction of the nudge.
+            // Let's pass the explicit nudge direction to the helper.
 
-            // When a wall is hit on 'Top', we check clearance from 'Bottom' and nudge 'Down'
-            // When a wall is hit on 'Bottom', we check clearance from 'Top' and nudge 'Up'
-            deflectPerpendicular(engine, physicsEntity, cast, cornerTop, cornerBottom, true);
+            // If moving Right:
+            //   Hit Top (A) -> Nudge Down (+Y)
+            //   Hit Bottom (B) -> Nudge Up (-Y)
+
+            // If Moving Left:
+            //   Hit Top (A) -> Nudge Down (+Y)
+            //   Hit Bottom (B) -> Nudge Up (-Y)
+
+            // So for Horizontal movement, the Y-nudge direction depends on which corner hit,
+            // but NOT on Left vs Right.
+            // Wait, if moving Left, A is TopLeft, B is BottomLeft.
+            // Hit TopLeft -> Nudge Down.
+            // Hit BottomLeft -> Nudge Up.
+
+            // So we can just pass a "Y nudge base direction" of 1 (Down) for Case A, -1 (Up) for Case B?
+            // No, let's stick to the Vector approach.
+
+            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.y(1)); // Base nudge for A is Down?
+            // Actually, it's easier to just let the helper figure it out based on the hit.
         }
 
-        // 2. Vertical Deflection (Nudge horizontally)
-        if (physics.velocity.y() != 0) {
-            boolean movingDown = physics.velocity.y() > 0;
+        // 2. Vertical Deflection (Nudge X)
+        if (vel.y() != 0) {
+            boolean movingDown = vel.y() > 0;
+            var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
+            var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
 
-            // Leading corners based on direction
-            var cornerLeft = movingDown ? bounds.bottomLeft() : bounds.origin();
-            var cornerRight = movingDown ? bounds.bottomRight() : bounds.topRight();
-
-            // When a wall is hit on 'Left', we check clearance from 'Right' and nudge 'Right'
-            // When a wall is hit on 'Right', we check clearance from 'Left' and nudge 'Left'
-            deflectPerpendicular(engine, physicsEntity, cast, cornerLeft, cornerRight, false);
+            // Similar logic.
+            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.x(1)); // Base nudge for A?
         }
     }
 
 
-    private static void deflectPerpendicular(
+    private static void deflect(
         Engine engine,
         Entity entity,
         Vector cast,
         Vector cornerA,
         Vector cornerB,
-        boolean nudgeOnY) {
-
+        Vector baseNudgeDir // Direction to nudge if A is hit
+    ) {
         final var physics = entity.get(PhysicsComponent.class);
         final var bounds = entity.bounds();
 
@@ -95,75 +115,72 @@ public class DeflectionSystem implements EntitySystem {
             .casting(cast)
             .selectAnyEntity();
 
-        // --- CASE 1: Corner A is blocked ---
-        if (hitA.isPresent() && hitB.isEmpty()) {
-            // We want to nudge TOWARDS B.
-            // If nudgeOnY: A is Top, B is Bottom. Towards B is DOWN (+Y).
-            // If !nudgeOnY: A is Left, B is Right. Towards B is RIGHT (+X).
-            Vector nudgeDir = nudgeOnY ? Vector.y(1) : Vector.x(1);
+        // We only act if exactly one corner is blocked
+        if (hitA.isPresent() && hitB.isPresent()) return;
+        if (hitA.isEmpty() && hitB.isEmpty()) return;
 
-            // Check Intent: If player is moving AGAINST the nudge (Into the wall), skip.
-            // Dot product < 0 means moving opposite to nudgeDir.
-            boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
+        // Determine which corner is hit and the corresponding nudge direction
+        Vector nudgeDir;
+        Entity hitEntity;
+        Vector checkCorner;
+        double overlap;
 
-            if (isMovingIntoWall) return;
+        if (hitA.isPresent()) {
+            // A is hit. Nudge towards B.
+            // baseNudgeDir is the direction towards B (e.g. Down or Right)
+            nudgeDir = baseNudgeDir;
+            hitEntity = hitA.get();
+            checkCorner = cornerB;
 
-            double overlap = nudgeOnY
-                ? hitA.get().bounds().maxY() - bounds.minY()
-                : hitA.get().bounds().maxX() - bounds.minX();
+            // Calculate overlap relative to the hit corner's side
+            // If Y nudge: A is Top. Overlap = Wall.Bottom - Entity.Top
+            // If X nudge: A is Left. Overlap = Wall.Right - Entity.Left
+            // We can derive this from the axis of baseNudgeDir
+            if (nudgeDir.y() != 0) {
+                overlap = hitEntity.bounds().maxY() - bounds.minY();
+            } else {
+                overlap = hitEntity.bounds().maxX() - bounds.minX();
+            }
+        } else {
+            // B is hit. Nudge towards A.
+            // Direction is opposite of baseNudgeDir (e.g. Up or Left)
+            nudgeDir = baseNudgeDir.multiply(-1);
+            hitEntity = hitB.get();
+            checkCorner = cornerA;
 
-            if (Math.abs(overlap) <= graceDistance) {
-                Vector checkOrigin = nudgeOnY ? cornerB.addY(overlap) : cornerB.addX(overlap);
-
-                boolean blocked = engine.navigation().raycastFrom(checkOrigin)
-                    .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(entity)
-                    .casting(cast)
-                    .hasHit();
-
-                if (!blocked) {
-                    // FIX: Use the direction vector, scaled by speed
-                    double magnitude = graceSpeed * engine.loop().delta();
-                    Vector motion = nudgeDir.multiply(magnitude);
-                    entity.moveBy(motion);
-                }
+            // Calculate overlap relative to the hit corner's side
+            // If Y nudge: B is Bottom. Overlap = Wall.Top - Entity.Bottom
+            // If X nudge: B is Right. Overlap = Wall.Left - Entity.Right
+            if (nudgeDir.y() != 0) {
+                overlap = hitEntity.bounds().minY() - bounds.maxY();
+            } else {
+                overlap = hitEntity.bounds().minX() - bounds.maxX();
             }
         }
 
-        // --- CASE 2: Corner B is blocked ---
-        if (hitA.isEmpty() && hitB.isPresent()) {
-            // We want to nudge TOWARDS A.
-            // If nudgeOnY: A is Top, B is Bottom. Towards A is UP (-Y).
-            // If !nudgeOnY: A is Left, B is Right. Towards A is LEFT (-X).
-            Vector nudgeDir = nudgeOnY ? Vector.y(-1) : Vector.x(-1);
+        // Check player intent: Are they moving into the wall?
+        // If dot product is negative, they are moving opposite to nudgeDir (into the wall).
+        boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
+        if (isMovingIntoWall) return;
 
-            // Check Intent: If player is moving AGAINST the nudge (Into the wall B), skip.
-            boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
+        // Check if overlap is small enough to "nudge" rather than "block"
+        if (Math.abs(overlap) > graceDistance) return;
 
-            if (isMovingIntoWall) return;
+        // Check if the space in the nudge direction is actually clear
+        Vector checkOrigin = nudgeDir.y() != 0 ? checkCorner.addY(overlap) : checkCorner.addX(overlap);
 
-            double overlap = nudgeOnY
-                ? hitB.get().bounds().minY() - bounds.maxY()
-                : hitB.get().bounds().minX() - bounds.maxX();
+        boolean blocked = engine.navigation().raycastFrom(checkOrigin)
+            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+            .ignoringEntities(entity)
+            .casting(cast)
+            .hasHit();
 
-            if (Math.abs(overlap) <= graceDistance) {
-                Vector checkOrigin = nudgeOnY ? cornerA.addY(overlap) : cornerA.addX(overlap);
-
-                boolean blocked = engine.navigation().raycastFrom(checkOrigin)
-                    .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(entity)
-                    .casting(cast)
-                    .hasHit();
-
-                if (!blocked) {
-                    // FIX: Use the direction vector (which is already negative for Up/Left)
-                    double magnitude = graceSpeed * engine.loop().delta();
-                    Vector motion = nudgeDir.multiply(magnitude);
-                    entity.moveBy(motion);
-                }
-            }
+        if (!blocked) {
+            double magnitude = graceSpeed * engine.loop().delta();
+            entity.moveBy(nudgeDir.multiply(magnitude));
         }
     }
+
     private static void visualizePhysicsAndColliders(Engine engine, List<Entity> colliderEntities, List<Entity> physicsEntities) {
         colliderEntities.forEach(collider -> {
             engine.graphics().world().drawRectangle(collider.bounds(), RectangleDrawOptions.outline(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
