@@ -51,36 +51,34 @@ public class CornerCorrectionSystem implements EntitySystem {
                        boolean isHorizontal) {
 
         public void checkAndApplyCorrection(final Engine engine, final Entity entity) {
-            final Bounds bounds = entity.bounds();
-
             // slightly inward to ignore flush walls
             final Vector inset = isHorizontal ? Vector.y(EPSILON) : Vector.x(EPSILON);
-            final Vector currentCorner = corner.apply(bounds).add(inset);
-            final Vector currentCheckCorner = checkCorner.apply(bounds).subtract(inset);
+            final Vector currentCorner = corner.apply(entity.bounds()).add(inset);
+            final Vector currentCheckCorner = checkCorner.apply(entity.bounds()).subtract(inset);
 
-            final Correction nudge = getResult(engine, entity, currentCorner, currentCheckCorner);
-            if (nonNull(nudge)) {
+            final var correction = checkForCorrection(engine, entity, currentCorner, currentCheckCorner);
+            if (nonNull(correction)) {
                 final var config = entity.get(CornerCorrectionComponent.class);
-                if (Math.abs(nudge.overlap()) <= config.graceDistance) {
+                if (Math.abs(correction.overlap()) <= config.graceDistance) {
                     final Vector testOrigin = isHorizontal
-                        ? nudge.checkCorner().addY(nudge.overlap())
-                        : nudge.checkCorner().addX(nudge.overlap());
+                        ? correction.checkCorner().addY(correction.overlap())
+                        : correction.checkCorner().addX(correction.overlap());
 
                     final boolean canCorrect = engine.navigation().raycastFrom(testOrigin)
                         .checkingFor(COLLIDERS)
                         .ignoringEntities(entity)
-                        .casting(nudge.cast())
+                        .casting(correction.cast())
                         .noHit();
 
                     if (canCorrect) {
                         final double magnitude = config.velocity * engine.loop().delta();
-                        entity.moveBy(nudge.direction().multiply(magnitude));
+                        entity.moveBy(correction.direction().multiply(magnitude));
                     }
                 }
             }
         }
 
-        private Correction getResult(Engine engine, Entity entity, Vector cornerA, Vector cornerB) {
+        private Correction checkForCorrection(final Engine engine, final Entity entity, final Vector cornerA, final Vector cornerB) {
             final var velocity = entity.get(PhysicsComponent.class).velocity;
             final double delta = engine.loop().delta();
 
