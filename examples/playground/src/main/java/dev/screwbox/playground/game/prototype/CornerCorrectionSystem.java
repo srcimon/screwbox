@@ -94,9 +94,9 @@ public class CornerCorrectionSystem implements EntitySystem {
                 return;
             }
 
-            Vector checkOrigin = isHorizontal ? nudge.checkCorner().addY(nudge.overlap()) : nudge.checkCorner().addX(nudge.overlap());
-
-            boolean isFree = engine.navigation().raycastFrom(checkOrigin)
+            boolean isFree = engine.navigation().raycastFrom(isHorizontal
+                    ? nudge.checkCorner().addY(nudge.overlap())
+                    : nudge.checkCorner().addX(nudge.overlap()))
                 .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                 .ignoringEntities(entity)
                 .casting(nudge.cast())
@@ -109,7 +109,6 @@ public class CornerCorrectionSystem implements EntitySystem {
         }
     }
 
-    
 
     private record Nudge(Vector cast, Vector direction, Vector checkCorner, double overlap) {
 
