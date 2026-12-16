@@ -50,7 +50,9 @@ public class CornerCorrectionSystem implements EntitySystem {
                        boolean isHorizontal) {
 
         public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
-            Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
+            final Vector currentCorner = corner.apply(physicsEntity.bounds());
+            final Vector currentCheckCorner = checkCorner.apply(physicsEntity.bounds());
+            Nudge nudge = getResult(engine, physicsEntity, currentCorner, currentCheckCorner, isHorizontal);
             if (nonNull(nudge)) {
                 deflectNudge(engine, physicsEntity, nudge);
             }
