@@ -67,7 +67,7 @@ public class CornerCorrectionSystem implements EntitySystem {
                     final boolean canCorrect = engine.navigation().raycastFrom(testOrigin)
                         .checkingFor(COLLIDERS)
                         .ignoringEntities(entity)
-                        .casting(correction.cast())
+                        .casting(correction.axisMotion())
                         .noHit();
 
                     if (canCorrect) {
@@ -116,7 +116,7 @@ public class CornerCorrectionSystem implements EntitySystem {
         }
     }
 
-    private record Correction(Vector cast, Vector direction, Vector checkCorner, double overlap) {
+    private record Correction(Vector axisMotion, Vector direction, Vector checkCorner, double overlap) {
 
     }
 
