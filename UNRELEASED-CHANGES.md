@@ -4,7 +4,7 @@
 
 ### 🪛 Bug Fixes
 
-- ...
+- Fixed NPE in `PathMovementSystem`
 
 ### 🧽 Cleanup & refactoring
 
