@@ -24,7 +24,7 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    static double graceDistance = 8;
+    static double graceDistance = 10;
     static double graceSpeed = 50;
 
     public void update(Engine engine) {
