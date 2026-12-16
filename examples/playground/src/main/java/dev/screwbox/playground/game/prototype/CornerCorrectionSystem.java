@@ -15,6 +15,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
+import static java.util.Objects.nonNull;
 
 //TODO consistent nameing: get rid of deflection and nudge
 @ExecutionOrder(SIMULATION_PREPARE)
@@ -30,17 +31,6 @@ public class CornerCorrectionSystem implements EntitySystem {
         new CornerCheck(velocity -> velocity.y() < 0, Bounds::origin, Bounds::topRight, false)
     );
 
-    record CornerCheck(Predicate<Vector> activation,
-                       Function<Bounds, Vector> corner,
-                       Function<Bounds, Vector> checkCorner,
-                       boolean isHorizontal) {
-
-        public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
-            Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
-            deflectNudge(engine, physicsEntity, isHorizontal, nudge);
-        }
-    }
-
     public void update(final Engine engine) {
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         for (final var physicsEntity : physicsEntities) {
@@ -54,69 +44,72 @@ public class CornerCorrectionSystem implements EntitySystem {
         }
     }
 
-    private static void deflectNudge(Engine engine, Entity entity, boolean isHorizontal, Nudge nudge) {
-        if (nudge == null) {
-            return;
+    record CornerCheck(Predicate<Vector> activation,
+                       Function<Bounds, Vector> corner,
+                       Function<Bounds, Vector> checkCorner,
+                       boolean isHorizontal) {
+
+        public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
+            Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
+            if (nonNull(nudge)) {
+                deflectNudge(engine, physicsEntity, nudge);
+            }
         }
 
-        final var config = entity.get(CornerCorrectionComponent.class);
-        if (Math.abs(nudge.overlap()) > config.graceDistance) {
-            return;
+        private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner, boolean isHorizontal) {
+            final var physics = entity.get(PhysicsComponent.class);
+            final var cast = physics.velocity.multiply(engine.loop().delta());
+            final var bounds = entity.bounds();
+
+            var hitA = engine.navigation().raycastFrom(cornerA)
+                .checkingFor(COLLIDERS)
+                .ignoringEntities(entity)
+                .casting(cast)
+                .selectAnyEntity();
+
+            var hitB = engine.navigation().raycastFrom(checkCorner)
+                .checkingFor(COLLIDERS)
+                .ignoringEntities(entity)
+                .casting(cast)
+                .selectAnyEntity();
+
+            if (hitA.isPresent() && hitB.isEmpty()) {
+                final var nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
+                final var hitBounds = hitA.get().bounds();
+                final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
+                return new Nudge(cast, nudgeDir, checkCorner, overlap);
+            }
+            if (hitB.isPresent() && hitA.isEmpty()) {
+                final var nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
+                final var hitBounds = hitB.get().bounds();
+                final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
+                return new Nudge(cast, nudgeDir, cornerA, overlap);
+            }
+            return null;
         }
 
-        Vector checkOrigin = isHorizontal ? nudge.checkCorner().addY(nudge.overlap()) : nudge.checkCorner().addX(nudge.overlap());
+        private void deflectNudge(final Engine engine, final Entity entity, final Nudge nudge) {
+            final var config = entity.get(CornerCorrectionComponent.class);
+            if (Math.abs(nudge.overlap()) > config.graceDistance) {
+                return;
+            }
 
-        boolean isFree = engine.navigation().raycastFrom(checkOrigin)
-            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-            .ignoringEntities(entity)
-            .casting(nudge.cast())
-            .noHit();
+            Vector checkOrigin = isHorizontal ? nudge.checkCorner().addY(nudge.overlap()) : nudge.checkCorner().addX(nudge.overlap());
 
-        if (isFree) {
-            double magnitude = config.velocity * engine.loop().delta();
-            entity.moveBy(nudge.direction().multiply(magnitude));
+            boolean isFree = engine.navigation().raycastFrom(checkOrigin)
+                .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                .ignoringEntities(entity)
+                .casting(nudge.cast())
+                .noHit();
+
+            if (isFree) {
+                double magnitude = config.velocity * engine.loop().delta();
+                entity.moveBy(nudge.direction().multiply(magnitude));
+            }
         }
     }
 
-    private static Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner, boolean isHorizontal) {
-        final var physics = entity.get(PhysicsComponent.class);
-        final var cast = physics.velocity.multiply(engine.loop().delta());
-        final var bounds = entity.bounds();
-
-        var hitA = engine.navigation().raycastFrom(cornerA)
-            .checkingFor(COLLIDERS)
-            .ignoringEntities(entity)
-            .casting(cast)
-            .selectAnyEntity();
-
-        var hitB = engine.navigation().raycastFrom(checkCorner)
-            .checkingFor(COLLIDERS)
-            .ignoringEntities(entity)
-            .casting(cast)
-            .selectAnyEntity();
-
-        if (hitA.isPresent() && hitB.isEmpty()) {
-            final var nudgeDir = isHorizontal
-                ? Vector.y(1)
-                : Vector.x(1);
-            final var hitBounds = hitA.get().bounds();
-            final var overlap = isHorizontal
-                ? hitBounds.maxY() - bounds.minY()
-                : hitBounds.maxX() - bounds.minX();
-            return new Nudge(cast, nudgeDir, checkCorner, overlap);
-        }
-        if (hitB.isPresent() && hitA.isEmpty()) {
-            final var nudgeDir = isHorizontal
-                ? Vector.y(-1)
-                : Vector.x(-1);
-            final var hitBounds = hitB.get().bounds();
-            final var overlap = isHorizontal
-                ? hitBounds.minY() - bounds.maxY()
-                : hitBounds.minX() - bounds.maxX();
-            return new Nudge(cast, nudgeDir, cornerA, overlap);
-        }
-        return null;
-    }
+    
 
     private record Nudge(Vector cast, Vector direction, Vector checkCorner, double overlap) {
 
