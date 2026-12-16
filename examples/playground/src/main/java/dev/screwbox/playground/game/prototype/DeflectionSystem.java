@@ -23,7 +23,7 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    static double graceDistance = 10;
+    static double graceDistance = 14;
     static double graceSpeed = 50;
 
     public void update(Engine engine) {
@@ -33,67 +33,137 @@ public class DeflectionSystem implements EntitySystem {
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
             if (!physics.velocity.isZero()) {
-                processHorizontalMotion(engine, physicsEntity, physics);
+                processMotion(engine, physicsEntity, physics);
 
             }
         }
     }
 
 
-    private static void processHorizontalMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
-        boolean movingRight = physics.velocity.x() > 0;
-        var cast = physics.velocity.multiply(engine.loop().delta());
-        var topCorner = movingRight ? physicsEntity.bounds().topRight() : physicsEntity.bounds().origin();
-        var bottomCorner = movingRight ? physicsEntity.bounds().bottomRight() : physicsEntity.bounds().bottomLeft();
+    private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
+        final var cast = physics.velocity.multiply(engine.loop().delta());
+        final var bounds = physicsEntity.bounds();
 
-        var entityOnTop = engine.navigation().raycastFrom(topCorner)
+        // 1. Horizontal Deflection (Nudge vertically)
+        if (physics.velocity.x() != 0) {
+            boolean movingRight = physics.velocity.x() > 0;
+
+            // Leading corners based on direction
+            var cornerTop = movingRight ? bounds.topRight() : bounds.origin();
+            var cornerBottom = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
+
+            // When a wall is hit on 'Top', we check clearance from 'Bottom' and nudge 'Down'
+            // When a wall is hit on 'Bottom', we check clearance from 'Top' and nudge 'Up'
+            deflectPerpendicular(engine, physicsEntity, cast, cornerTop, cornerBottom, true);
+        }
+
+        // 2. Vertical Deflection (Nudge horizontally)
+        if (physics.velocity.y() != 0) {
+            boolean movingDown = physics.velocity.y() > 0;
+
+            // Leading corners based on direction
+            var cornerLeft = movingDown ? bounds.bottomLeft() : bounds.origin();
+            var cornerRight = movingDown ? bounds.bottomRight() : bounds.topRight();
+
+            // When a wall is hit on 'Left', we check clearance from 'Right' and nudge 'Right'
+            // When a wall is hit on 'Right', we check clearance from 'Left' and nudge 'Left'
+            deflectPerpendicular(engine, physicsEntity, cast, cornerLeft, cornerRight, false);
+        }
+    }
+
+
+    private static void deflectPerpendicular(
+        Engine engine,
+        Entity entity,
+        Vector cast,
+        Vector cornerA,
+        Vector cornerB,
+        boolean nudgeOnY) {
+
+        final var physics = entity.get(PhysicsComponent.class);
+        final var bounds = entity.bounds();
+
+        var hitA = engine.navigation().raycastFrom(cornerA)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-            .ignoringEntities(physicsEntity)
+            .ignoringEntities(entity)
             .casting(cast)
             .selectAnyEntity();
 
+        var hitB = engine.navigation().raycastFrom(cornerB)
+            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+            .ignoringEntities(entity)
+            .casting(cast)
+            .selectAnyEntity();
 
-        if (entityOnTop.isPresent()) {
-            var overlapY = entityOnTop.get().bounds().maxY() - physicsEntity.bounds().minY();
-            if (Math.abs(overlapY) <= graceDistance) {
-                var checkOrigin = bottomCorner.addY(overlapY);
+        // --- CASE 1: Corner A is blocked ---
+        if (hitA.isPresent() && hitB.isEmpty()) {
+            // We want to nudge TOWARDS B.
+            // If nudgeOnY: A is Top, B is Bottom. Towards B is DOWN (+Y).
+            // If !nudgeOnY: A is Left, B is Right. Towards B is RIGHT (+X).
+            Vector nudgeDir = nudgeOnY ? Vector.y(1) : Vector.x(1);
+
+            // Check Intent: If player is moving AGAINST the nudge (Into the wall), skip.
+            // Dot product < 0 means moving opposite to nudgeDir.
+            boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
+
+            if (isMovingIntoWall) return;
+
+            double overlap = nudgeOnY
+                ? hitA.get().bounds().maxY() - bounds.minY()
+                : hitA.get().bounds().maxX() - bounds.minX();
+
+            if (Math.abs(overlap) <= graceDistance) {
+                Vector checkOrigin = nudgeOnY ? cornerB.addY(overlap) : cornerB.addX(overlap);
+
                 boolean blocked = engine.navigation().raycastFrom(checkOrigin)
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(physicsEntity)
+                    .ignoringEntities(entity)
                     .casting(cast)
                     .hasHit();
 
                 if (!blocked) {
-                    Vector motionVector = Vector.y((overlapY > 0 ? 1 : -1) * graceSpeed * engine.loop().delta());
-                    physicsEntity.moveBy(motionVector);
+                    // FIX: Use the direction vector, scaled by speed
+                    double magnitude = graceSpeed * engine.loop().delta();
+                    Vector motion = nudgeDir.multiply(magnitude);
+                    entity.moveBy(motion);
                 }
             }
         }
 
-        var entityOnBottom = engine.navigation().raycastFrom(bottomCorner)
-            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-            .ignoringEntities(physicsEntity)
-            .casting(cast)
-            .selectAnyEntity();
+        // --- CASE 2: Corner B is blocked ---
+        if (hitA.isEmpty() && hitB.isPresent()) {
+            // We want to nudge TOWARDS A.
+            // If nudgeOnY: A is Top, B is Bottom. Towards A is UP (-Y).
+            // If !nudgeOnY: A is Left, B is Right. Towards A is LEFT (-X).
+            Vector nudgeDir = nudgeOnY ? Vector.y(-1) : Vector.x(-1);
 
-        if (entityOnBottom.isPresent()) {
-            var overlapY = entityOnBottom.get().bounds().minY() - physicsEntity.bounds().maxY();
-            if (Math.abs(overlapY) <= graceDistance) {
-                var checkOrigin = topCorner.addY(overlapY);
+            // Check Intent: If player is moving AGAINST the nudge (Into the wall B), skip.
+            boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
+
+            if (isMovingIntoWall) return;
+
+            double overlap = nudgeOnY
+                ? hitB.get().bounds().minY() - bounds.maxY()
+                : hitB.get().bounds().minX() - bounds.maxX();
+
+            if (Math.abs(overlap) <= graceDistance) {
+                Vector checkOrigin = nudgeOnY ? cornerA.addY(overlap) : cornerA.addX(overlap);
+
                 boolean blocked = engine.navigation().raycastFrom(checkOrigin)
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(physicsEntity)
+                    .ignoringEntities(entity)
                     .casting(cast)
                     .hasHit();
 
                 if (!blocked) {
-                    Vector motionVector = Vector.y((overlapY > 0 ? 1 : -1) * graceSpeed * engine.loop().delta());
-                    physicsEntity.moveBy(motionVector);
+                    // FIX: Use the direction vector (which is already negative for Up/Left)
+                    double magnitude = graceSpeed * engine.loop().delta();
+                    Vector motion = nudgeDir.multiply(magnitude);
+                    entity.moveBy(motion);
                 }
             }
         }
     }
-
     private static void visualizePhysicsAndColliders(Engine engine, List<Entity> colliderEntities, List<Entity> physicsEntities) {
         colliderEntities.forEach(collider -> {
             engine.graphics().world().drawRectangle(collider.bounds(), RectangleDrawOptions.outline(Color.YELLOW).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
