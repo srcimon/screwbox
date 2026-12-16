@@ -15,37 +15,32 @@ import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
 @ExecutionOrder(SIMULATION_PREPARE)
 public class DeflectionSystem implements EntitySystem {
+
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
     public void update(final Engine engine) {
-        Time t = Time.now();
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         for (final var physicsEntity : physicsEntities) {
-            var physics = physicsEntity.get(PhysicsComponent.class);
+            final var physics = physicsEntity.get(PhysicsComponent.class);
             final var bounds = physicsEntity.bounds();
 
             if (physics.velocity.x() > 0) {
-                Vector cornerA = bounds.topRight();
-                Nudge nudge = getResult(engine, physicsEntity, cornerA, bounds.bottomRight(), true);
+                Nudge nudge = getResult(engine, physicsEntity, bounds.topRight(), bounds.bottomRight(), true);
                 deflectNudge(engine, physicsEntity, true, nudge);
             } else if (physics.velocity.x() < 0) {
-                Vector cornerB = bounds.bottomLeft();
-                Nudge nudge = getResult(engine, physicsEntity, bounds.origin(), cornerB, true);
+                Nudge nudge = getResult(engine, physicsEntity, bounds.origin(), bounds.bottomLeft(), true);
                 deflectNudge(engine, physicsEntity, true, nudge);
             }
 
             if (physics.velocity.y() > 0) {
-                Vector cornerA = bounds.bottomLeft();
-                Nudge nudge = getResult(engine, physicsEntity, cornerA, bounds.bottomRight(), false);
+                Nudge nudge = getResult(engine, physicsEntity, bounds.bottomLeft(), bounds.bottomRight(), false);
                 deflectNudge(engine, physicsEntity, false, nudge);
             } else if (physics.velocity.y() < 0) {
-                Vector cornerB = bounds.topRight();
-                Nudge nudge = getResult(engine, physicsEntity, bounds.origin(), cornerB, false);
+                Nudge nudge = getResult(engine, physicsEntity, bounds.origin(), bounds.topRight(), false);
                 deflectNudge(engine, physicsEntity, false, nudge);
             }
         }
-        System.out.println(Duration.since(t).nanos());
     }
 
     private static void deflectNudge(Engine engine, Entity entity, boolean isHorizontal, Nudge nudge) {
