@@ -83,4 +83,8 @@ public final class RaycastBuilder {
         return castingTo(to);
     }
 
+    //TODO changelog, test, document
+    public Raycast casting(final Vector cast) {
+        return castingTo(from.add(cast));
+    }
 }

@@ -32,7 +32,6 @@ public class DeflectionSystem implements EntitySystem {
         final var colliderEntities = engine.environment().fetchAll(COLLIDERS);
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         visualizePhysicsAndColliders(engine, colliderEntities, physicsEntities);
-
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
             if (!physics.velocity.isZero()) {
@@ -44,15 +43,16 @@ public class DeflectionSystem implements EntitySystem {
 
     private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
         boolean movingRight = physics.velocity.x() > 0;
-        double castDist = physics.velocity.x() * engine.loop().delta();
+        var cast = physics.velocity.multiply(engine.loop().delta());
         var topCorner = movingRight ? physicsEntity.bounds().topRight() : physicsEntity.bounds().origin();
         var bottomCorner = movingRight ? physicsEntity.bounds().bottomRight() : physicsEntity.bounds().bottomLeft();
+
+        //TODO reduce checked borders for performance
 
         var entityOnTop = engine.navigation().raycastFrom(topCorner)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
             .ignoringEntities(physicsEntity)
-            .checkingBorders(Borders.VERTICAL)
-            .castingHorizontal(castDist)
+            .casting(cast)
             .selectAnyEntity();
 
 
@@ -63,8 +63,7 @@ public class DeflectionSystem implements EntitySystem {
                 boolean blocked = engine.navigation().raycastFrom(checkOrigin)
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                     .ignoringEntities(physicsEntity)
-                    .checkingBorders(Borders.VERTICAL)
-                    .castingHorizontal(castDist)
+                    .casting(cast)
                     .hasHit();
 
                 if (!blocked) {
@@ -76,8 +75,7 @@ public class DeflectionSystem implements EntitySystem {
         var entityOnBottom = engine.navigation().raycastFrom(bottomCorner)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
             .ignoringEntities(physicsEntity)
-            .checkingBorders(Borders.VERTICAL)
-            .castingHorizontal(castDist)
+            .casting(cast)
             .selectAnyEntity();
 
         if (entityOnBottom.isPresent()) {
@@ -87,8 +85,7 @@ public class DeflectionSystem implements EntitySystem {
                 boolean blocked = engine.navigation().raycastFrom(checkOrigin)
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                     .ignoringEntities(physicsEntity)
-                    .checkingBorders(Borders.VERTICAL)
-                    .castingHorizontal(castDist)
+                    .casting(cast)
                     .hasHit();
 
                 if (!blocked) {
