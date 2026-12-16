@@ -29,7 +29,6 @@ public class DeflectionSystem implements EntitySystem {
         visualizePhysicsAndColliders(engine, colliderEntities, physicsEntities);
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
-            final var cast = physics.velocity.multiply(engine.loop().delta());
             final var bounds = physicsEntity.bounds();
             final var vel = physics.velocity;
 
@@ -37,14 +36,14 @@ public class DeflectionSystem implements EntitySystem {
                 boolean movingRight = vel.x() > 0;
                 var cornerA = movingRight ? bounds.topRight() : bounds.origin();
                 var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
-                deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.y(1));
+                deflect(engine, physicsEntity, cornerA, cornerB, Vector.y(1));
             }
 
             if (vel.y() != 0) {
                 boolean movingDown = vel.y() > 0;
                 var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
                 var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
-                deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.x(1));
+                deflect(engine, physicsEntity, cornerA, cornerB, Vector.x(1));
             }
         }
     }
@@ -52,12 +51,12 @@ public class DeflectionSystem implements EntitySystem {
     private static void deflect(
         Engine engine,
         Entity entity,
-        Vector cast,
         Vector cornerA,
         Vector cornerB,
         Vector baseNudgeDir
     ) {
         final var physics = entity.get(PhysicsComponent.class);
+        final var cast = physics.velocity.multiply(engine.loop().delta());
         final var deflection = entity.get(DeflectionComponent.class);
         final var bounds = entity.bounds();
 
