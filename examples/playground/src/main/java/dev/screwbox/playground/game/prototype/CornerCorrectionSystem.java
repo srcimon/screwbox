@@ -16,6 +16,7 @@ import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 import static java.util.Objects.nonNull;
+import static java.util.Objects.requireNonNull;
 
 //TODO consistent nameing: get rid of deflection and nudge
 @ExecutionOrder(SIMULATION_PREPARE)
@@ -64,13 +65,12 @@ public class CornerCorrectionSystem implements EntitySystem {
                         ? correction.checkCorner().addY(correction.overlap())
                         : correction.checkCorner().addX(correction.overlap());
 
-                    final boolean canCorrect = engine.navigation().raycastFrom(testOrigin)
+                    boolean isSpaceForCorrection = engine.navigation().raycastFrom(testOrigin)
                         .checkingFor(COLLIDERS)
                         .ignoringEntities(entity)
                         .casting(correction.axisMotion())
                         .noHit();
-
-                    if (canCorrect) {
+                    if (isSpaceForCorrection) {
                         final double magnitude = config.velocity * engine.loop().delta();
                         entity.moveBy(correction.direction().multiply(magnitude));
                     }
