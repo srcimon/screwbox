@@ -16,6 +16,7 @@ import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
+//TODO consistent nameing: get rid of deflection and nudge
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerCorrectionSystem implements EntitySystem {
 
@@ -34,7 +35,7 @@ public class CornerCorrectionSystem implements EntitySystem {
                        Function<Bounds, Vector> checkCorner,
                        boolean isHorizontal) {
 
-        public void checkAndCorrect(Engine engine, Entity physicsEntity) {
+        public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
             Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
             deflectNudge(engine, physicsEntity, true, nudge);
         }
@@ -72,7 +73,7 @@ public class CornerCorrectionSystem implements EntitySystem {
             .noHit();
 
         if (isFree) {
-            double magnitude = deflection.graceSpeed * engine.loop().delta();
+            double magnitude = deflection.velocity * engine.loop().delta();
             entity.moveBy(nudge.direction().multiply(magnitude));
         }
     }
