@@ -37,7 +37,7 @@ public class CornerCorrectionSystem implements EntitySystem {
 
         public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
             Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
-            deflectNudge(engine, physicsEntity, true, nudge);
+            deflectNudge(engine, physicsEntity, isHorizontal, nudge);
         }
     }
 
@@ -59,8 +59,8 @@ public class CornerCorrectionSystem implements EntitySystem {
             return;
         }
 
-        final var deflection = entity.get(CornerCorrectionComponent.class);
-        if (Math.abs(nudge.overlap()) > deflection.graceDistance) {
+        final var config = entity.get(CornerCorrectionComponent.class);
+        if (Math.abs(nudge.overlap()) > config.graceDistance) {
             return;
         }
 
@@ -73,7 +73,7 @@ public class CornerCorrectionSystem implements EntitySystem {
             .noHit();
 
         if (isFree) {
-            double magnitude = deflection.velocity * engine.loop().delta();
+            double magnitude = config.velocity * engine.loop().delta();
             entity.moveBy(nudge.direction().multiply(magnitude));
         }
     }
