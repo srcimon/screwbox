@@ -53,17 +53,15 @@ public class CornerCorrectionSystem implements EntitySystem {
         public void checkAndApplyCorrection(final Engine engine, final Entity entity) {
             final Bounds bounds = entity.bounds();
 
-
-            final Vector inset = isHorizontal ? Vector.y(EPSILON) : Vector.x(EPSILON); // slightly inward to ignore flush walls
+            // slightly inward to ignore flush walls
+            final Vector inset = isHorizontal ? Vector.y(EPSILON) : Vector.x(EPSILON);
             final Vector currentCorner = corner.apply(bounds).add(inset);
             final Vector currentCheckCorner = checkCorner.apply(bounds).subtract(inset);
 
-            final Nudge nudge = getResult(engine, entity, currentCorner, currentCheckCorner);
+            final Correction nudge = getResult(engine, entity, currentCorner, currentCheckCorner);
             if (nonNull(nudge)) {
                 final var config = entity.get(CornerCorrectionComponent.class);
-                final double absOverlap = Math.abs(nudge.overlap());
-
-                if (absOverlap > 0 && absOverlap <= config.graceDistance) {
+                if (Math.abs(nudge.overlap()) <= config.graceDistance) {
                     final Vector testOrigin = isHorizontal
                         ? nudge.checkCorner().addY(nudge.overlap())
                         : nudge.checkCorner().addX(nudge.overlap());
@@ -75,19 +73,17 @@ public class CornerCorrectionSystem implements EntitySystem {
                         .noHit();
 
                     if (canCorrect) {
-                        // Clamp magnitude so the entity aligns cleanly without overshooting
-                        double magnitude = Math.min(absOverlap, config.velocity * engine.loop().delta());
+                        final double magnitude = config.velocity * engine.loop().delta();
                         entity.moveBy(nudge.direction().multiply(magnitude));
                     }
                 }
             }
         }
 
-        private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector cornerB) {
+        private Correction getResult(Engine engine, Entity entity, Vector cornerA, Vector cornerB) {
             final var velocity = entity.get(PhysicsComponent.class).velocity;
             final double delta = engine.loop().delta();
 
-            // Only cast along the axis currently being checked
             final var axisMotion = isHorizontal
                 ? Vector.x(velocity.x() * delta)
                 : Vector.y(velocity.y() * delta);
@@ -110,19 +106,19 @@ public class CornerCorrectionSystem implements EntitySystem {
                 final var nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Nudge(axisMotion, nudgeDir, cornerB, overlap);
+                return new Correction(axisMotion, nudgeDir, cornerB, overlap);
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Nudge(axisMotion, nudgeDir, cornerA, overlap);
+                return new Correction(axisMotion, nudgeDir, cornerA, overlap);
             }
             return null;
         }
     }
 
-    private record Nudge(Vector cast, Vector direction, Vector checkCorner, double overlap) {
+    private record Correction(Vector cast, Vector direction, Vector checkCorner, double overlap) {
 
     }
 
