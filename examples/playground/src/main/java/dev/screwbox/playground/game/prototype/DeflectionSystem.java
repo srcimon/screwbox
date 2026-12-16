@@ -29,7 +29,6 @@ public class DeflectionSystem implements EntitySystem {
     static double graceSpeed = 50;
 
     public void update(Engine engine) {
-
         final var colliderEntities = engine.environment().fetchAll(COLLIDERS);
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         visualizePhysicsAndColliders(engine, colliderEntities, physicsEntities);
@@ -37,6 +36,7 @@ public class DeflectionSystem implements EntitySystem {
             var physics = physicsEntity.get(PhysicsComponent.class);
             if (!physics.velocity.isZero()) {
                 processMotion(engine, physicsEntity, physics);
+
             }
         }
     }
@@ -48,6 +48,7 @@ public class DeflectionSystem implements EntitySystem {
         var topCorner = movingRight ? physicsEntity.bounds().topRight() : physicsEntity.bounds().origin();
         var bottomCorner = movingRight ? physicsEntity.bounds().bottomRight() : physicsEntity.bounds().bottomLeft();
 
+        //TODO add ignoreingEntitiesNotInBounds for performance
         //TODO reduce checked borders for performance
 
         var entityOnTop = engine.navigation().raycastFrom(topCorner)
