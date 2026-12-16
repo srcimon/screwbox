@@ -52,9 +52,23 @@ public class CornerCorrectionSystem implements EntitySystem {
         public void checkAndCorrect(final Engine engine, final Entity physicsEntity) {
             final Vector currentCorner = corner.apply(physicsEntity.bounds());
             final Vector currentCheckCorner = checkCorner.apply(physicsEntity.bounds());
-            Nudge nudge = getResult(engine, physicsEntity, currentCorner, currentCheckCorner, isHorizontal);
+            final Nudge nudge = getResult(engine, physicsEntity, currentCorner, currentCheckCorner, isHorizontal);
             if (nonNull(nudge)) {
-                deflectNudge(engine, physicsEntity, nudge);
+                final var config = physicsEntity.get(CornerCorrectionComponent.class);
+                if (Math.abs(nudge.overlap()) <= config.graceDistance) {
+                    final boolean canCorrect = engine.navigation().raycastFrom(isHorizontal
+                            ? nudge.checkCorner().addY(nudge.overlap())
+                            : nudge.checkCorner().addX(nudge.overlap()))
+                        .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                        .ignoringEntities(physicsEntity)
+                        .casting(nudge.cast())
+                        .noHit();
+
+                    if (canCorrect) {
+                        double magnitude = config.velocity * engine.loop().delta();
+                        physicsEntity.moveBy(nudge.direction().multiply(magnitude));
+                    }
+                }
             }
         }
 
@@ -89,28 +103,7 @@ public class CornerCorrectionSystem implements EntitySystem {
             }
             return null;
         }
-
-        private void deflectNudge(final Engine engine, final Entity entity, final Nudge nudge) {
-            final var config = entity.get(CornerCorrectionComponent.class);
-            if (Math.abs(nudge.overlap()) > config.graceDistance) {
-                return;
-            }
-
-            boolean canCorrect = engine.navigation().raycastFrom(isHorizontal
-                    ? nudge.checkCorner().addY(nudge.overlap())
-                    : nudge.checkCorner().addX(nudge.overlap()))
-                .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                .ignoringEntities(entity)
-                .casting(nudge.cast())
-                .noHit();
-
-            if (canCorrect) {
-                double magnitude = config.velocity * engine.loop().delta();
-                entity.moveBy(nudge.direction().multiply(magnitude));
-            }
-        }
     }
-
 
     private record Nudge(Vector cast, Vector direction, Vector checkCorner, double overlap) {
 
