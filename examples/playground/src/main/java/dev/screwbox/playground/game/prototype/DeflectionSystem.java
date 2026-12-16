@@ -21,7 +21,7 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    static double graceDistance =6;
+    static double graceDistance =8;
     @Override
     public void update(Engine engine) {
 
@@ -34,8 +34,7 @@ public class DeflectionSystem implements EntitySystem {
             final List<Line> deflectorLines = new ArrayList<>();
             addHorizontalDeflectorLines(physicsEntity, colliderEntities, deflectorLines);
             var physics = physicsEntity.get(PhysicsComponent.class);
-            boolean isToTheRight = physics.velocity.x() > 0;
-            if (isToTheRight) {
+            if (physics.velocity.x() > 0) {
                 for (final var deflectorLine : deflectorLines) {
                     visualizeLine(engine, deflectorLine, Color.BLUE);
                 }
@@ -49,15 +48,24 @@ public class DeflectionSystem implements EntitySystem {
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .hasHit();
 
+                boolean isBlockedOnTopGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().topRight().addY(-graceDistance))
+                    .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                    .castingHorizontal(physics.velocity.x() * engine.loop().delta())
+                    .hasHit();
+
                 boolean isBlockedOnBottomGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight().addY(graceDistance))
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .hasHit();
 
                 if(isBlockedOnTop && !isBlockedOnBottom) {
-
                     if(!isBlockedOnBottomGraceDistance) {
                         physicsEntity.moveBy(Vector.y(graceDistance*engine.loop().delta()*11));
+                    }
+                }
+                if(!isBlockedOnTop && isBlockedOnBottom) {
+                    if(!isBlockedOnTopGraceDistance) {
+                        physicsEntity.moveBy(Vector.y(graceDistance*engine.loop().delta()*-11));
                     }
                 }
             }
