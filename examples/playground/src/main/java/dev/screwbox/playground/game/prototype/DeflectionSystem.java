@@ -45,31 +45,35 @@ public class DeflectionSystem implements EntitySystem {
         Vector cornerB,
         boolean isHorizontal
     ) {
-        Nudge result = getResult(engine, entity, cornerA, cornerB, isHorizontal);
-        if (result == null) {
+        Nudge nudge = getResult(engine, entity, cornerA, cornerB, isHorizontal);
+        deflectNudge(engine, entity, isHorizontal, nudge);
+    }
+
+    private static void deflectNudge(Engine engine, Entity entity, boolean isHorizontal, Nudge nudge) {
+        if (nudge == null) {
             return;
         }
 
         final var deflection = entity.get(DeflectionComponent.class);
-        if (Math.abs(result.overlap()) > deflection.graceDistance) {
+        if (Math.abs(nudge.overlap()) > deflection.graceDistance) {
             return;
         }
 
-        Vector checkOrigin = isHorizontal ? result.checkCorner().addY(result.overlap()) : result.checkCorner().addX(result.overlap());
+        Vector checkOrigin = isHorizontal ? nudge.checkCorner().addY(nudge.overlap()) : nudge.checkCorner().addX(nudge.overlap());
 
         boolean isFree = engine.navigation().raycastFrom(checkOrigin)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
             .ignoringEntities(entity)
-            .casting(result.cast())
+            .casting(nudge.cast())
             .noHit();
 
         if (isFree) {
             double magnitude = deflection.graceSpeed * engine.loop().delta();
-            entity.moveBy(result.nudgeDir().multiply(magnitude));
+            entity.moveBy(nudge.nudgeDir().multiply(magnitude));
         }
     }
 
-    private static Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector cornerB, boolean isHorizontal) {
+    private static Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner, boolean isHorizontal) {
         final var physics = entity.get(PhysicsComponent.class);
         final var cast = physics.velocity.multiply(engine.loop().delta());
         final var bounds = entity.bounds();
@@ -80,28 +84,31 @@ public class DeflectionSystem implements EntitySystem {
             .casting(cast)
             .selectAnyEntity();
 
-        var hitB = engine.navigation().raycastFrom(cornerB)
+        var hitB = engine.navigation().raycastFrom(checkCorner)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
             .ignoringEntities(entity)
             .casting(cast)
             .selectAnyEntity();
 
         if (hitA.isPresent() && hitB.isEmpty()) {
-            Vector nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
-            Bounds hitBounds = hitA.get().bounds();
-            Vector checkCorner = cornerB;
-            var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY()
+            final var nudgeDir = isHorizontal 
+                ? Vector.y(1)
+                : Vector.x(1);
+            final var hitBounds = hitA.get().bounds();
+            final var overlap = isHorizontal
+                ? hitBounds.maxY() - bounds.minY()
                 : hitBounds.maxX() - bounds.minX();
             return new Nudge(cast, nudgeDir, checkCorner, overlap);
         }
         if (hitB.isPresent() && hitA.isEmpty()) {
-            var nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
-            Bounds hitBounds = hitB.get().bounds();
-            var checkCorner = cornerA;
-            var overlap = isHorizontal
+            final var nudgeDir = isHorizontal 
+                ? Vector.y(-1) 
+                : Vector.x(-1);
+            final  var hitBounds = hitB.get().bounds();
+            final var overlap = isHorizontal
                 ? hitBounds.minY() - bounds.maxY()
                 : hitBounds.minX() - bounds.maxX();
-            return new Nudge(cast, nudgeDir, checkCorner, overlap);
+            return new Nudge(cast, nudgeDir, cornerA, overlap);
         }
         return null;
     }
