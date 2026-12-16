@@ -14,6 +14,7 @@ import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.LineDrawOptions;
 import dev.screwbox.core.graphics.options.RectangleDrawOptions;
 import dev.screwbox.core.navigation.Borders;
+import dev.screwbox.core.utils.MathUtil;
 
 import java.util.List;
 
@@ -67,7 +68,8 @@ public class DeflectionSystem implements EntitySystem {
                     .hasHit();
 
                 if (!blocked) {
-                    physicsEntity.moveBy(Vector.y(graceSpeed * engine.loop().delta()));
+                    Vector motionVector = Vector.y((overlapY > 0 ? 1 : -1) * graceSpeed * engine.loop().delta());
+                    physicsEntity.moveBy(motionVector);
                 }
             }
         }
@@ -89,7 +91,8 @@ public class DeflectionSystem implements EntitySystem {
                     .hasHit();
 
                 if (!blocked) {
-                    physicsEntity.moveBy(Vector.y(-graceSpeed * engine.loop().delta()));
+                    Vector motionVector = Vector.y((overlapY > 0 ? 1 : -1) * graceSpeed * engine.loop().delta());
+                    physicsEntity.moveBy(motionVector);
                 }
             }
         }
