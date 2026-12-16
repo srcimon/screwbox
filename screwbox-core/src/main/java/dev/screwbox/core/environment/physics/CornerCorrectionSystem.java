@@ -18,7 +18,7 @@ import static java.util.Objects.nonNull;
 //TODO move to controls package?
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerCorrectionSystem implements EntitySystem {
-
+//TODO use own collider check?
     private static final double EPSILON = 0.01;
     private static final Archetype PHYSICS = Archetype.ofSpacial(CornerCorrectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
