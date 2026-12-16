@@ -45,49 +45,18 @@ public class DeflectionSystem implements EntitySystem {
         final var bounds = physicsEntity.bounds();
         final var vel = physics.velocity;
 
-        // 1. Horizontal Deflection (Nudge Y)
         if (vel.x() != 0) {
             boolean movingRight = vel.x() > 0;
-            // If moving right, the "front" is the Right side.
-            // Corner A (Top-Right) and Corner B (Bottom-Right) are the leading corners.
             var cornerA = movingRight ? bounds.topRight() : bounds.origin();
             var cornerB = movingRight ? bounds.bottomRight() : bounds.bottomLeft();
-
-            // Nudge direction is perpendicular to movement.
-            // If moving Right/Left, the perpendicular axis is Y.
-            // We want to nudge "away" from the hit corner.
-            // But actually, we just need to know the Y-direction of the nudge.
-            // Let's pass the explicit nudge direction to the helper.
-
-            // If moving Right:
-            //   Hit Top (A) -> Nudge Down (+Y)
-            //   Hit Bottom (B) -> Nudge Up (-Y)
-
-            // If Moving Left:
-            //   Hit Top (A) -> Nudge Down (+Y)
-            //   Hit Bottom (B) -> Nudge Up (-Y)
-
-            // So for Horizontal movement, the Y-nudge direction depends on which corner hit,
-            // but NOT on Left vs Right.
-            // Wait, if moving Left, A is TopLeft, B is BottomLeft.
-            // Hit TopLeft -> Nudge Down.
-            // Hit BottomLeft -> Nudge Up.
-
-            // So we can just pass a "Y nudge base direction" of 1 (Down) for Case A, -1 (Up) for Case B?
-            // No, let's stick to the Vector approach.
-
-            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.y(1)); // Base nudge for A is Down?
-            // Actually, it's easier to just let the helper figure it out based on the hit.
+            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.y(1));
         }
 
-        // 2. Vertical Deflection (Nudge X)
         if (vel.y() != 0) {
             boolean movingDown = vel.y() > 0;
             var cornerA = movingDown ? bounds.bottomLeft() : bounds.origin();
             var cornerB = movingDown ? bounds.bottomRight() : bounds.topRight();
-
-            // Similar logic.
-            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.x(1)); // Base nudge for A?
+            deflect(engine, physicsEntity, cast, cornerA, cornerB, Vector.x(1));
         }
     }
 
@@ -98,7 +67,7 @@ public class DeflectionSystem implements EntitySystem {
         Vector cast,
         Vector cornerA,
         Vector cornerB,
-        Vector baseNudgeDir // Direction to nudge if A is hit
+        Vector baseNudgeDir
     ) {
         final var physics = entity.get(PhysicsComponent.class);
         final var bounds = entity.bounds();
