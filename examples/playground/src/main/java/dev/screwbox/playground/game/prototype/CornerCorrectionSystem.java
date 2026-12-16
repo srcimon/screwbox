@@ -73,33 +73,32 @@ public class CornerCorrectionSystem implements EntitySystem {
         }
 
         private Nudge getResult(Engine engine, Entity entity, Vector cornerA, Vector checkCorner, boolean isHorizontal) {
-            final var physics = entity.get(PhysicsComponent.class);
-            final var cast = physics.velocity.multiply(engine.loop().delta());
+            final var entityMotion = entity.get(PhysicsComponent.class).velocity.multiply(engine.loop().delta());
             final var bounds = entity.bounds();
 
             var hitA = engine.navigation().raycastFrom(cornerA)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
-                .casting(cast)
+                .casting(entityMotion)
                 .selectAnyEntity();
 
             var hitB = engine.navigation().raycastFrom(checkCorner)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
-                .casting(cast)
+                .casting(entityMotion)
                 .selectAnyEntity();
 
             if (hitA.isPresent() && hitB.isEmpty()) {
                 final var nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Nudge(cast, nudgeDir, checkCorner, overlap);
+                return new Nudge(entityMotion, nudgeDir, checkCorner, overlap);
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Nudge(cast, nudgeDir, cornerA, overlap);
+                return new Nudge(entityMotion, nudgeDir, cornerA, overlap);
             }
             return null;
         }
