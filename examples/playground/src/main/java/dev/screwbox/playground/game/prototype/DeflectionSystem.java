@@ -24,15 +24,15 @@ public class DeflectionSystem implements EntitySystem {
             final var bounds = physicsEntity.bounds();
 
             if (physics.velocity.x() > 0) {
-                deflect(engine, physicsEntity, bounds.topRight(), bounds.bottomRight(), Vector.y(1));
+                deflect(engine, physicsEntity, bounds.topRight(), bounds.bottomRight(), true);
             } else if (physics.velocity.x() < 0) {
-                deflect(engine, physicsEntity, bounds.origin(), bounds.bottomLeft(), Vector.y(1));
+                deflect(engine, physicsEntity, bounds.origin(), bounds.bottomLeft(), true);
             }
 
             if (physics.velocity.y() > 0) {
-                deflect(engine, physicsEntity, bounds.bottomLeft(), bounds.bottomRight(), Vector.x(1));
+                deflect(engine, physicsEntity, bounds.bottomLeft(), bounds.bottomRight(), false);
             } else if (physics.velocity.y() < 0) {
-                deflect(engine, physicsEntity, bounds.origin(), bounds.topRight(), Vector.x(1));
+                deflect(engine, physicsEntity, bounds.origin(), bounds.topRight(), false);
             }
         }
     }
@@ -42,7 +42,7 @@ public class DeflectionSystem implements EntitySystem {
         Entity entity,
         Vector cornerA,
         Vector cornerB,
-        Vector direction
+        boolean isHorizontal
     ) {
         final var physics = entity.get(PhysicsComponent.class);
         final var cast = physics.velocity.multiply(engine.loop().delta());
@@ -71,7 +71,7 @@ public class DeflectionSystem implements EntitySystem {
         double overlap;
 
         if (hitA.isPresent()) {
-            nudgeDir = direction;
+            nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
             hitEntity = hitA.get();
             checkCorner = cornerB;
             if (nudgeDir.y() != 0) {
@@ -80,7 +80,7 @@ public class DeflectionSystem implements EntitySystem {
                 overlap = hitEntity.bounds().maxX() - bounds.minX();
             }
         } else {
-            nudgeDir = direction.multiply(-1);
+            nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
             hitEntity = hitB.get();
             checkCorner = cornerA;
             if (nudgeDir.y() != 0) {
