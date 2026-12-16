@@ -13,6 +13,7 @@ import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.LineDrawOptions;
 import dev.screwbox.core.graphics.options.RectangleDrawOptions;
+import dev.screwbox.core.navigation.Borders;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,30 +32,33 @@ public class DeflectionSystem implements EntitySystem {
 
 
         for (final var physicsEntity : physicsEntities) {
-            final List<Line> deflectorLines = new ArrayList<>();
-            addHorizontalDeflectorLines(physicsEntity, colliderEntities, deflectorLines);
             var physics = physicsEntity.get(PhysicsComponent.class);
             if (physics.velocity.x() > 0) {
-                for (final var deflectorLine : deflectorLines) {
-                    visualizeLine(engine, deflectorLine, Color.BLUE);
-                }
                 boolean isBlockedOnTop = engine.navigation().raycastFrom(physicsEntity.bounds().topRight())
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                    .ignoringEntities(physicsEntity)
+                    .checkingBorders(Borders.VERTICAL)
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .hasHit();
 
                 boolean isBlockedOnBottom = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight())
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                    .ignoringEntities(physicsEntity)
+                    .checkingBorders(Borders.VERTICAL)
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .hasHit();
 
                 boolean isBlockedOnTopGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().topRight().addY(-graceDistance))
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                    .ignoringEntities(physicsEntity)
+                    .checkingBorders(Borders.VERTICAL)
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .hasHit();
 
                 boolean isBlockedOnBottomGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight().addY(graceDistance))
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                    .ignoringEntities(physicsEntity)
+                    .checkingBorders(Borders.VERTICAL)
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .hasHit();
 
@@ -73,18 +77,6 @@ public class DeflectionSystem implements EntitySystem {
         }
 
     }
-
-    private static void addHorizontalDeflectorLines(Entity physicsEntity, List<Entity> colliderEntities, List<Line> deflectorLines) {
-        var test = physicsEntity.bounds().expand(1);
-        for (final var collider : colliderEntities) {
-            Bounds colliderBounds = collider.bounds();
-            if (colliderBounds.intersects(test)) {
-                deflectorLines.add(Line.between(colliderBounds.origin(), colliderBounds.bottomLeft()));
-                deflectorLines.add(Line.between(colliderBounds.topRight(), colliderBounds.bottomRight()));
-            }
-        }
-    }
-
 
     private static void visualizePhysicsAndColliders(Engine engine, List<Entity> colliderEntities, List<Entity> physicsEntities) {
         colliderEntities.forEach(collider -> {
