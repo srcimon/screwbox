@@ -16,9 +16,7 @@ import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 import static java.util.Objects.nonNull;
-import static java.util.Objects.requireNonNull;
 
-//TODO consistent nameing: get rid of deflection and nudge
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerCorrectionSystem implements EntitySystem {
 
@@ -100,16 +98,16 @@ public class CornerCorrectionSystem implements EntitySystem {
                 .selectAnyEntity();
 
             if (hitA.isPresent() && hitB.isEmpty()) {
-                final var nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
+                final var direction = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Correction(axisMotion, nudgeDir, cornerB, overlap);
+                return new Correction(axisMotion, direction, cornerB, overlap);
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
-                final var nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
+                final var direction = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Correction(axisMotion, nudgeDir, cornerA, overlap);
+                return new Correction(axisMotion, direction, cornerA, overlap);
             }
             return null;
         }
