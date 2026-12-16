@@ -1,8 +1,7 @@
 package dev.screwbox.playground.game.prototype;
 
-import dev.screwbox.core.Duration;
+import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
-import dev.screwbox.core.Time;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
@@ -10,6 +9,10 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
+
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
@@ -19,26 +22,33 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
+    record NudgeCheck(Predicate<Vector> activation,
+                      Function<Bounds, Vector> corner,
+                      Function<Bounds, Vector> checkCorner,
+                      boolean isHorizontal) {
+
+        public void checkAndDeflect(Engine engine, Entity physicsEntity) {
+            Nudge nudge = getResult(engine, physicsEntity, corner.apply(physicsEntity.bounds()), checkCorner.apply(physicsEntity.bounds()), isHorizontal);
+            deflectNudge(engine, physicsEntity, true, nudge);
+        }
+    }
+
+    List<NudgeCheck> nudgeChecks = List.of(
+        new NudgeCheck(velocity -> velocity.x() > 0, Bounds::topRight, Bounds::bottomRight, true),
+        new NudgeCheck(velocity -> velocity.x() < 0, Bounds::origin, Bounds::bottomLeft, true),
+        new NudgeCheck(velocity -> velocity.y() > 0, Bounds::bottomLeft, Bounds::bottomRight, false),
+        new NudgeCheck(velocity -> velocity.y() < 0, Bounds::origin, Bounds::topRight, false)
+    );
+
     public void update(final Engine engine) {
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         for (final var physicsEntity : physicsEntities) {
             final var physics = physicsEntity.get(PhysicsComponent.class);
-            final var bounds = physicsEntity.bounds();
 
-            if (physics.velocity.x() > 0) {
-                Nudge nudge = getResult(engine, physicsEntity, bounds.topRight(), bounds.bottomRight(), true);
-                deflectNudge(engine, physicsEntity, true, nudge);
-            } else if (physics.velocity.x() < 0) {
-                Nudge nudge = getResult(engine, physicsEntity, bounds.origin(), bounds.bottomLeft(), true);
-                deflectNudge(engine, physicsEntity, true, nudge);
-            }
-
-            if (physics.velocity.y() > 0) {
-                Nudge nudge = getResult(engine, physicsEntity, bounds.bottomLeft(), bounds.bottomRight(), false);
-                deflectNudge(engine, physicsEntity, false, nudge);
-            } else if (physics.velocity.y() < 0) {
-                Nudge nudge = getResult(engine, physicsEntity, bounds.origin(), bounds.topRight(), false);
-                deflectNudge(engine, physicsEntity, false, nudge);
+            for (final var check : nudgeChecks) {
+                if (check.activation.test(physics.velocity)) {
+                    check.checkAndDeflect(engine, physicsEntity);
+                }
             }
         }
     }
