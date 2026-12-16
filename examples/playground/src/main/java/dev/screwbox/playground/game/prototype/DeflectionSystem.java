@@ -10,6 +10,7 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
+import dev.screwbox.core.navigation.Borders;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
@@ -78,13 +79,15 @@ public class DeflectionSystem implements EntitySystem {
         final var bounds = entity.bounds();
 
         var hitA = engine.navigation().raycastFrom(cornerA)
-            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+            .checkingFor(COLLIDERS)
+//            .checkingBorders(isHorizontal ? Borders.VERTICAL : Borders.HORIZONTAL)
             .ignoringEntities(entity)
             .casting(cast)
             .selectAnyEntity();
 
         var hitB = engine.navigation().raycastFrom(checkCorner)
-            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+            .checkingFor(COLLIDERS)
+//            .checkingBorders(isHorizontal ? Borders.VERTICAL : Borders.HORIZONTAL)
             .ignoringEntities(entity)
             .casting(cast)
             .selectAnyEntity();
