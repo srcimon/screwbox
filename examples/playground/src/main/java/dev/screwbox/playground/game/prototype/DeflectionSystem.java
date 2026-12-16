@@ -10,7 +10,6 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
-import dev.screwbox.core.navigation.Borders;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
@@ -80,20 +79,18 @@ public class DeflectionSystem implements EntitySystem {
 
         var hitA = engine.navigation().raycastFrom(cornerA)
             .checkingFor(COLLIDERS)
-//            .checkingBorders(isHorizontal ? Borders.VERTICAL : Borders.HORIZONTAL)
             .ignoringEntities(entity)
             .casting(cast)
             .selectAnyEntity();
 
         var hitB = engine.navigation().raycastFrom(checkCorner)
             .checkingFor(COLLIDERS)
-//            .checkingBorders(isHorizontal ? Borders.VERTICAL : Borders.HORIZONTAL)
             .ignoringEntities(entity)
             .casting(cast)
             .selectAnyEntity();
 
         if (hitA.isPresent() && hitB.isEmpty()) {
-            final var nudgeDir = isHorizontal 
+            final var nudgeDir = isHorizontal
                 ? Vector.y(1)
                 : Vector.x(1);
             final var hitBounds = hitA.get().bounds();
@@ -103,10 +100,10 @@ public class DeflectionSystem implements EntitySystem {
             return new Nudge(cast, nudgeDir, checkCorner, overlap);
         }
         if (hitB.isPresent() && hitA.isEmpty()) {
-            final var nudgeDir = isHorizontal 
-                ? Vector.y(-1) 
+            final var nudgeDir = isHorizontal
+                ? Vector.y(-1)
                 : Vector.x(-1);
-            final  var hitBounds = hitB.get().bounds();
+            final var hitBounds = hitB.get().bounds();
             final var overlap = isHorizontal
                 ? hitBounds.minY() - bounds.maxY()
                 : hitBounds.minX() - bounds.maxX();
@@ -119,7 +116,4 @@ public class DeflectionSystem implements EntitySystem {
 
     }
 
-
-    //TODO add ignoreingEntitiesNotInBounds for performance
-    //TODO reduce checked borders for performance
 }
