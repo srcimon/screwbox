@@ -55,12 +55,6 @@ public class DeflectionSystem implements EntitySystem {
             .castingHorizontal(castDist)
             .selectAnyEntity();
 
-        var entityOnBottom = engine.navigation().raycastFrom(bottomCorner)
-            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-            .ignoringEntities(physicsEntity)
-            .checkingBorders(Borders.VERTICAL)
-            .castingHorizontal(castDist)
-            .selectAnyEntity();
 
         if (entityOnTop.isPresent()) {
             var overlapY = entityOnTop.get().bounds().maxY() - physicsEntity.bounds().minY();
@@ -78,6 +72,13 @@ public class DeflectionSystem implements EntitySystem {
                 }
             }
         }
+
+        var entityOnBottom = engine.navigation().raycastFrom(bottomCorner)
+            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+            .ignoringEntities(physicsEntity)
+            .checkingBorders(Borders.VERTICAL)
+            .castingHorizontal(castDist)
+            .selectAnyEntity();
 
         if (entityOnBottom.isPresent()) {
             var overlapY = entityOnBottom.get().bounds().minY() - physicsEntity.bounds().maxY();
