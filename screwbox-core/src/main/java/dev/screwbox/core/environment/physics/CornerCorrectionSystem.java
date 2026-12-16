@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.prototype;
+package dev.screwbox.core.environment.physics;
 
 import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
@@ -7,8 +7,6 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.physics.ColliderComponent;
-import dev.screwbox.core.environment.physics.PhysicsComponent;
 
 import java.util.List;
 import java.util.function.Function;
@@ -17,6 +15,7 @@ import java.util.function.Predicate;
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 import static java.util.Objects.nonNull;
 
+//TODO move to controls package?
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerCorrectionSystem implements EntitySystem {
 

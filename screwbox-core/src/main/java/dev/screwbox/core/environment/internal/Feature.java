@@ -8,6 +8,7 @@ import dev.screwbox.core.environment.ai.PatrolMovementSystem;
 import dev.screwbox.core.environment.ai.TargetLockSystem;
 import dev.screwbox.core.environment.ai.TargetMovementSystem;
 import dev.screwbox.core.environment.audio.SoundSystem;
+import dev.screwbox.core.environment.physics.CornerCorrectionSystem;
 import dev.screwbox.core.environment.controls.JumpControlSystem;
 import dev.screwbox.core.environment.controls.MovementControlSystem;
 import dev.screwbox.core.environment.controls.SuspendJumpControlSystem;
@@ -118,7 +119,8 @@ public enum Feature {
         new MagnetSystem(),
         new PhysicsSystem(),
         new TailwindSystem(),
-        new ChaoticMovementSystem()
+        new ChaoticMovementSystem(),
+        new CornerCorrectionSystem()
     ),
 
     SOFT_PHYSICS(

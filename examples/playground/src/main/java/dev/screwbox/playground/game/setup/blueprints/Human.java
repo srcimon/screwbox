@@ -14,7 +14,7 @@ import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
-import dev.screwbox.playground.game.prototype.CornerCorrectionComponent;
+import dev.screwbox.core.environment.physics.CornerCorrectionComponent;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
 
