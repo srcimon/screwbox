@@ -62,7 +62,7 @@ public class DeflectionSystem implements EntitySystem {
             .castingHorizontal(castDist)
             .selectAnyEntity();
 
-        if (entityOnTop.isPresent() && entityOnBottom.isEmpty()) {
+        if (entityOnTop.isPresent()) {
             var overlapY = entityOnTop.get().bounds().maxY() - physicsEntity.bounds().minY();
             if (Math.abs(overlapY) <= graceDistance) {
                 var checkOrigin = bottomCorner.addY(overlapY);
@@ -79,7 +79,7 @@ public class DeflectionSystem implements EntitySystem {
             }
         }
 
-        if (entityOnTop.isEmpty() && entityOnBottom.isPresent()) {
+        if (entityOnBottom.isPresent()) {
             var overlapY = entityOnBottom.get().bounds().minY() - physicsEntity.bounds().maxY();
             if (Math.abs(overlapY) <= graceDistance) {
                 var checkOrigin = topCorner.addY(overlapY);
