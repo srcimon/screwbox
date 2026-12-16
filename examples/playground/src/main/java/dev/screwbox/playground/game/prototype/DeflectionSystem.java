@@ -25,15 +25,13 @@ public class DeflectionSystem implements EntitySystem {
 
             if (physics.velocity.x() > 0) {
                 deflect(engine, physicsEntity, bounds.topRight(), bounds.bottomRight(), Vector.y(1));
-            }
-            if (physics.velocity.x() < 0) {
+            } else if (physics.velocity.x() < 0) {
                 deflect(engine, physicsEntity, bounds.origin(), bounds.bottomLeft(), Vector.y(1));
             }
+
             if (physics.velocity.y() > 0) {
                 deflect(engine, physicsEntity, bounds.bottomLeft(), bounds.bottomRight(), Vector.x(1));
-            }
-
-            if (physics.velocity.y() < 0) {
+            } else if (physics.velocity.y() < 0) {
                 deflect(engine, physicsEntity, bounds.origin(), bounds.topRight(), Vector.x(1));
             }
         }
@@ -44,7 +42,7 @@ public class DeflectionSystem implements EntitySystem {
         Entity entity,
         Vector cornerA,
         Vector cornerB,
-        Vector baseNudgeDir
+        Vector direction
     ) {
         final var physics = entity.get(PhysicsComponent.class);
         final var cast = physics.velocity.multiply(engine.loop().delta());
@@ -73,7 +71,7 @@ public class DeflectionSystem implements EntitySystem {
         double overlap;
 
         if (hitA.isPresent()) {
-            nudgeDir = baseNudgeDir;
+            nudgeDir = direction;
             hitEntity = hitA.get();
             checkCorner = cornerB;
             if (nudgeDir.y() != 0) {
@@ -82,7 +80,7 @@ public class DeflectionSystem implements EntitySystem {
                 overlap = hitEntity.bounds().maxX() - bounds.minX();
             }
         } else {
-            nudgeDir = baseNudgeDir.multiply(-1);
+            nudgeDir = direction.multiply(-1);
             hitEntity = hitB.get();
             checkCorner = cornerA;
             if (nudgeDir.y() != 0) {
@@ -97,7 +95,6 @@ public class DeflectionSystem implements EntitySystem {
             return;
         }
 
-        // Check if the space in the nudge direction is actually clear
         Vector checkOrigin = nudgeDir.y() != 0 ? checkCorner.addY(overlap) : checkCorner.addX(overlap);
 
         boolean isFree = engine.navigation().raycastFrom(checkOrigin)
