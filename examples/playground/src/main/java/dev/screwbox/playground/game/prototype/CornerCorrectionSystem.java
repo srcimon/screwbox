@@ -96,7 +96,7 @@ public class CornerCorrectionSystem implements EntitySystem {
                 return;
             }
 
-            boolean isFree = engine.navigation().raycastFrom(isHorizontal
+            boolean canCorrect = engine.navigation().raycastFrom(isHorizontal
                     ? nudge.checkCorner().addY(nudge.overlap())
                     : nudge.checkCorner().addX(nudge.overlap()))
                 .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
@@ -104,7 +104,7 @@ public class CornerCorrectionSystem implements EntitySystem {
                 .casting(nudge.cast())
                 .noHit();
 
-            if (isFree) {
+            if (canCorrect) {
                 double magnitude = config.velocity * engine.loop().delta();
                 entity.moveBy(nudge.direction().multiply(magnitude));
             }
