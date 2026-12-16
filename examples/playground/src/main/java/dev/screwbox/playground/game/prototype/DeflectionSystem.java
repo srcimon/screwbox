@@ -13,8 +13,6 @@ import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.LineDrawOptions;
 import dev.screwbox.core.graphics.options.RectangleDrawOptions;
-import dev.screwbox.core.navigation.Borders;
-import dev.screwbox.core.utils.MathUtil;
 
 import java.util.List;
 
@@ -35,21 +33,18 @@ public class DeflectionSystem implements EntitySystem {
         for (final var physicsEntity : physicsEntities) {
             var physics = physicsEntity.get(PhysicsComponent.class);
             if (!physics.velocity.isZero()) {
-                processMotion(engine, physicsEntity, physics);
+                processHorizontalMotion(engine, physicsEntity, physics);
 
             }
         }
     }
 
 
-    private static void processMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
+    private static void processHorizontalMotion(Engine engine, Entity physicsEntity, PhysicsComponent physics) {
         boolean movingRight = physics.velocity.x() > 0;
         var cast = physics.velocity.multiply(engine.loop().delta());
         var topCorner = movingRight ? physicsEntity.bounds().topRight() : physicsEntity.bounds().origin();
         var bottomCorner = movingRight ? physicsEntity.bounds().bottomRight() : physicsEntity.bounds().bottomLeft();
-
-        //TODO add ignoreingEntitiesNotInBounds for performance
-        //TODO reduce checked borders for performance
 
         var entityOnTop = engine.navigation().raycastFrom(topCorner)
             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
@@ -114,6 +109,9 @@ public class DeflectionSystem implements EntitySystem {
         });
     }
 
+
+    //TODO add ignoreingEntitiesNotInBounds for performance
+    //TODO reduce checked borders for performance
 
     private static void visualizeLine(Engine engine, Line line, Color color) {
         engine.graphics().world().drawLine(line, LineDrawOptions.color(color).strokeWidth(0.25).drawOrder(Order.DEBUG_OVERLAY_LATE.drawOrder()));
