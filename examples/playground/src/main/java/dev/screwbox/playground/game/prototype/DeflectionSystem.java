@@ -24,7 +24,7 @@ public class DeflectionSystem implements EntitySystem {
     private static final Archetype PHYSICS = Archetype.ofSpacial(DeflectionComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
-    static double graceDistance = 25;
+    static double graceDistance = 8;
     static double graceSpeed = 100;
 
     @Override
@@ -45,7 +45,7 @@ public class DeflectionSystem implements EntitySystem {
                     .castingHorizontal(physics.velocity.x() * engine.loop().delta())
                     .selectAnyEntity();
 
-                var entityOnBottom  = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight())
+                var entityOnBottom = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight())
                     .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
                     .ignoringEntities(physicsEntity)
                     .checkingBorders(Borders.VERTICAL)
@@ -54,30 +54,34 @@ public class DeflectionSystem implements EntitySystem {
 
 
                 if (entityOnTop.isPresent() && entityOnBottom.isEmpty()) {
-                    var overlapY = entityOnTop.get().bounds().maxY()-physicsEntity.bounds().minY();
-                    boolean isBlockedOnBottomGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight().addY(overlapY))
-                        .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                        .ignoringEntities(physicsEntity)
-                        .checkingBorders(Borders.VERTICAL)
-                        .castingHorizontal(physics.velocity.x() * engine.loop().delta())
-                        .hasHit();
+                    var overlapY = entityOnTop.get().bounds().maxY() - physicsEntity.bounds().minY();
+                    if (Math.abs(overlapY) <= graceDistance) {
+                        boolean isBlockedOnBottomGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().bottomRight().addY(overlapY))
+                            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                            .ignoringEntities(physicsEntity)
+                            .checkingBorders(Borders.VERTICAL)
+                            .castingHorizontal(physics.velocity.x() * engine.loop().delta())
+                            .hasHit();
 
-                    if (!isBlockedOnBottomGraceDistance) {
-                        physicsEntity.moveBy(Vector.y(graceSpeed * engine.loop().delta() ));
+                        if (!isBlockedOnBottomGraceDistance) {
+                            physicsEntity.moveBy(Vector.y(graceSpeed * engine.loop().delta()));
+                        }
                     }
                 }
                 if (entityOnTop.isEmpty() && entityOnBottom.isPresent()) {
-                    var overlapY = entityOnBottom.get().bounds().minY()-physicsEntity.bounds().maxY();
-
-                    boolean isBlockedOnTopGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().topRight().addY(overlapY))
-                        .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                        .ignoringEntities(physicsEntity)
-                        .checkingBorders(Borders.VERTICAL)
-                        .castingHorizontal(physics.velocity.x() * engine.loop().delta())
-                        .hasHit();
-                    if (!isBlockedOnTopGraceDistance) {
-                        physicsEntity.moveBy(Vector.y(-graceSpeed * engine.loop().delta() ));
+                    var overlapY = entityOnBottom.get().bounds().minY() - physicsEntity.bounds().maxY();
+                    if (Math.abs(overlapY) <= graceDistance) {
+                        boolean isBlockedOnTopGraceDistance = engine.navigation().raycastFrom(physicsEntity.bounds().topRight().addY(overlapY))
+                            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                            .ignoringEntities(physicsEntity)
+                            .checkingBorders(Borders.VERTICAL)
+                            .castingHorizontal(physics.velocity.x() * engine.loop().delta())
+                            .hasHit();
+                        if (!isBlockedOnTopGraceDistance) {
+                            physicsEntity.moveBy(Vector.y(-graceSpeed * engine.loop().delta()));
+                        }
                     }
+
                 }
             }
 
