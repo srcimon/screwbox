@@ -60,17 +60,13 @@ public class DeflectionSystem implements EntitySystem {
             .casting(cast)
             .selectAnyEntity();
 
-        if ((hitA.isPresent() && hitB.isPresent()) || (hitA.isEmpty() && hitB.isEmpty())) {
-            return;
-        }
-
         // Determine which corner is hit and the corresponding nudge direction
         Vector nudgeDir;
         Entity hitEntity;
         Vector checkCorner;
         double overlap;
 
-        if (hitA.isPresent()) {
+        if (hitA.isPresent() && hitB.isEmpty()) {
             nudgeDir = isHorizontal ? Vector.y(1) : Vector.x(1);
             hitEntity = hitA.get();
             checkCorner = cornerB;
@@ -79,7 +75,7 @@ public class DeflectionSystem implements EntitySystem {
             } else {
                 overlap = hitEntity.bounds().maxX() - bounds.minX();
             }
-        } else {
+        } else if(hitB.isPresent() && hitA.isEmpty()) {
             nudgeDir = isHorizontal ? Vector.y(-1) : Vector.x(-1);
             hitEntity = hitB.get();
             checkCorner = cornerA;
@@ -88,6 +84,8 @@ public class DeflectionSystem implements EntitySystem {
             } else {
                 overlap = hitEntity.bounds().minX() - bounds.maxX();
             }
+        } else {
+            return;
         }
 
         final var deflection = entity.get(DeflectionComponent.class);
