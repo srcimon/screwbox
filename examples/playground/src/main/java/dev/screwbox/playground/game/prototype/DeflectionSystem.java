@@ -48,7 +48,6 @@ public class DeflectionSystem implements EntitySystem {
     ) {
         final var physics = entity.get(PhysicsComponent.class);
         final var cast = physics.velocity.multiply(engine.loop().delta());
-        final var deflection = entity.get(DeflectionComponent.class);
         final var bounds = entity.bounds();
 
         var hitA = engine.navigation().raycastFrom(cornerA)
@@ -93,8 +92,8 @@ public class DeflectionSystem implements EntitySystem {
             }
         }
 
-        boolean isMovingIntoWall = physics.velocity.dotProduct(nudgeDir) < 0;
-        if (isMovingIntoWall || Math.abs(overlap) > deflection.graceDistance) {
+        final var deflection = entity.get(DeflectionComponent.class);
+        if (Math.abs(overlap) > deflection.graceDistance) {
             return;
         }
 
