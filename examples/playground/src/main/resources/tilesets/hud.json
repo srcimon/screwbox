@@ -14,6 +14,18 @@
          "type":"health"
         }, 
         {
+         "id":1,
+         "type":"reload"
+        }, 
+        {
+         "id":2,
+         "type":"empty"
+        }, 
+        {
+         "id":3,
+         "type":"filler"
+        }, 
+        {
          "animation":[
                 {
                  "duration":100,
@@ -55,48 +67,44 @@
          "type":"healthbar"
         }, 
         {
-         "id":24,
-         "type":"reload"
-        }, 
-        {
          "animation":[
                 {
                  "duration":100,
-                 "tileid":36
+                 "tileid":24
                 }, 
                 {
                  "duration":100,
-                 "tileid":37
+                 "tileid":25
                 }, 
                 {
                  "duration":100,
-                 "tileid":38
+                 "tileid":26
                 }, 
                 {
                  "duration":100,
-                 "tileid":39
+                 "tileid":27
                 }, 
                 {
                  "duration":100,
-                 "tileid":40
+                 "tileid":28
                 }, 
                 {
                  "duration":100,
-                 "tileid":41
+                 "tileid":29
                 }, 
                 {
                  "duration":100,
-                 "tileid":42
+                 "tileid":30
                 }, 
                 {
                  "duration":100,
-                 "tileid":43
+                 "tileid":31
                 }, 
                 {
                  "duration":100,
-                 "tileid":44
+                 "tileid":32
                 }],
-         "id":36,
+         "id":24,
          "type":"reloadbar"
         }],
  "tilewidth":16,
