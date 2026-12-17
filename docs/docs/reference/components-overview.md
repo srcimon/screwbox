@@ -28,25 +28,25 @@ Otherwise this is the recommended way to go.
 
 To utilize these components, first call `environment.enableAi()`.
 
-| Component                 | Description                                                                       |
-|---------------------------|--------------------------------------------------------------------------------------|
-| `PatrolMovementComponent` | Applies a patrolling movement pattern.                                            |
-| `TargetMovementComponent` | Moves the entity towards the specified position or entity. Does not avoid obstacles. |
-| `PathMovementComponent`   | Moves an entity along a `Path`.                                                   |
-| `TargetLockComponent`     | Rotates the sprites of the `RenderComponent` towards the specified target entity. |
-| `ObjectivePathingComponent`     | Creates dynamic rule based bot movement by constantly reevaluating objectives to determin the next best target} |
-| `BoidComponent`           | Adds boid (bird-oid object) like behaviour to a physics entity.                   |
-| `BoidObstacleComponent`   | Boids will avoid the bounds of an entity containing this component.               |
+| Component                   | Description                                                                                                     |
+|-----------------------------|-----------------------------------------------------------------------------------------------------------------|
+| `PatrolMovementComponent`   | Applies a patrolling movement pattern.                                                                          |
+| `TargetMovementComponent`   | Moves the entity towards the specified position or entity. Does not avoid obstacles.                            |
+| `PathMovementComponent`     | Moves an entity along a `Path`.                                                                                 |
+| `TargetLockComponent`       | Rotates the sprites of the `RenderComponent` towards the specified target entity.                               |
+| `ObjectivePathingComponent` | Creates dynamic rule based bot movement by constantly reevaluating objectives to determin the next best target} |
+| `BoidComponent`             | Adds boid (bird-oid object) like behaviour to a physics entity.                                                 |
+| `BoidObstacleComponent`     | Boids will avoid the bounds of an entity containing this component.                                             |
 
 ## Control components
 
 To utilize these components, first call `environment.enableControls()`.
 
-| Component                     | Description                                      |
-|-------------------------------|--------------------------------------------------|
-| `MovementControlComponent`   | let the entity move on key press |
-| `JumpControlComponent`        | let the entity do a jump on key press           |
-| `SuspendJumpControlComponent` | enforce ground contact for jumping              |
+| Component                     | Description                           |
+|-------------------------------|---------------------------------------|
+| `MovementControlComponent`    | let the entity move on key press      |
+| `JumpControlComponent`        | let the entity do a jump on key press |
+| `SuspendJumpControlComponent` | enforce ground contact for jumping    |
 
 ## Tweening components
 
@@ -107,7 +107,7 @@ To utilize these components, first call `environment.enablePhysics()`.
 | `TailwindForceComponent`    | Receive acceleration by other nearby entities that contain `TailwindComponent`            |
 | `MagnetComponent`           | Attracts or repels physic entities.                                                       |
 | `ChaoticMovementComponent`  | Adds a random chaotic movement to physics entities.                                       |
-| `CornerSlideComponent`  | Lets physics entities slide around corners rather than make them stuck.                                       |
+| `CornerSlideComponent`      | Lets physics entities slide around corners rather than make them stuck.                   |
 
 ## Soft physics components
 
@@ -135,11 +135,11 @@ Get a more inside from the [ropes guide](../guides/soft-physics).
 
 To utilize these components, first call `environment.enableNavigation()`.
 
-| Component                   | Description                                                   |
-|-----------------------------|---------------------------------------------------------------|
-| `NavigationRegionComponent` | Singleton component that indexes the region for pathfinding   |
-| `ObstacleComponent`         | Marks entity as obstacle that will be avoided in pathfinding  |
-| `AvoidanceComponent`         | Marks entity as area that should be avoided in pathfinding |
+| Component                   | Description                                                  |
+|-----------------------------|--------------------------------------------------------------|
+| `NavigationRegionComponent` | Singleton component that indexes the region for pathfinding  |
+| `ObstacleComponent`         | Marks entity as obstacle that will be avoided in pathfinding |
+| `AvoidanceComponent`        | Marks entity as area that should be avoided in pathfinding   |
 
 ## Fluid Components
 
