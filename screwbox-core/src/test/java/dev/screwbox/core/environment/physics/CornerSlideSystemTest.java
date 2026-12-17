@@ -108,6 +108,20 @@ class CornerSlideSystemTest {
     }
 
     @Test
+    void update_movingDownIntoLeftUpperEdgeOfWall_getsPushedOut(DefaultEnvironment environment) {
+        Entity player = new Entity()
+            .bounds($$(-10, -16, 16, 16))
+            .add(new PhysicsComponent(Vector.y(10)))
+            .add(new CornerSlideComponent());
+
+        environment.addEntity(player);
+
+        environment.update();
+
+        assertThat(player.position()).isEqualTo($(-7, -8));
+    }
+
+    @Test
     void update_movingDiagonallyIntoEdge_noPositionChange(DefaultEnvironment environment) {
         Entity player = new Entity()
             .bounds($$(62, -16, 16, 16))
