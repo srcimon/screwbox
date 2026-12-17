@@ -37,13 +37,13 @@ public class HudSystem implements EntitySystem {
             var viewportId = human.get(HumanComponent.class).viewportId;
             var reloadProgress = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
             engine.graphics().viewport(viewportId).ifPresent(viewport -> {
-                Offset healthBarOrigin = viewport.canvas().bounds().bottomLeft().add(0, -64);
-                viewport.canvas().drawSprite(BARS_LEFT, healthBarOrigin, SpriteDrawOptions.scaled(4));
-                viewport.canvas().drawSprite(BARS_CENTER, healthBarOrigin.add(64, 0), SpriteDrawOptions.scaled(4));
-                viewport.canvas().drawSprite(BARS_RIGHT, healthBarOrigin.add(128, 0), SpriteDrawOptions.scaled(4));
+                Offset healthBarOrigin = viewport.canvas().bounds().bottomLeft().add(0, -48);
+                viewport.canvas().drawSprite(BARS_LEFT, healthBarOrigin, SpriteDrawOptions.scaled(3));
+                viewport.canvas().drawSprite(BARS_CENTER, healthBarOrigin.add(48, 0), SpriteDrawOptions.scaled(3));
+                viewport.canvas().drawSprite(BARS_RIGHT, healthBarOrigin.add(96, 0), SpriteDrawOptions.scaled(3));
                 Percent health = human.get(HealthComponent.class).health;
-                viewport.canvas().drawLine(healthBarOrigin.add(16, 16), healthBarOrigin.add(Math.max(25, health.rangeValue(24, 180)), 16), health.value() < 0.25 ? HEALTH_LOW : HEALTH, TextureLineDrawOptions.scaled(4));
-                viewport.canvas().drawLine(healthBarOrigin.add(16, 52), healthBarOrigin.add(reloadProgress.rangeValue(24, 160), 52), reloadProgress.isMax() ? RELOAD_READY : RELOAD, TextureLineDrawOptions.scaled(4));
+                viewport.canvas().drawLine(healthBarOrigin.add(12, 12), healthBarOrigin.add(health.rangeValue(13, 135), 12), health.value() < 0.25 ? HEALTH_LOW : HEALTH, TextureLineDrawOptions.scaled(3));
+                viewport.canvas().drawLine(healthBarOrigin.add(12, 39), healthBarOrigin.add(reloadProgress.rangeValue(24, 120), 39), reloadProgress.isMax() ? RELOAD_READY : RELOAD, TextureLineDrawOptions.scaled(3));
             });
         }
     }

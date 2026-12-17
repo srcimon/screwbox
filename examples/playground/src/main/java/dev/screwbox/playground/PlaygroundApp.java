@@ -18,7 +18,7 @@ public class PlaygroundApp {
 
     public static void main(String[] args) {
         Engine screwBox = ScrewBox.createEngine("Playground");
-
+screwBox.graphics().configuration().toggleFullscreen();
         GameConfig gameConfig = new GameConfig(List.of(
             new GameConfig.TeamConfig("Blue Team", Color.BLUE, List.of(
                 new GameConfig.PlayerConfig(0, false, "Player"),
@@ -27,7 +27,7 @@ public class PlaygroundApp {
                 new GameConfig.PlayerConfig(null, true, "Lisa")
             )),
             new GameConfig.TeamConfig("Red Team", Color.RED, List.of(
-                new GameConfig.PlayerConfig(null, false, "Gwendel"),
+                new GameConfig.PlayerConfig(1, false, "Gwendel"),
                 new GameConfig.PlayerConfig(null, false, "Jonas"),
                 new GameConfig.PlayerConfig(null, true, "Ramone"),
                 new GameConfig.PlayerConfig(null, true, "Laurel")
