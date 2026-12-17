@@ -4,8 +4,6 @@ import dev.screwbox.core.environment.Component;
 
 import java.io.Serial;
 
-//TODO document and changelog
-
 /**
  * Lets {@link PhysicsComponent physics entities} slip around corners rather than make them stuck.
  *

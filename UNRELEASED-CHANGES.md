@@ -1,7 +1,7 @@
 ### 🚀 Features & improvements
 
 - Stroke width of rectangles scales with zoom
-- `CornerSlipComponent` lets physics entities slip around corners rather than making them stuck (#979)
+- `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
 
 ### 🪛 Bug Fixes
 

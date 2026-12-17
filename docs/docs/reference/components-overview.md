@@ -107,6 +107,7 @@ To utilize these components, first call `environment.enablePhysics()`.
 | `TailwindForceComponent`    | Receive acceleration by other nearby entities that contain `TailwindComponent`            |
 | `MagnetComponent`           | Attracts or repels physic entities.                                                       |
 | `ChaoticMovementComponent`  | Adds a random chaotic movement to physics entities.                                       |
+| `CornerSlideComponent`  | Lets physics entities slide around corners rather than make them stuck.                                       |
 
 ## Soft physics components
 
