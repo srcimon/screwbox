@@ -11,6 +11,9 @@ import dev.screwbox.core.environment.physics.CornerSlideComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.CameraLeadComponent;
 import dev.screwbox.core.environment.rendering.CameraTargetComponent;
+import dev.screwbox.core.utils.Validate;
+import dev.screwbox.playground.game.controls.PlayerOneControlSet;
+import dev.screwbox.playground.game.controls.PlayerTwoControlSet;
 import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
@@ -29,7 +32,13 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new AttackComponent())
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new HumanComponent(playerConfig.humanPlayerId()))
-            .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
+            .add(new MovementControlComponent(), m -> {
+                m.maxSpeed = 70;
+                m.upAlias = playerConfig.humanPlayerId() == 0 ? PlayerOneControlSet.UP : PlayerTwoControlSet.UP;
+                m.downAlias = playerConfig.humanPlayerId() == 0 ? PlayerOneControlSet.DOWN : PlayerTwoControlSet.DOWN;
+                m.leftAlias = playerConfig.humanPlayerId() == 0 ? PlayerOneControlSet.LEFT : PlayerTwoControlSet.LEFT;
+                m.rightAlias = playerConfig.humanPlayerId() == 0 ? PlayerOneControlSet.RIGHT : PlayerTwoControlSet.RIGHT;
+            })
             .add(new CameraLeadComponent(), config -> {
                 config.xModifier = 0.5;
                 config.yModifier = 0.5;

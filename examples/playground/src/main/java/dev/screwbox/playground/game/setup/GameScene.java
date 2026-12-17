@@ -5,6 +5,7 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
+import dev.screwbox.core.graphics.SplitScreenOptions;
 import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
@@ -53,6 +54,12 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
             .opacity(Percent.of(0.85))
             .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(smokeOrder)));
+
+        if (gameConfig.humanPlayerCount() > 1) {
+            engine.graphics().enableSplitScreenMode(SplitScreenOptions.viewports(gameConfig.humanPlayerIds().size()).verticalLayout());
+        } else {
+            engine.graphics().disableSplitScreenMode();
+        }
     }
 
     @Override

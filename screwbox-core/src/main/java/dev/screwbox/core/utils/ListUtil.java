@@ -1,8 +1,10 @@
 package dev.screwbox.core.utils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 
@@ -101,5 +103,10 @@ public class ListUtil {
             intArray[i] = integers.get(i);
         }
         return intArray;
+    }
+
+    //TODO new feature
+    public static <T> List<T> emptyWHenNull(List<T> list) {
+        return Objects.isNull(list) ? Collections.emptyList() : list;
     }
 }
