@@ -27,7 +27,8 @@ public class PathMovementSystem implements EntitySystem {
                     targetEntity -> engine.async().runExclusive(movement, () -> movement.path = engine.navigation().findPath(mover.position(), targetEntity.position()).orElse(null)));
             }
 
-            if (nonNull(movement.path)) {
+            final Polygon path = movement.path;
+            if (nonNull(path)) {
                 movement.path = updateMover(mover, movement.path, movement.acceleration, movement.speed);
             }
         }

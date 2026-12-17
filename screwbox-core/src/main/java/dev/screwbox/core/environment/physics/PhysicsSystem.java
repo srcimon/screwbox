@@ -23,6 +23,7 @@ public class PhysicsSystem implements EntitySystem {
     public void update(final Engine engine) {
         final double delta = engine.loop().delta();
         final var colliders = engine.environment().fetchAll(COLLIDERS);
+
         for (final Entity entity : engine.environment().fetchAll(PHYSICS)) {
             final var physicsBody = entity.get(PhysicsComponent.class);
             physicsBody.velocity = physicsBody.velocity.limit(physicsBody.maxVelocity);

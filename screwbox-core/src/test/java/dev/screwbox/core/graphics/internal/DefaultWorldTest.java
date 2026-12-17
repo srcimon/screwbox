@@ -54,7 +54,7 @@ class DefaultWorldTest {
         when(camera.zoom()).thenReturn(1.4);
         world.drawRectangle($$(10, 30, 30, 90), options);
 
-        verify(canvas).drawRectangle(new ScreenBounds(-42, -84, 42, 126), options);
+        verify(canvas).drawRectangle(new ScreenBounds(-42, -84, 42, 126), options.strokeWidth(1.4));
     }
 
     @Test

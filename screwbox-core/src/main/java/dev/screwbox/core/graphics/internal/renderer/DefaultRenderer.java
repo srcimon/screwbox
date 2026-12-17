@@ -183,7 +183,7 @@ public class DefaultRenderer implements Renderer {
             graphics.setPaint(oldPaint);
         } else {
             final var oldStroke = graphics.getStroke();
-            graphics.setStroke(new BasicStroke(options.strokeWidth()));
+            graphics.setStroke(new BasicStroke((int)options.strokeWidth()));
             if (options.isCurved()) {
                 graphics.drawRoundRect(offset.x(), offset.y(), size.width(), size.height(), options.curveRadius(), options.curveRadius());
             } else {
