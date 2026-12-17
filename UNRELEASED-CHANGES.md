@@ -1,6 +1,7 @@
 ### 🚀 Features & improvements
 
 - Stroke width of rectangles scales with zoom
+- `CornerSlipComponent` lets physics entities slip around corners rather than making them stuck (#979)
 
 ### 🪛 Bug Fixes
 
@@ -12,4 +13,4 @@
 
 ### 📦 Dependency updates
 
-- ...
+- Bump maven-surefire-plugin to 3.7.0

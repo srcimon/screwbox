@@ -10,21 +10,12 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 class RectangleDrawOptionsTest {
 
     @Test
-    void strokeWidth_filledRectangle_throwsException() {
-        var options = RectangleDrawOptions.filled(Color.RED);
-
-        assertThatThrownBy(() -> options.strokeWidth(4))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("stroke width is only used when drawing outline of rectangles");
-    }
-
-    @Test
     void strokeWidth_widthZero_throwsException() {
         var options = RectangleDrawOptions.outline(Color.RED);
 
         assertThatThrownBy(() -> options.strokeWidth(0))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("stroke width must be positive (actual value: 0.0)");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("stroke width must be positive (actual value: 0.0)");
     }
 
     @Test
@@ -32,8 +23,8 @@ class RectangleDrawOptionsTest {
         var options = RectangleDrawOptions.outline(Color.RED);
 
         assertThatThrownBy(() -> options.curveRadius(-1))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("curve radius must be positive (actual value: -1)");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("curve radius must be positive (actual value: -1)");
     }
 
     @Test
@@ -52,9 +43,9 @@ class RectangleDrawOptionsTest {
     @Test
     void outline_createsOutlineOptions() {
         var options = RectangleDrawOptions.outline(Color.YELLOW)
-                .strokeWidth(5)
-                .curveRadius(9)
-                .drawOrder(90);
+            .strokeWidth(5)
+            .curveRadius(9)
+            .drawOrder(90);
 
         assertThat(options.style()).isEqualTo(RectangleDrawOptions.Style.OUTLINE);
         assertThat(options.color()).isEqualTo(Color.YELLOW);

@@ -5,6 +5,12 @@ import dev.screwbox.core.environment.Component;
 import java.io.Serial;
 
 //TODO document and changelog
+
+/**
+ * Lets {@link PhysicsComponent physics entities} slip around corners rather than make them stuck.
+ *
+ * @since 3.44.0
+ */
 public class CornerSlideComponent implements Component {
 
     @Serial
