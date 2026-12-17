@@ -102,12 +102,18 @@ public class CornerSlideSystem implements EntitySystem {
 
             if (hitA.isPresent() && hitB.isEmpty()) {
                 final var direction = isHorizontal ? Vector.y(1) : Vector.x(1);
+                if (velocity.dotProduct(direction) < 0) {
+                    return Optional.empty();
+                }
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
                 return Optional.of(new Slide(axisMotion, direction, cornerB, overlap, isHorizontal));
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var direction = isHorizontal ? Vector.y(-1) : Vector.x(-1);
+                if (velocity.dotProduct(direction) < 0) {
+                    return Optional.empty();
+                }
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
                 return Optional.of(new Slide(axisMotion, direction, cornerA, overlap, isHorizontal));
