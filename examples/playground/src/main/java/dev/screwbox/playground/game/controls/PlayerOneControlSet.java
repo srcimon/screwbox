@@ -16,4 +16,6 @@ public enum PlayerOneControlSet {
 
     @DefaultKey(Key.S)
     DOWN,
+
+    ATTACK,
 }

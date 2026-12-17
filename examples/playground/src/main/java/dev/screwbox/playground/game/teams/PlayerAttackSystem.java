@@ -10,7 +10,7 @@ import dev.screwbox.playground.game.teams.ai.AttackComponent;
 
 public class PlayerAttackSystem implements EntitySystem {
 
-    private static final Archetype ATTACKERS = Archetype.ofSpacial(HumanComponent.class);
+    private static final Archetype ATTACKERS = Archetype.ofSpacial(HumanAttackComponent.class);
 
 
     @Override
@@ -18,7 +18,7 @@ public class PlayerAttackSystem implements EntitySystem {
         for (final var attacker : engine.environment().fetchAll(ATTACKERS)) {
             var config = attacker.get(AttackComponent.class);
             var memberConfig = attacker.get(PlayerComponent.class);
-            if (engine.mouse().isDownLeft()) {
+            if (engine.mouse().isDownLeft()) {//TODO use virtual key
                 if (config.scheduler.isTick(engine.loop().time())) {
                     Vector velocity = engine.mouse().position().subtract(attacker.position()).length(120);
                     Vector position = attacker.position();

@@ -16,4 +16,6 @@ public enum PlayerTwoControlSet {
 
     @DefaultKey(Key.ARROW_DOWN)
     DOWN,
+
+    ATTACK,
 }
