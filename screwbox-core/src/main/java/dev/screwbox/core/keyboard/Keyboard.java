@@ -126,6 +126,13 @@ public interface Keyboard {
      */
     Vector arrowKeysMovement(double length);
 
+    //TODO new feature
+    Vector fourKeyMovement(Enum<?> leftAlias, Enum<?> rightAlias, Enum<?> upAlias, Enum<?> downAlias, double length);
+
+    //TODO new feature
+    Vector fourKeyMovement(Key left, Key right, Key up, Key down, double length);
+
+
     /**
      * Returns {@code true} any {@link Key} was typed right now.
      */

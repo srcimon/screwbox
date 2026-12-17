@@ -12,32 +12,19 @@ public class HumanAttackSystem implements EntitySystem {
 
     private static final Archetype ATTACKERS = Archetype.ofSpacial(AttackComponent.class, HumanAttackComponent.class);
 
-
     @Override
     public void update(Engine engine) {
         for (final var attacker : engine.environment().fetchAll(ATTACKERS)) {
             var config = attacker.get(AttackComponent.class);
             var memberConfig = attacker.get(PlayerComponent.class);
-            Vector velocity = Vector.zero();
 
             var controls = attacker.get(HumanAttackComponent.class);
-            if (engine.mouse().isDownLeft()) {//TODO put to another component
-                velocity = velocity.add(engine.mouse().position().subtract(attacker.position()));
-            }
-            if (engine.keyboard().isDown(controls.leftAlias)) {
-                velocity = velocity.addX(-1);
-            }
-            if (engine.keyboard().isDown(controls.rightAlias)) {
-                velocity = velocity.addX(1);
-            }
-            if (engine.keyboard().isDown(controls.upAlias)) {
-                velocity = velocity.addY(-1);
-            }
-            if (engine.keyboard().isDown(controls.downAlias)) {
-                velocity = velocity.addY(1);
+            Vector velocity = engine.keyboard().fourKeyMovement(controls.leftAlias, controls.rightAlias, controls.upAlias, controls.downAlias, 120);
+            if (engine.mouse().isDownLeft()) {
+                velocity = engine.mouse().position().subtract(attacker.position()).length(120);
             }
             if (!velocity.isZero() && config.scheduler.isTick(engine.loop().time())) {
-                GameFunctions.triggerShot(engine, memberConfig.teamId, velocity.length(120), attacker.position(), attacker.get(RenderComponent.class).options.drawOrder());
+                GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, attacker.position(), attacker.get(RenderComponent.class).options.drawOrder());
             }
         }
     }
