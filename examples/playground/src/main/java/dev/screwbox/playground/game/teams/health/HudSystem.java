@@ -37,7 +37,7 @@ public class HudSystem implements EntitySystem {
             var viewportId = human.get(HumanComponent.class).viewportId;
             var reloadProgress = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
             engine.graphics().viewport(viewportId).ifPresent(viewport -> {
-                Offset healthBarOrigin = viewport.canvas().bounds().bottomLeft().add(0, -48);
+                Offset healthBarOrigin = viewport.canvas().bounds().bottomLeft().add(0, -50);
                 viewport.canvas().drawSprite(BARS_LEFT, healthBarOrigin, SpriteDrawOptions.scaled(3));
                 viewport.canvas().drawSprite(BARS_CENTER, healthBarOrigin.add(48, 0), SpriteDrawOptions.scaled(3));
                 viewport.canvas().drawSprite(BARS_RIGHT, healthBarOrigin.add(96, 0), SpriteDrawOptions.scaled(3));
