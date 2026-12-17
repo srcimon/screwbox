@@ -15,7 +15,7 @@ import java.util.function.Predicate;
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 import static java.util.Objects.nonNull;
 
-//TODO move to controls package?
+//TODO document
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerSlideSystem implements EntitySystem {
 
@@ -35,7 +35,6 @@ public class CornerSlideSystem implements EntitySystem {
         final var physicsEntities = engine.environment().fetchAll(PHYSICS);
         for (final var entity : physicsEntities) {
             final var physics = entity.get(PhysicsComponent.class);
-
             for (final var check : CHECKS) {
                 if (check.activation.test(physics.velocity)) {
                     check.checkAndApplySlide(engine, entity);
@@ -44,8 +43,25 @@ public class CornerSlideSystem implements EntitySystem {
         }
     }
 
-    private record Slide(Vector axisMotion, Vector direction, Vector checkCorner, double overlap) {
+    private record Slide(Vector motion, Vector direction, Vector checkCorner, double overlap, boolean isHorizontal) {
 
+        public void apply(Engine engine, Entity entity) {
+            final var config = entity.get(CornerSlideComponent.class);
+            if (Math.abs(overlap) <= config.graceDistance) {
+                final boolean spaceForSlideIsFree = engine.navigation().raycastFrom(isHorizontal
+                        ? checkCorner.addY(overlap)
+                        : checkCorner.addX(overlap))
+                    .checkingFor(COLLIDERS)
+                    .ignoringEntities(entity)
+                    .casting(motion)
+                    .noHit();
+
+                if (spaceForSlideIsFree) {
+                    final double magnitude = config.velocity * engine.loop().delta();
+                    entity.moveBy(direction.multiply(magnitude));
+                }
+            }
+        }
     }
 
     record CornerCheck(Predicate<Vector> activation,
@@ -61,21 +77,7 @@ public class CornerSlideSystem implements EntitySystem {
 
             final var slide = checkForSlide(engine, entity, currentCorner, currentCheckCorner);
             if (nonNull(slide)) {
-                final var config = entity.get(CornerSlideComponent.class);
-                if (Math.abs(slide.overlap()) <= config.graceDistance) {
-                    final boolean isSpaceForCorrection = engine.navigation().raycastFrom(isHorizontal
-                            ? slide.checkCorner().addY(slide.overlap())
-                            : slide.checkCorner().addX(slide.overlap()))
-                        .checkingFor(COLLIDERS)
-                        .ignoringEntities(entity)
-                        .casting(slide.axisMotion())
-                        .noHit();
-
-                    if (isSpaceForCorrection) {
-                        final double magnitude = config.velocity * engine.loop().delta();
-                        entity.moveBy(slide.direction().multiply(magnitude));
-                    }
-                }
+                slide.apply(engine, entity);
             }
         }
 
@@ -105,13 +107,13 @@ public class CornerSlideSystem implements EntitySystem {
                 final var direction = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Slide(axisMotion, direction, cornerB, overlap);
+                return new Slide(axisMotion, direction, cornerB, overlap, isHorizontal);
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var direction = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Slide(axisMotion, direction, cornerA, overlap);
+                return new Slide(axisMotion, direction, cornerA, overlap, isHorizontal);
             }
             return null;
         }
