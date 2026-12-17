@@ -8,7 +8,7 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.playground.game.GameFunctions;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 
-public class PlayerAttackSystem implements EntitySystem {
+public class HumanAttackSystem implements EntitySystem {
 
     private static final Archetype ATTACKERS = Archetype.ofSpacial(HumanAttackComponent.class);
 
