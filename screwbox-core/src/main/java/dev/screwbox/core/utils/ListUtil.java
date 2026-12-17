@@ -105,8 +105,12 @@ public class ListUtil {
         return intArray;
     }
 
-    //TODO new feature
-    public static <T> List<T> emptyWHenNull(List<T> list) {
+    /**
+     * Returns an empty list when null or the input list when non null.
+     *
+     * @since 3.44.0
+     */
+    public static <T> List<T> emptyWhenNull(final List<T> list) {
         return Objects.isNull(list) ? Collections.emptyList() : list;
     }
 }

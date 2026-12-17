@@ -10,7 +10,7 @@
 
 ### 🧽 Cleanup & refactoring
 
-- ...
+- Added `ListUtil.emptyWhenNull(List)`
 
 ### 📦 Dependency updates
 

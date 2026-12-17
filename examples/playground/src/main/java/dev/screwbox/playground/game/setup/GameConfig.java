@@ -2,7 +2,6 @@ package dev.screwbox.playground.game.setup;
 
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.assets.Asset;
-import dev.screwbox.core.environment.ai.Objective;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.utils.ListUtil;
 import dev.screwbox.core.utils.Validate;
@@ -22,7 +21,7 @@ public record GameConfig(List<TeamConfig> teams, Duration respawnTime, Asset<Map
 
     public List<Integer> humanPlayerIds() {
 
-        return ListUtil.emptyWHenNull(teams).stream()
+        return ListUtil.emptyWhenNull(teams).stream()
             .flatMap(team -> team.players().stream())
             .map(PlayerConfig::humanPlayerId)
             .filter(Objects::nonNull)
