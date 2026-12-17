@@ -7,6 +7,7 @@ import dev.screwbox.core.environment.importing.AdvancedBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
 import dev.screwbox.core.environment.light.OccluderComponent;
 import dev.screwbox.core.environment.navigation.AvoidanceComponent;
+import dev.screwbox.core.environment.physics.CornerSlideComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.CameraLeadComponent;
 import dev.screwbox.core.environment.rendering.CameraTargetComponent;
@@ -14,7 +15,6 @@ import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
-import dev.screwbox.core.environment.physics.CornerSlideComponent;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
 
@@ -25,12 +25,12 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new AvoidanceComponent())
             .add(new OccluderComponent(false))
             .add(new HealthComponent())
-            .add(new CornerSlideComponent())
+            .add(new CornerSlideComponent(), config -> config.graceDistance = 16)
             .add(new AttackComponent())
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new HumanComponent(playerConfig.humanPlayerId()))
             .add(new MovementControlComponent(), m -> m.maxSpeed = 70)
-            .add(new CameraLeadComponent(), config-> {
+            .add(new CameraLeadComponent(), config -> {
                 config.xModifier = 0.5;
                 config.yModifier = 0.5;
             })
