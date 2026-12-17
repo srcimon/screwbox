@@ -17,5 +17,15 @@ public enum PlayerTwoControlSet {
     @DefaultKey(Key.ARROW_DOWN)
     DOWN,
 
-    ATTACK,
+    @DefaultKey(Key.NUMPAD_4)
+    ATTACK_LEFT,
+
+    @DefaultKey(Key.NUMPAD_6)
+    ATTACK_RIGHT,
+
+    @DefaultKey(Key.NUMPAD_8)
+    ATTACK_UP,
+
+    @DefaultKey(Key.NUMPAD_5)
+    ATTACK_DOWN
 }

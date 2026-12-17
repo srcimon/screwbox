@@ -4,5 +4,8 @@ import dev.screwbox.core.environment.Component;
 
 public class HumanAttackComponent implements Component {
 
-    public Enum<?> attackAlias;
+    public Enum<?> rightAlias;
+    public Enum<?> leftAlias;
+    public Enum<?> upAlias;
+    public Enum<?> downAlias;
 }

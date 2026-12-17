@@ -32,7 +32,12 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new HealthComponent())
             .add(new CornerSlideComponent(), config -> config.graceDistance = 16)
             .add(new AttackComponent())
-            .add(new HumanAttackComponent(), config -> config.attackAlias = isPlayerOne ? PlayerOneControlSet.ATTACK : PlayerTwoControlSet.ATTACK)
+            .add(new HumanAttackComponent(), config -> {
+                config.upAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_UP : PlayerTwoControlSet.ATTACK_UP;
+                config.downAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_DOWN : PlayerTwoControlSet.ATTACK_DOWN;
+                config.leftAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_LEFT : PlayerTwoControlSet.ATTACK_RIGHT;
+                config.rightAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_RIGHT : PlayerTwoControlSet.ATTACK_RIGHT;
+            })
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new HumanComponent(playerConfig.humanPlayerId()))
             .add(new MovementControlComponent(), m -> {

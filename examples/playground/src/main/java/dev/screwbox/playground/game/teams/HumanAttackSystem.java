@@ -8,9 +8,11 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.playground.game.GameFunctions;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 
+import static java.util.Objects.nonNull;
+
 public class HumanAttackSystem implements EntitySystem {
 
-    private static final Archetype ATTACKERS = Archetype.ofSpacial(HumanAttackComponent.class);
+    private static final Archetype ATTACKERS = Archetype.ofSpacial(AttackComponent.class, HumanAttackComponent.class);
 
 
     @Override
@@ -18,13 +20,28 @@ public class HumanAttackSystem implements EntitySystem {
         for (final var attacker : engine.environment().fetchAll(ATTACKERS)) {
             var config = attacker.get(AttackComponent.class);
             var memberConfig = attacker.get(PlayerComponent.class);
-            if (engine.mouse().isDownLeft()) {//TODO use virtual key
-                if (config.scheduler.isTick(engine.loop().time())) {
-                    Vector velocity = engine.mouse().position().subtract(attacker.position()).length(120);
-                    Vector position = attacker.position();
-                    GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, position, attacker.get(RenderComponent.class).options.drawOrder());
-                }
+            Vector velocity = Vector.zero();
+
+            var controls = attacker.get(HumanAttackComponent.class);
+            if (engine.mouse().isDownLeft()) {//TODO put to another component
+                velocity = velocity.add(engine.mouse().position().subtract(attacker.position()).length(120));
+            }
+            if(engine.keyboard().isDown(controls.leftAlias)) {
+                velocity = velocity.addX(-120);
+            }
+            if(engine.keyboard().isDown(controls.rightAlias)) {
+                velocity = velocity.addX(120);
+            }
+            if(engine.keyboard().isDown(controls.upAlias)) {
+                velocity = velocity.addY(-120);
+            }
+            if(engine.keyboard().isDown(controls.downAlias)) {
+                velocity = velocity.addY(120);
+            }
+            if (!velocity.isZero() && config.scheduler.isTick(engine.loop().time())) {
+                GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, attacker.position(), attacker.get(RenderComponent.class).options.drawOrder());
             }
         }
     }
-}
+    }
+
