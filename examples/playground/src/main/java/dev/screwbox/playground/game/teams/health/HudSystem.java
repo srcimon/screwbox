@@ -34,6 +34,8 @@ public class HudSystem implements EntitySystem {
 //    private static final Asset<Sprite> BARS_RIGHT = asset(() -> TILESET.get().findByName("bars-right"));
     private static final Asset<Sprite> HEALTH = asset(() -> TILESET.get().findByName("health"));
     private static final Asset<Sprite> HEALTHBAR = asset(() -> TILESET.get().findByName("healthbar"));
+    private static final Asset<Sprite> RELOAD = asset(() -> TILESET.get().findByName("reload"));
+    private static final Asset<Sprite> RELOADBAR = asset(() -> TILESET.get().findByName("reloadbar"));
 //    private static final Asset<Sprite> HEALTH_LOW = asset(() -> TILESET.get().findByName("health-low"));
 //    private static final Asset<Sprite> RELOAD = asset(() -> TILESET.get().findByName("reload"));
 //    private static final Asset<Sprite> RELOAD_READY = asset(() -> TILESET.get().findByName("reload-ready"));
@@ -42,13 +44,15 @@ public class HudSystem implements EntitySystem {
     public void update(Engine engine) {
         for (final var human : engine.environment().fetchAll(HUMANS)) {
             var viewportId = human.get(HumanComponent.class).viewportId;
-            var reloadProgress = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
+            var reload = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).ifPresent(viewport -> {
                 Offset barOffset = viewport.canvas().bounds().bottomLeft().add(0, -48);
                 viewport.canvas().drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(3));
                 Percent health = human.get(HealthComponent.class).health;
                 viewport.canvas().drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(3));
+                viewport.canvas().drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(48), SpriteDrawOptions.scaled(3));
+                viewport.canvas().drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(48), SpriteDrawOptions.scaled(3));
 //                viewport.canvas().drawSprite(BARS_CENTER, barOffset.add(48, 0), SpriteDrawOptions.scaled(3));
 //                viewport.canvas().drawSprite(BARS_RIGHT, barOffset.add(96, 0), SpriteDrawOptions.scaled(3));
 //                viewport.canvas().drawLine(barOffset.add(12, 12), barOffset.add(health.rangeValue(13, 135), 12), health.value() < 0.25 ? HEALTH_LOW : HEALTH, TextureLineDrawOptions.scaled(3));
