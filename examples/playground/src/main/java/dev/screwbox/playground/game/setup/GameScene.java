@@ -26,7 +26,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
     @Override
     public void onEnter(final Engine engine) {
-        engine.graphics().camera().setZoomRestriction(1, 8).setZoom(4);
+        engine.graphics().camera().setZoomRestriction(1, 8).setZoom(3);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(196);
 
@@ -36,6 +36,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
 
         engine.graphics().configuration()
+            .toggleFullscreen()
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
@@ -56,7 +57,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(smokeOrder)));
 
         if (gameConfig.humanPlayerCount() > 1) {
-            engine.graphics().enableSplitScreenMode(SplitScreenOptions.viewports(gameConfig.humanPlayerIds().size()).verticalLayout());
+            engine.graphics().enableSplitScreenMode(SplitScreenOptions.viewports(gameConfig.humanPlayerIds().size()));
         } else {
             engine.graphics().disableSplitScreenMode();
         }
