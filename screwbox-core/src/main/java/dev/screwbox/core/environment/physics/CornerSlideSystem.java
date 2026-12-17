@@ -9,11 +9,11 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
-import static java.util.Objects.nonNull;
 
 //TODO document
 @ExecutionOrder(SIMULATION_PREPARE)
@@ -37,7 +37,13 @@ public class CornerSlideSystem implements EntitySystem {
             final var physics = entity.get(PhysicsComponent.class);
             for (final var check : CHECKS) {
                 if (check.activation.test(physics.velocity)) {
-                    check.checkAndApplySlide(engine, entity);
+                    // slightly inward to ignore flush walls
+                    final Vector inset = check.isHorizontal ? EPSILON_Y : EPSILON_X;
+                    final Vector currentCorner = check.corner.apply(entity.bounds()).add(inset);
+                    final Vector currentCheckCorner = check.checkCorner.apply(entity.bounds()).subtract(inset);
+
+                    check.apply(engine, entity, currentCorner, currentCheckCorner)
+                        .ifPresent(slide -> slide.apply(engine, entity));
                 }
             }
         }
@@ -69,19 +75,7 @@ public class CornerSlideSystem implements EntitySystem {
                        Function<Bounds, Vector> checkCorner,
                        boolean isHorizontal) {
 
-        public void checkAndApplySlide(final Engine engine, final Entity entity) {
-            // slightly inward to ignore flush walls
-            final Vector inset = isHorizontal ? EPSILON_Y : EPSILON_X;
-            final Vector currentCorner = corner.apply(entity.bounds()).add(inset);
-            final Vector currentCheckCorner = checkCorner.apply(entity.bounds()).subtract(inset);
-
-            final var slide = checkForSlide(engine, entity, currentCorner, currentCheckCorner);
-            if (nonNull(slide)) {
-                slide.apply(engine, entity);
-            }
-        }
-
-        private Slide checkForSlide(final Engine engine, final Entity entity, final Vector cornerA, final Vector cornerB) {
+        private Optional<Slide> apply(final Engine engine, final Entity entity, final Vector cornerA, final Vector cornerB) {
             final var velocity = entity.get(PhysicsComponent.class).velocity;
             final double delta = engine.loop().delta();
 
@@ -107,15 +101,15 @@ public class CornerSlideSystem implements EntitySystem {
                 final var direction = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Slide(axisMotion, direction, cornerB, overlap, isHorizontal);
+                return Optional.of(new Slide(axisMotion, direction, cornerB, overlap, isHorizontal));
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var direction = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Slide(axisMotion, direction, cornerA, overlap, isHorizontal);
+                return Optional.of(new Slide(axisMotion, direction, cornerA, overlap, isHorizontal));
             }
-            return null;
+            return Optional.empty();
         }
     }
 
