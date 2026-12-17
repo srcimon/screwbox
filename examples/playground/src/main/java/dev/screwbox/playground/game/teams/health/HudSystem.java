@@ -12,6 +12,7 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
 import dev.screwbox.playground.game.teams.HumanComponent;
+import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.tiled.Tileset;
 
 import static dev.screwbox.core.assets.Asset.asset;
@@ -19,13 +20,14 @@ import static dev.screwbox.core.assets.Asset.asset;
 @ExecutionOrder(Order.DEBUG_OVERLAY)
 public class HudSystem implements EntitySystem {
 
-    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class);
+    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, AttackComponent.class);
 
     private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
-    private static final Asset<Sprite> HEALTH_START = asset(() -> TILESET.get().findByName("health-start"));
-    private static final Asset<Sprite> HEALTH_CENTER = asset(() -> TILESET.get().findByName("health-center"));
-    private static final Asset<Sprite> HEALTH_END = asset(() -> TILESET.get().findByName("health-end"));
+    private static final Asset<Sprite> BARS_LEFT = asset(() -> TILESET.get().findByName("bars-left"));
+    private static final Asset<Sprite> BARS_CENTER = asset(() -> TILESET.get().findByName("bars-center"));
+    private static final Asset<Sprite> BARS_RIGHT = asset(() -> TILESET.get().findByName("bars-right"));
     private static final Asset<Sprite> HEALTH_BAR = asset(() -> TILESET.get().findByName("health-bar"));
+    private static final Asset<Sprite> READINESS_BAR = asset(() -> TILESET.get().findByName("readiness-bar"));
 
     @Override
     public void update(Engine engine) {
@@ -33,11 +35,11 @@ public class HudSystem implements EntitySystem {
             var viewportId = human.get(HumanComponent.class).viewportId;
             engine.graphics().viewport(viewportId).ifPresent(viewport -> {
                 Offset healthBarOrigin = viewport.canvas().bounds().bottomLeft().add(0, -64);
-                viewport.canvas().drawSprite(HEALTH_START, healthBarOrigin, SpriteDrawOptions.scaled(4));
-                viewport.canvas().drawSprite(HEALTH_CENTER, healthBarOrigin.add(64, 0), SpriteDrawOptions.scaled(4));
-                viewport.canvas().drawSprite(HEALTH_END, healthBarOrigin.add(128, 0), SpriteDrawOptions.scaled(4));
+                viewport.canvas().drawSprite(BARS_LEFT, healthBarOrigin, SpriteDrawOptions.scaled(4));
+                viewport.canvas().drawSprite(BARS_CENTER, healthBarOrigin.add(64, 0), SpriteDrawOptions.scaled(4));
+                viewport.canvas().drawSprite(BARS_RIGHT, healthBarOrigin.add(128, 0), SpriteDrawOptions.scaled(4));
                 Percent health = human.get(HealthComponent.class).health;
-                viewport.canvas().drawLine(healthBarOrigin.add(24, 32), healthBarOrigin.add(health.rangeValue(24, 176), 32), HEALTH_BAR, TextureLineDrawOptions.scaled(4));
+                viewport.canvas().drawLine(healthBarOrigin.add(24, 20), healthBarOrigin.add(health.rangeValue(24, 176), 20), HEALTH_BAR, TextureLineDrawOptions.scaled(4));
             });
         }
     }

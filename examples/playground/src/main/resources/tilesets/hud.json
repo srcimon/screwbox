@@ -11,19 +11,23 @@
  "tiles":[
         {
          "id":0,
-         "type":"health-start"
+         "type":"bars-left"
         }, 
         {
          "id":1,
-         "type":"health-center"
+         "type":"bars-center"
         }, 
         {
          "id":2,
-         "type":"health-end"
+         "type":"bars-right"
         }, 
         {
          "id":8,
          "type":"health-bar"
+        }, 
+        {
+         "id":9,
+         "type":"readiness-bar"
         }],
  "tilewidth":16,
  "type":"tileset",
