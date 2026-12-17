@@ -22,22 +22,22 @@ public class HumanAttackSystem implements EntitySystem {
 
             var controls = attacker.get(HumanAttackComponent.class);
             if (engine.mouse().isDownLeft()) {//TODO put to another component
-                velocity = velocity.add(engine.mouse().position().subtract(attacker.position()).length(120));
+                velocity = velocity.add(engine.mouse().position().subtract(attacker.position()));
             }
             if (engine.keyboard().isDown(controls.leftAlias)) {
-                velocity = velocity.addX(-120);
+                velocity = velocity.addX(-1);
             }
             if (engine.keyboard().isDown(controls.rightAlias)) {
-                velocity = velocity.addX(120);
+                velocity = velocity.addX(1);
             }
             if (engine.keyboard().isDown(controls.upAlias)) {
-                velocity = velocity.addY(-120);
+                velocity = velocity.addY(-1);
             }
             if (engine.keyboard().isDown(controls.downAlias)) {
-                velocity = velocity.addY(120);
+                velocity = velocity.addY(1);
             }
             if (!velocity.isZero() && config.scheduler.isTick(engine.loop().time())) {
-                GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, attacker.position(), attacker.get(RenderComponent.class).options.drawOrder());
+                GameFunctions.triggerShot(engine, memberConfig.teamId, velocity.length(120), attacker.position(), attacker.get(RenderComponent.class).options.drawOrder());
             }
         }
     }
