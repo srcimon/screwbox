@@ -41,17 +41,18 @@ class CornerSlideSystemTest {
             .add(new PhysicsComponent())
             .add(new CornerSlideComponent());
 
+        var positionBefore = player.position();
         environment.addEntity(player);
 
         environment.update();
 
-        assertThat(player.position()).isEqualTo($(-8, -6));
+        assertThat(player.position()).isEqualTo(positionBefore);
     }
 
     @Test
     void update_movingIntoUpperLeftEdgeOfWall_getsPushedOut(DefaultEnvironment environment) {
         Entity player = new Entity()
-            .bounds($$(-16, -14, 16, 16))
+            .bounds($$(-16, -16, 16, 16))
             .add(new PhysicsComponent(Vector.x(10)))
             .add(new CornerSlideComponent());
 
@@ -59,20 +60,36 @@ class CornerSlideSystemTest {
 
         environment.update();
 
-        assertThat(player.position()).isEqualTo($(-8, -11));
+        assertThat(player.position()).isEqualTo($(-8, -8));
     }
 
     @Test
     void update_movingAwayFromWall_noPositionChange(DefaultEnvironment environment) {
         Entity player = new Entity()
-            .bounds($$(-16, -14, 16, 16))
+            .bounds($$(-16, 62, 16, 16))
             .add(new PhysicsComponent(Vector.x(-10)))
+            .add(new CornerSlideComponent());
+
+        var positionBefore = player.position();
+
+        environment.addEntity(player);
+
+        environment.update();
+
+        assertThat(player.position()).isEqualTo(positionBefore);
+    }
+
+    @Test
+    void update_movingIntoLowerLeftEdgeOfWall_getsPushedOut(DefaultEnvironment environment) {
+        Entity player = new Entity()
+            .bounds($$(-16, 62, 16, 16))
+            .add(new PhysicsComponent(Vector.x(10)))
             .add(new CornerSlideComponent());
 
         environment.addEntity(player);
 
         environment.update();
 
-        assertThat(player.position()).isEqualTo($(-8, -6));
+        assertThat(player.position()).isEqualTo($(-8, 75));
     }
 }
