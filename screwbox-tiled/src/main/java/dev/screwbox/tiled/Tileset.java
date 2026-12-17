@@ -6,6 +6,7 @@ import dev.screwbox.core.graphics.Frame;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.utils.Validate;
 import dev.screwbox.tiled.internal.FrameEntity;
 import dev.screwbox.tiled.internal.TileEntity;
 import dev.screwbox.tiled.internal.TilesetEntity;
@@ -104,9 +105,7 @@ public class Tileset {
 
     public Sprite findByName(final String name) {
         final Sprite sprite = spritesByName.get(name);
-        if (isNull(sprite)) {
-            throw new IllegalArgumentException("sprite not found: " + name);
-        }
+        Validate.isFalse(isNull(sprite), "sprite not found: " + name);
         return sprite;
     }
 

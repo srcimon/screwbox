@@ -22,7 +22,7 @@ public class PlaygroundApp {
         GameConfig gameConfig = new GameConfig(List.of(
             new GameConfig.TeamConfig("Blue Team", Color.BLUE, List.of(
                 new GameConfig.PlayerConfig(0, false, "Player"),
-                new GameConfig.PlayerConfig(null, false, "Bert"),
+                new GameConfig.PlayerConfig(1, false, "Bert"),
                 new GameConfig.PlayerConfig(null, true, "Ekrem"),
                 new GameConfig.PlayerConfig(null, true, "Lisa")
             )),
