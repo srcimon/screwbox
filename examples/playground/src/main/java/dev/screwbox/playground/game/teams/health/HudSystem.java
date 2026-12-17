@@ -1,7 +1,6 @@
 package dev.screwbox.playground.game.teams.health;
 
 import dev.screwbox.core.Engine;
-import dev.screwbox.core.HasBounds;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Archetype;
@@ -43,7 +42,7 @@ public class HudSystem implements EntitySystem {
                 viewport.canvas().drawSprite(BARS_CENTER, healthBarOrigin.add(64, 0), SpriteDrawOptions.scaled(4));
                 viewport.canvas().drawSprite(BARS_RIGHT, healthBarOrigin.add(128, 0), SpriteDrawOptions.scaled(4));
                 Percent health = human.get(HealthComponent.class).health;
-                viewport.canvas().drawLine(healthBarOrigin.add(24, 20), healthBarOrigin.add(Math.max(25,health.rangeValue(24, 176)), 20), health.value() < 0.25 ? HEALTH_LOW : HEALTH, TextureLineDrawOptions.scaled(4));
+                viewport.canvas().drawLine(healthBarOrigin.add(24, 20), healthBarOrigin.add(Math.max(25, health.rangeValue(24, 176)), 20), health.value() < 0.25 ? HEALTH_LOW : HEALTH, TextureLineDrawOptions.scaled(4));
                 viewport.canvas().drawLine(healthBarOrigin.add(24, 52), healthBarOrigin.add(reloadProgress.rangeValue(24, 160), 52), reloadProgress.isMax() ? RELOAD_READY : RELOAD, TextureLineDrawOptions.scaled(4));
             });
         }
