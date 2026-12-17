@@ -17,10 +17,11 @@ import static java.util.Objects.nonNull;
 
 //TODO move to controls package?
 @ExecutionOrder(SIMULATION_PREPARE)
-public class CornerCorrectionSystem implements EntitySystem {
-//TODO use own collider check?
-    private static final double EPSILON = 0.01;
-    private static final Archetype PHYSICS = Archetype.ofSpacial(CornerCorrectionComponent.class, PhysicsComponent.class);
+public class CornerSlideSystem implements EntitySystem {
+
+    private static final Vector EPSILON_X = Vector.y(0.01);
+    private static final Vector EPSILON_Y = Vector.x(0.01);
+    private static final Archetype PHYSICS = Archetype.ofSpacial(CornerSlideComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
     private static final List<CornerCheck> CHECKS = List.of(
@@ -37,10 +38,14 @@ public class CornerCorrectionSystem implements EntitySystem {
 
             for (final var check : CHECKS) {
                 if (check.activation.test(physics.velocity)) {
-                    check.checkAndApplyCorrection(engine, entity);
+                    check.checkAndApplySlide(engine, entity);
                 }
             }
         }
+    }
+
+    private record Slide(Vector axisMotion, Vector direction, Vector checkCorner, double overlap) {
+
     }
 
     record CornerCheck(Predicate<Vector> activation,
@@ -48,33 +53,33 @@ public class CornerCorrectionSystem implements EntitySystem {
                        Function<Bounds, Vector> checkCorner,
                        boolean isHorizontal) {
 
-        public void checkAndApplyCorrection(final Engine engine, final Entity entity) {
+        public void checkAndApplySlide(final Engine engine, final Entity entity) {
             // slightly inward to ignore flush walls
-            final Vector inset = isHorizontal ? Vector.y(EPSILON) : Vector.x(EPSILON);
+            final Vector inset = isHorizontal ? EPSILON_Y : EPSILON_X;
             final Vector currentCorner = corner.apply(entity.bounds()).add(inset);
             final Vector currentCheckCorner = checkCorner.apply(entity.bounds()).subtract(inset);
 
-            final var correction = checkForCorrection(engine, entity, currentCorner, currentCheckCorner);
-            if (nonNull(correction)) {
-                final var config = entity.get(CornerCorrectionComponent.class);
-                if (Math.abs(correction.overlap()) <= config.graceDistance) {
+            final var slide = checkForSlide(engine, entity, currentCorner, currentCheckCorner);
+            if (nonNull(slide)) {
+                final var config = entity.get(CornerSlideComponent.class);
+                if (Math.abs(slide.overlap()) <= config.graceDistance) {
                     final boolean isSpaceForCorrection = engine.navigation().raycastFrom(isHorizontal
-                            ? correction.checkCorner().addY(correction.overlap())
-                            : correction.checkCorner().addX(correction.overlap()))
+                            ? slide.checkCorner().addY(slide.overlap())
+                            : slide.checkCorner().addX(slide.overlap()))
                         .checkingFor(COLLIDERS)
                         .ignoringEntities(entity)
-                        .casting(correction.axisMotion())
+                        .casting(slide.axisMotion())
                         .noHit();
 
                     if (isSpaceForCorrection) {
                         final double magnitude = config.velocity * engine.loop().delta();
-                        entity.moveBy(correction.direction().multiply(magnitude));
+                        entity.moveBy(slide.direction().multiply(magnitude));
                     }
                 }
             }
         }
 
-        private Correction checkForCorrection(final Engine engine, final Entity entity, final Vector cornerA, final Vector cornerB) {
+        private Slide checkForSlide(final Engine engine, final Entity entity, final Vector cornerA, final Vector cornerB) {
             final var velocity = entity.get(PhysicsComponent.class).velocity;
             final double delta = engine.loop().delta();
 
@@ -100,20 +105,16 @@ public class CornerCorrectionSystem implements EntitySystem {
                 final var direction = isHorizontal ? Vector.y(1) : Vector.x(1);
                 final var hitBounds = hitA.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.maxY() - bounds.minY() : hitBounds.maxX() - bounds.minX();
-                return new Correction(axisMotion, direction, cornerB, overlap);
+                return new Slide(axisMotion, direction, cornerB, overlap);
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
                 final var direction = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 final var hitBounds = hitB.get().bounds();
                 final var overlap = isHorizontal ? hitBounds.minY() - bounds.maxY() : hitBounds.minX() - bounds.maxX();
-                return new Correction(axisMotion, direction, cornerA, overlap);
+                return new Slide(axisMotion, direction, cornerA, overlap);
             }
             return null;
         }
-    }
-
-    private record Correction(Vector axisMotion, Vector direction, Vector checkCorner, double overlap) {
-
     }
 
 }

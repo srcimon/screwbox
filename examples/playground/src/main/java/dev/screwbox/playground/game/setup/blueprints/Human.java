@@ -14,7 +14,7 @@ import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.HumanComponent;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
-import dev.screwbox.core.environment.physics.CornerCorrectionComponent;
+import dev.screwbox.core.environment.physics.CornerSlideComponent;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
 
@@ -25,7 +25,7 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new AvoidanceComponent())
             .add(new OccluderComponent(false))
             .add(new HealthComponent())
-            .add(new CornerCorrectionComponent())
+            .add(new CornerSlideComponent())
             .add(new AttackComponent())
             .add(new PhysicsComponent(), config -> config.friction = 10)
             .add(new HumanComponent(playerConfig.humanPlayerId()))
