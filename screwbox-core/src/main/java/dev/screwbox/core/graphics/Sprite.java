@@ -1,6 +1,7 @@
 package dev.screwbox.core.graphics;
 
 import dev.screwbox.core.Duration;
+import dev.screwbox.core.Percent;
 import dev.screwbox.core.Time;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Environment;
@@ -258,6 +259,11 @@ public class Sprite implements Serializable, Sizeable {
                 "Cannot return frame nr %d, because sprite has only %d frame(s).".formatted(nr, frames.size()));
         }
         return frames.get(nr);
+    }
+
+    //TODO new feature
+    public Frame frame(Percent progress) {
+        return frame(progress.rangeValue(0, frameCount()-1));
     }
 
     /**

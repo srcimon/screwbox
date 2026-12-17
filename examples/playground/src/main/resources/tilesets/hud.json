@@ -1,41 +1,58 @@
-{ "columns":8,
+{ "columns":12,
  "image":"hud.png",
  "imageheight":64,
- "imagewidth":128,
+ "imagewidth":192,
  "margin":0,
  "name":"hud",
  "spacing":0,
- "tilecount":32,
+ "tilecount":48,
  "tiledversion":"1.12.1",
  "tileheight":16,
  "tiles":[
         {
          "id":0,
-         "type":"bars-left"
-        }, 
-        {
-         "id":1,
-         "type":"bars-center"
-        }, 
-        {
-         "id":2,
-         "type":"bars-right"
-        }, 
-        {
-         "id":8,
-         "type":"health-low"
-        }, 
-        {
-         "id":9,
          "type":"health"
         }, 
         {
-         "id":16,
-         "type":"reload"
-        }, 
-        {
-         "id":17,
-         "type":"reload-ready"
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":12
+                }, 
+                {
+                 "duration":100,
+                 "tileid":13
+                }, 
+                {
+                 "duration":100,
+                 "tileid":14
+                }, 
+                {
+                 "duration":100,
+                 "tileid":15
+                }, 
+                {
+                 "duration":100,
+                 "tileid":16
+                }, 
+                {
+                 "duration":100,
+                 "tileid":17
+                }, 
+                {
+                 "duration":100,
+                 "tileid":18
+                }, 
+                {
+                 "duration":100,
+                 "tileid":19
+                }, 
+                {
+                 "duration":100,
+                 "tileid":20
+                }],
+         "id":12,
+         "type":"healthbar"
         }],
  "tilewidth":16,
  "type":"tileset",
