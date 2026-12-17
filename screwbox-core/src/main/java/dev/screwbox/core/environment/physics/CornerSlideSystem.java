@@ -15,7 +15,10 @@ import java.util.function.Predicate;
 
 import static dev.screwbox.core.environment.Order.SIMULATION_PREPARE;
 
-//TODO document
+/**
+ * Prevents physics {@link Entity entities} with a {@link CornerSlideComponent} to get stuck on corners of
+ * {@link ColliderComponent colliders}.
+ */
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerSlideSystem implements EntitySystem {
 
