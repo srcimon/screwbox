@@ -19,8 +19,8 @@ import static java.util.Objects.nonNull;
 @ExecutionOrder(SIMULATION_PREPARE)
 public class CornerSlideSystem implements EntitySystem {
 
-    private static final Vector EPSILON_X = Vector.y(0.01);
-    private static final Vector EPSILON_Y = Vector.x(0.01);
+    private static final Vector EPSILON_X = Vector.x(0.01);
+    private static final Vector EPSILON_Y = Vector.y(0.01);
     private static final Archetype PHYSICS = Archetype.ofSpacial(CornerSlideComponent.class, PhysicsComponent.class);
     private static final Archetype COLLIDERS = Archetype.ofSpacial(ColliderComponent.class);
 
