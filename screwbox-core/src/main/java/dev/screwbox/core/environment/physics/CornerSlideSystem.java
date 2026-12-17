@@ -59,7 +59,7 @@ public class CornerSlideSystem implements EntitySystem {
                         : checkCorner.addX(overlap))
                     .checkingFor(COLLIDERS)
                     .ignoringEntities(entity)
-                    .casting(motion)
+                    .castRelative(motion)
                     .noHit();
 
                 if (spaceForSlideIsFree) {
@@ -88,13 +88,13 @@ public class CornerSlideSystem implements EntitySystem {
             final var hitA = engine.navigation().raycastFrom(cornerA)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
-                .casting(axisMotion)
+                .castRelative(axisMotion)
                 .selectAnyEntity();
 
             final var hitB = engine.navigation().raycastFrom(cornerB)
                 .checkingFor(COLLIDERS)
                 .ignoringEntities(entity)
-                .casting(axisMotion)
+                .castRelative(axisMotion)
                 .selectAnyEntity();
 
             if (hitA.isPresent() && hitB.isEmpty()) {

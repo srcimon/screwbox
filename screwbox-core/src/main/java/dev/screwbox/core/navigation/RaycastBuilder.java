@@ -83,8 +83,12 @@ public final class RaycastBuilder {
         return castingTo(to);
     }
 
-    //TODO changelog, test, document
-    public Raycast casting(final Vector cast) {
+    /**
+     * Cast relative to source position.
+     *
+     * @since 3.44.0
+     */
+    public Raycast castRelative(final Vector cast) {
         return castingTo(from.add(cast));
     }
 }

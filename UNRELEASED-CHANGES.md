@@ -2,6 +2,7 @@
 
 - Stroke width of rectangles scales with zoom
 - `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
+- Cast raycast relative to start position
 
 ### 🪛 Bug Fixes
 
