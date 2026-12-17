@@ -8,8 +8,6 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.playground.game.GameFunctions;
 import dev.screwbox.playground.game.teams.ai.AttackComponent;
 
-import static java.util.Objects.nonNull;
-
 public class HumanAttackSystem implements EntitySystem {
 
     private static final Archetype ATTACKERS = Archetype.ofSpacial(AttackComponent.class, HumanAttackComponent.class);
@@ -26,16 +24,16 @@ public class HumanAttackSystem implements EntitySystem {
             if (engine.mouse().isDownLeft()) {//TODO put to another component
                 velocity = velocity.add(engine.mouse().position().subtract(attacker.position()).length(120));
             }
-            if(engine.keyboard().isDown(controls.leftAlias)) {
+            if (engine.keyboard().isDown(controls.leftAlias)) {
                 velocity = velocity.addX(-120);
             }
-            if(engine.keyboard().isDown(controls.rightAlias)) {
+            if (engine.keyboard().isDown(controls.rightAlias)) {
                 velocity = velocity.addX(120);
             }
-            if(engine.keyboard().isDown(controls.upAlias)) {
+            if (engine.keyboard().isDown(controls.upAlias)) {
                 velocity = velocity.addY(-120);
             }
-            if(engine.keyboard().isDown(controls.downAlias)) {
+            if (engine.keyboard().isDown(controls.downAlias)) {
                 velocity = velocity.addY(120);
             }
             if (!velocity.isZero() && config.scheduler.isTick(engine.loop().time())) {
@@ -43,5 +41,5 @@ public class HumanAttackSystem implements EntitySystem {
             }
         }
     }
-    }
+}
 

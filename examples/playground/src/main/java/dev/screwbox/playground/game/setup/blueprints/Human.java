@@ -35,7 +35,7 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new HumanAttackComponent(), config -> {
                 config.upAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_UP : PlayerTwoControlSet.ATTACK_UP;
                 config.downAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_DOWN : PlayerTwoControlSet.ATTACK_DOWN;
-                config.leftAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_LEFT : PlayerTwoControlSet.ATTACK_RIGHT;
+                config.leftAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_LEFT : PlayerTwoControlSet.ATTACK_LEFT;
                 config.rightAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_RIGHT : PlayerTwoControlSet.ATTACK_RIGHT;
             })
             .add(new PhysicsComponent(), config -> config.friction = 10)
