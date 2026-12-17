@@ -5,6 +5,9 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.environment.core.LogFpsSystem;
+import dev.screwbox.core.graphics.Graphics;
+import dev.screwbox.core.graphics.SplitScreenOptions;
+import dev.screwbox.core.graphics.smoke.Smoke;
 import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
@@ -46,13 +49,8 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setSmokeBlur(3)
             .setSmokeScale(4);
 
-        final var smokeOrder = gameConfig.map().layerWithName("smoke")
-            .map(Layer::order)
-            .orElse(0);
-
-        engine.graphics().smoke().setOptions(SmokeOptions.slowFade()
-            .opacity(Percent.of(0.85))
-            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(smokeOrder)));
+        configureSmoke(engine.graphics().smoke());
+        configureSplitScreen(engine.graphics());
     }
 
     @Override
@@ -86,5 +84,24 @@ public record GameScene(GameConfig gameConfig) implements Scene {
                 .assign("light", new Light())
                 .assign(index("pickup"), new Pickup())
             );
+    }
+
+
+    private void configureSmoke(final Smoke smoke) {
+        final var smokeOrder = gameConfig.map().layerWithName("smoke")
+            .map(Layer::order)
+            .orElse(0);
+
+        smoke.setOptions(SmokeOptions.slowFade()
+            .opacity(Percent.of(0.85))
+            .drawOrder(PRESENTATION_WORLD.mixinDrawOrder(smokeOrder)));
+    }
+
+    private void configureSplitScreen(final Graphics graphics) {
+        if (gameConfig.humanPlayerCount() > 1) {
+            graphics.enableSplitScreenMode(SplitScreenOptions.viewports(gameConfig.humanPlayerIds().size()));
+        } else {
+            graphics.disableSplitScreenMode();
+        }
     }
 }

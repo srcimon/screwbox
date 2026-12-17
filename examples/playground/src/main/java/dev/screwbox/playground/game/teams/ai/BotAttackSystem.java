@@ -11,7 +11,7 @@ import dev.screwbox.playground.game.GameFunctions;
 import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
-public class AttackSystem implements EntitySystem {
+public class BotAttackSystem implements EntitySystem {
 
     private static final Archetype ATTACKERS = Archetype.ofSpacial(AttackComponent.class, PlayerComponent.class, BotComponent.class);
     private static final Archetype TARGETS = Archetype.ofSpacial(PlayerComponent.class, PhysicsComponent.class);

@@ -101,4 +101,14 @@ class ListUtilTest {
         var array = ListUtil.toIntArray(emptyList());
         assertThat(array).isEmpty();
     }
+
+    @Test
+    void emptyWhenNull_null_isEmpty() {
+        assertThat(ListUtil.emptyWhenNull(null)).isEmpty();
+    }
+
+    @Test
+    void emptyWhenNull_listHasEntries_returnsEntries() {
+        assertThat(ListUtil.emptyWhenNull(List.of("A", "B"))).containsExactly("A", "B");
+    }
 }
