@@ -23,11 +23,19 @@
         }, 
         {
          "id":8,
-         "type":"health-bar"
+         "type":"health-low"
         }, 
         {
          "id":9,
-         "type":"reload-bar"
+         "type":"health"
+        }, 
+        {
+         "id":16,
+         "type":"reload"
+        }, 
+        {
+         "id":17,
+         "type":"reload-ready"
         }],
  "tilewidth":16,
  "type":"tileset",

@@ -1,6 +1,7 @@
 package dev.screwbox.playground.game.teams.health;
 
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.HasBounds;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Archetype;
@@ -26,8 +27,10 @@ public class HudSystem implements EntitySystem {
     private static final Asset<Sprite> BARS_LEFT = asset(() -> TILESET.get().findByName("bars-left"));
     private static final Asset<Sprite> BARS_CENTER = asset(() -> TILESET.get().findByName("bars-center"));
     private static final Asset<Sprite> BARS_RIGHT = asset(() -> TILESET.get().findByName("bars-right"));
-    private static final Asset<Sprite> HEALTH_BAR = asset(() -> TILESET.get().findByName("health-bar"));
-    private static final Asset<Sprite> RELOAD_BAR = asset(() -> TILESET.get().findByName("reload-bar"));
+    private static final Asset<Sprite> HEALTH = asset(() -> TILESET.get().findByName("health"));
+    private static final Asset<Sprite> HEALTH_LOW = asset(() -> TILESET.get().findByName("health-low"));
+    private static final Asset<Sprite> RELOAD = asset(() -> TILESET.get().findByName("reload"));
+    private static final Asset<Sprite> RELOAD_READY = asset(() -> TILESET.get().findByName("reload-ready"));
 
     @Override
     public void update(Engine engine) {
@@ -40,8 +43,8 @@ public class HudSystem implements EntitySystem {
                 viewport.canvas().drawSprite(BARS_CENTER, healthBarOrigin.add(64, 0), SpriteDrawOptions.scaled(4));
                 viewport.canvas().drawSprite(BARS_RIGHT, healthBarOrigin.add(128, 0), SpriteDrawOptions.scaled(4));
                 Percent health = human.get(HealthComponent.class).health;
-                viewport.canvas().drawLine(healthBarOrigin.add(24, 20), healthBarOrigin.add(health.rangeValue(24, 176), 20), HEALTH_BAR, TextureLineDrawOptions.scaled(4));
-                viewport.canvas().drawLine(healthBarOrigin.add(24, 52), healthBarOrigin.add(reloadProgress.rangeValue(24, 160), 52), RELOAD_BAR, TextureLineDrawOptions.scaled(4));
+                viewport.canvas().drawLine(healthBarOrigin.add(24, 20), healthBarOrigin.add(Math.max(25,health.rangeValue(24, 176)), 20), health.value() < 0.25 ? HEALTH_LOW : HEALTH, TextureLineDrawOptions.scaled(4));
+                viewport.canvas().drawLine(healthBarOrigin.add(24, 52), healthBarOrigin.add(reloadProgress.rangeValue(24, 160), 52), reloadProgress.isMax() ? RELOAD_READY : RELOAD, TextureLineDrawOptions.scaled(4));
             });
         }
     }
