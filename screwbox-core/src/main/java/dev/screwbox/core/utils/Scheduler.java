@@ -1,6 +1,7 @@
 package dev.screwbox.core.utils;
 
 import dev.screwbox.core.Duration;
+import dev.screwbox.core.Percent;
 import dev.screwbox.core.Time;
 import dev.screwbox.core.loop.Loop;
 
@@ -21,6 +22,7 @@ public class Scheduler implements Serializable {
     private final Duration interval;
     private final Duration jitter;
     private Time nextTick;
+    private Time lastTick = Time.unset();
 
     private Scheduler(final Duration interval, final Duration jitter) {
         this.interval = interval;
@@ -104,7 +106,7 @@ public class Scheduler implements Serializable {
                 final long nextJitterNanos = RANDOM.nextLong(-jitter.nanos(), jitter.nanos());
                 nextTick = interval.add(Duration.ofNanos(nextJitterNanos)).addTo(time);
             }
-
+            lastTick = time;
         }
         return isNow;
     }
@@ -144,5 +146,13 @@ public class Scheduler implements Serializable {
         if (nextTick.isBefore(time)) {
             nextTick = time;
         }
+    }
+
+    //TODO new feature
+    public Percent progress(Time time) {
+        if (lastTick.isUnset()) {
+            return Percent.max();
+        }
+        return interval.progress(lastTick, time);
     }
 }

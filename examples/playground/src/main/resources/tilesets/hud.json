@@ -27,7 +27,7 @@
         }, 
         {
          "id":9,
-         "type":"readiness-bar"
+         "type":"reload-bar"
         }],
  "tilewidth":16,
  "type":"tileset",
