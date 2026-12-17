@@ -100,8 +100,10 @@ public class CornerSlideSystem implements EntitySystem {
                 .castRelative(axisMotion)
                 .selectAnyEntity();
 
+            final int sign = hitA.isPresent() ? 1 : -1;
+            final var direction = isHorizontal ? Vector.y(sign) : Vector.x(sign);
+
             if (hitA.isPresent() && hitB.isEmpty()) {
-                final var direction = isHorizontal ? Vector.y(1) : Vector.x(1);
                 if (velocity.dotProduct(direction) < 0) {
                     return Optional.empty();
                 }
@@ -110,7 +112,6 @@ public class CornerSlideSystem implements EntitySystem {
                 return Optional.of(new Slide(axisMotion, direction, cornerB, overlap, isHorizontal));
             }
             if (hitB.isPresent() && hitA.isEmpty()) {
-                final var direction = isHorizontal ? Vector.y(-1) : Vector.x(-1);
                 if (velocity.dotProduct(direction) < 0) {
                     return Optional.empty();
                 }
