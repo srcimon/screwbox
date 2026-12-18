@@ -48,7 +48,7 @@ public class HudSystem implements EntitySystem {
             var reload = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
-                Offset barOffset = canvas.bounds().bottomLeft().add(0, -TILE_SIZE);
+                Offset barOffset = Offset.at(0, canvas.height() - TILE_SIZE);
                 canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
                 Percent health = human.get(HealthComponent.class).health;
                 canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
