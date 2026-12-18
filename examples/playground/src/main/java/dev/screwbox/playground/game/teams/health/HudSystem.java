@@ -28,6 +28,7 @@ import static dev.screwbox.core.assets.Asset.asset;
 public class HudSystem implements EntitySystem {
 
     private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, AttackComponent.class);
+    private static final Cache<String, Sprite> COLORIZED_HUD_ELEMENTS = new Cache<>();
 
     private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
     private static final Asset<Sprite> HEALTH = asset(() -> TILESET.get().findByName("health"));
@@ -56,9 +57,7 @@ public class HudSystem implements EntitySystem {
         }
     }
 
-    private static final Cache<String, Sprite> ELEMENTS = new Cache<>();
-
     private Sprite colorize(Supplier<Sprite> sprite, Color color, String name) {
-        return ELEMENTS.getOrElse(name + color.rgb(), () -> sprite.get().replaceColor(Color.MAGENTA, color.opacity(0.4)).replaceColor(Color.YELLOW, color.opacity(0.15)));
+        return COLORIZED_HUD_ELEMENTS.getOrElse(name + color.rgb(), () -> sprite.get().replaceColor(Color.MAGENTA, color.opacity(0.4)).replaceColor(Color.YELLOW, color.opacity(0.15)));
     }
 }
