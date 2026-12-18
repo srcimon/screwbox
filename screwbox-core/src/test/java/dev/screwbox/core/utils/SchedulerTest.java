@@ -1,6 +1,7 @@
 package dev.screwbox.core.utils;
 
 import dev.screwbox.core.Duration;
+import dev.screwbox.core.Percent;
 import dev.screwbox.core.Time;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -134,6 +135,17 @@ class SchedulerTest {
         scheduler.skipUntil(targetTime);
 
         assertThat(scheduler.isTick()).isTrue();
+    }
+
+    @Test
+    void progress_initilTick_isMax() {
+        assertThat(scheduler.progress(Time.atNanos(123))).isEqualTo(Percent.max());
+    }
+
+    @Test
+    void progress_timeInThePast_isZero() {
+        scheduler.isTick();
+        assertThat(scheduler.progress(Time.atNanos(123))).isEqualTo(Percent.zero());
     }
 
 }

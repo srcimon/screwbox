@@ -162,7 +162,7 @@ public record ScreenBounds(Offset offset, Size size) implements Sizeable {
      * @since 3.44.0
      */
     public Offset bottomLeft() {
-        return Offset.at(0, height());
+        return Offset.at(x(), maxY());
     }
 
     /**
@@ -171,7 +171,7 @@ public record ScreenBounds(Offset offset, Size size) implements Sizeable {
      * @since 3.44.0
      */
     public Offset bottomRight() {
-        return Offset.at(width(), height());
+        return Offset.at(maxX(), maxY());
     }
 
     /**
@@ -180,6 +180,6 @@ public record ScreenBounds(Offset offset, Size size) implements Sizeable {
      * @since 3.44.0
      */
     public Offset topRight() {
-        return Offset.at(width(), 0);
+        return Offset.at(maxX(), y());
     }
 }

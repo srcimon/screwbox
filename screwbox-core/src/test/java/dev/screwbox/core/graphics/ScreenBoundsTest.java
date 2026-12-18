@@ -128,4 +128,22 @@ class ScreenBoundsTest {
         var bounds = ScreenBounds.definedBy(Offset.at(4, 2), Offset.at(-4, 20));
         assertThat(bounds).isEqualTo(new ScreenBounds(-4, 2, 8, 18));
     }
+
+    @Test
+    void topRight_validBounds_returnsCorner() {
+        var bounds = new ScreenBounds(112, 91, 40, 20);
+        assertThat(bounds.topRight()).isEqualTo(Offset.at(152, 91));
+    }
+
+    @Test
+    void bottomLeft_validBounds_returnsCorner() {
+        var bounds = new ScreenBounds(112, 91, 40, 20);
+        assertThat(bounds.bottomLeft()).isEqualTo(Offset.at(112, 111));
+    }
+
+    @Test
+    void bottomRight_validBounds_returnsCorner() {
+        var bounds = new ScreenBounds(112, 91, 40, 20);
+        assertThat(bounds.bottomRight()).isEqualTo(Offset.at(152, 111));
+    }
 }

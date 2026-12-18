@@ -148,8 +148,13 @@ public class Scheduler implements Serializable {
         }
     }
 
-    //TODO new feature
-    public Percent progress(Time time) {
+    /**
+     * Returns the progress of the {@link Scheduler} for the next tick.
+     * Will return {@link Percent#zero()} for {@link Time} before last tick.
+     *
+     * @since 3.44.0
+     */
+    public Percent progress(final Time time) {
         if (lastTick.isUnset()) {
             return Percent.max();
         }
