@@ -113,25 +113,42 @@ public interface Keyboard {
     List<Key> downKeys();
 
     /**
-     * Returns the resulting {@link Vector} of a WSAD-movement scheme with the given length.
+     * Returns the resulting {@link Vector} of a WSAD-movement scheme with the specified length.
      *
      * @see #arrowKeysMovement(double)
+     * @see #fourKeyMovement(Key, Key, Key, Key, double)
+     * @see #fourKeyMovement(Enum, Enum, Enum, Enum, double)
      */
     Vector wsadMovement(double length);
 
     /**
-     * Returns the resulting {@link Vector} of a arrow-keys-movement scheme with the given length.
+     * Returns the resulting {@link Vector} of a arrow-keys-movement scheme with the specified length.
      *
+     * @see #fourKeyMovement(Key, Key, Key, Key, double)
+     * @see #fourKeyMovement(Enum, Enum, Enum, Enum, double)
      * @see #wsadMovement(double)
      */
     Vector arrowKeysMovement(double length);
 
-    //TODO new feature
+    /**
+     * Returns the resulting {@link Vector} of a custom four key movement scheme with the specified length.
+     *
+     * @see #fourKeyMovement(Key, Key, Key, Key, double)
+     * @see #arrowKeysMovement(double)
+     * @see #wsadMovement(double)
+     * @since 3.44.0
+     */
     Vector fourKeyMovement(Enum<?> leftAlias, Enum<?> rightAlias, Enum<?> upAlias, Enum<?> downAlias, double length);
 
-    //TODO new feature
+    /**
+     * Returns the resulting {@link Vector} of a custom four key movement scheme with the specified length.
+     *
+     * @see #fourKeyMovement(Enum, Enum, Enum, Enum, double)
+     * @see #arrowKeysMovement(double)
+     * @see #wsadMovement(double)
+     * @since 3.44.0
+     */
     Vector fourKeyMovement(Key left, Key right, Key up, Key down, double length);
-
 
     /**
      * Returns {@code true} any {@link Key} was typed right now.

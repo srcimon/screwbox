@@ -4,6 +4,7 @@
 - `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
 - Cast raycast relative to start position
 - Retrieve frame from animated sprite using progress value
+- Use custom keys or aliases to move around using four keys in `Keyboard`
 
 ### 🪛 Bug Fixes
 
