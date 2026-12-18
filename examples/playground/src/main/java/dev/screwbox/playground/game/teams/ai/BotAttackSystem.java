@@ -1,6 +1,5 @@
 package dev.screwbox.playground.game.teams.ai;
 
-import dev.screwbox.core.Duration;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
@@ -33,12 +32,10 @@ public class BotAttackSystem implements EntitySystem {
                         .ignoringEntities(target, attacker)
                         .castingTo(leadPoistion)
                         .noHit();
-                    if (isFree) {
-                        if (config.scheduler.isTick(engine.loop().time())) {
-                            Vector velocity = leadPoistion.subtract(attacker.position()).length(120);
-                            Vector position = attacker.position();
-                            GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, position, attacker.get(RenderComponent.class).options.drawOrder());
-                        }
+                    if (isFree && config.scheduler.isTick(engine.loop().time())) {
+                        Vector velocity = leadPoistion.subtract(attacker.position()).length(120);
+                        Vector position = attacker.position();
+                        GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, position, attacker.get(RenderComponent.class).options.drawOrder());
                     }
                 }
             }

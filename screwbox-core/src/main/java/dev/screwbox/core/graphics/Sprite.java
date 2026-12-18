@@ -251,6 +251,7 @@ public class Sprite implements Serializable, Sizeable {
      * @throws IllegalArgumentException if the number is invalid
      */
     public Frame frame(final int nr) {
+        //TODO optimize
         if (nr < 0) {
             throw new IllegalArgumentException(nr + " is an invalid frame number");
         }
@@ -262,8 +263,14 @@ public class Sprite implements Serializable, Sizeable {
     }
 
     //TODO new feature
-    public Frame frame(Percent progress) {
-        return frame(progress.rangeValue(0, frameCount()-1));
+
+    /**
+     * Returns the {@link Frame} for the specified progress of the animation.
+     *
+     * @since 3.44.0
+     */
+    public Frame frame(final Percent progress) {
+        return frame(progress.rangeValue(0, frameCount() - 1));
     }
 
     /**

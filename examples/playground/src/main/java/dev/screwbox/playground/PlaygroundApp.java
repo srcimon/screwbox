@@ -18,7 +18,6 @@ public class PlaygroundApp {
 
     public static void main(String[] args) {
         Engine screwBox = ScrewBox.createEngine("Playground");
-
         GameConfig gameConfig = new GameConfig(List.of(
             new GameConfig.TeamConfig("Blue Team", Color.BLUE, List.of(
                 new GameConfig.PlayerConfig(0, false, "Player"),

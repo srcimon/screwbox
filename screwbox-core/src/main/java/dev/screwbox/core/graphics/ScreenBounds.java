@@ -1,6 +1,5 @@
 package dev.screwbox.core.graphics;
 
-import dev.screwbox.core.Percent;
 import dev.screwbox.core.utils.Validate;
 
 import java.util.List;
@@ -157,8 +156,30 @@ public record ScreenBounds(Offset offset, Size size) implements Sizeable {
             : new ScreenBounds(x() + x, y() + y, width(), height());
     }
 
-    //TODO new feature, add bottomRight, add topRight
+    /**
+     * Returns the bottom left cornor of the bounds.
+     *
+     * @since 3.44.0
+     */
     public Offset bottomLeft() {
         return Offset.at(0, height());
+    }
+
+    /**
+     * Returns the bottom right cornor of the bounds.
+     *
+     * @since 3.44.0
+     */
+    public Offset bottomRight() {
+        return Offset.at(width(), height());
+    }
+
+    /**
+     * Returns the top right cornor of the bounds.
+     *
+     * @since 3.44.0
+     */
+    public Offset topRight() {
+        return Offset.at(width(), 0);
     }
 }

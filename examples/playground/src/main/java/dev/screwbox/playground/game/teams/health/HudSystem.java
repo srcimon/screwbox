@@ -10,6 +10,7 @@ import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.graphics.Viewport;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
 import dev.screwbox.core.utils.Cache;
@@ -42,15 +43,15 @@ public class HudSystem implements EntitySystem {
             var viewportId = human.get(HumanComponent.class).viewportId;
             var reload = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
-            engine.graphics().viewport(viewportId).ifPresent(viewport -> {
-                Offset barOffset = viewport.canvas().bounds().bottomLeft().add(0, -48);
-                viewport.canvas().drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(3));
+            engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
+                Offset barOffset = canvas.bounds().bottomLeft().add(0, -48);
+                canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(3));
                 Percent health = human.get(HealthComponent.class).health;
-                viewport.canvas().drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(3));
-                viewport.canvas().drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(viewport.canvas().width()-48), SpriteDrawOptions.scaled(3));
-                viewport.canvas().drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(viewport.canvas().width()-48), SpriteDrawOptions.scaled(3));
-                viewport.canvas().drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(48), SpriteDrawOptions.scaled(3));
-                viewport.canvas().drawLine(barOffset.add(96, 24), barOffset.add(viewport.canvas().width()-48, 24), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(3));
+                canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(3));
+                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(canvas.width() - 48), SpriteDrawOptions.scaled(3));
+                canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(canvas.width() - 48), SpriteDrawOptions.scaled(3));
+                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(48), SpriteDrawOptions.scaled(3));
+                canvas.drawLine(barOffset.add(96, 24), barOffset.add(canvas.width() - 48, 24), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(3));
             });
         }
     }

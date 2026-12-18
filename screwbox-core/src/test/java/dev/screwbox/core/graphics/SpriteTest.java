@@ -1,6 +1,7 @@
 package dev.screwbox.core.graphics;
 
 import dev.screwbox.core.Duration;
+import dev.screwbox.core.Percent;
 import dev.screwbox.core.Time;
 import dev.screwbox.core.assets.Asset;
 import org.junit.jupiter.api.Test;
@@ -354,5 +355,15 @@ class SpriteTest {
         animated.compileShader(ShaderBundle.WATER);
 
         assertThat(animated.isShaderCompiled(ShaderBundle.GREYSCALE)).isFalse();
+    }
+
+    @Test
+    void frame_fullProgressWithMultipleFrames_returnsLastFrame() {
+        assertThat(ANIMATED_SPRITE.frame(Percent.max())).isEqualTo(ANIMATED_SPRITE.frame(3));
+    }
+
+    @Test
+    void frame_noProgressWithMultipleFrames_returnsFirstFrame() {
+        assertThat(ANIMATED_SPRITE.frame(Percent.zero())).isEqualTo(ANIMATED_SPRITE.frame(0));
     }
 }
