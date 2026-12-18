@@ -27,6 +27,9 @@ import static dev.screwbox.core.assets.Asset.asset;
 @ExecutionOrder(Order.DEBUG_OVERLAY)
 public class HudSystem implements EntitySystem {
 
+    private static final int HUD_SCALE = 2;
+    private static final int TILE_SIZE = 16 * HUD_SCALE;
+
     private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, AttackComponent.class);
     private static final Cache<String, Sprite> COLORIZED_HUD_ELEMENTS = new Cache<>();
 
@@ -45,14 +48,14 @@ public class HudSystem implements EntitySystem {
             var reload = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
-                Offset barOffset = canvas.bounds().bottomLeft().add(0, -48);
-                canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(3));
+                Offset barOffset = canvas.bounds().bottomLeft().add(0, -TILE_SIZE);
+                canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
                 Percent health = human.get(HealthComponent.class).health;
-                canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(3));
-                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(canvas.width() - 48), SpriteDrawOptions.scaled(3));
-                canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(canvas.width() - 48), SpriteDrawOptions.scaled(3));
-                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(48), SpriteDrawOptions.scaled(3));
-                canvas.drawLine(barOffset.add(96, 24), barOffset.add(canvas.width() - 48, 24), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(3));
+                canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(canvas.width() - TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(canvas.width() - TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));
             });
         }
     }
