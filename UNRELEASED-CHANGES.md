@@ -3,6 +3,9 @@
 - Stroke width of rectangles scales with zoom
 - `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
 - Cast raycast relative to start position
+- Retrieve frame from animated sprite using progress value
+- Use custom keys or aliases to move around using four keys in `Keyboard`
+- Retrieve prgress of `Scheduler` tick
 
 ### 🪛 Bug Fixes
 
@@ -11,6 +14,7 @@
 ### 🧽 Cleanup & refactoring
 
 - Added `ListUtil.emptyWhenNull(List)`
+- Access top right, bottom left and bottom right cornor of `ScreenBounds`
 
 ### 📦 Dependency updates
 

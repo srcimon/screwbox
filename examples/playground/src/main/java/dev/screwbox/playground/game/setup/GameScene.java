@@ -99,7 +99,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
     private void configureSplitScreen(final Graphics graphics) {
         if (gameConfig.humanPlayerCount() > 1) {
-            graphics.enableSplitScreenMode(SplitScreenOptions.viewports(gameConfig.humanPlayerIds().size()));
+            graphics.enableSplitScreenMode(SplitScreenOptions.viewports(gameConfig.humanPlayerIds().size()).padding(0));
         } else {
             graphics.disableSplitScreenMode();
         }

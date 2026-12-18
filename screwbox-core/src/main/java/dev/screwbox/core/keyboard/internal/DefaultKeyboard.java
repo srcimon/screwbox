@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import static dev.screwbox.core.keyboard.Key.*;
+import static dev.screwbox.core.keyboard.Key.BACKSPACE;
 import static java.util.Objects.nonNull;
 import static java.util.Objects.requireNonNull;
 
@@ -156,17 +156,29 @@ public class DefaultKeyboard implements Keyboard, Updatable, KeyListener, Window
 
     @Override
     public Vector wsadMovement(final double length) {
-        return Vector.of(
-                axisSign(Key.A, Key.D),
-                axisSign(Key.W, Key.S))
-            .length(length);
+        return fourKeyMovement(Key.A, Key.D, Key.W, Key.S, length);
     }
 
     @Override
     public Vector arrowKeysMovement(final double length) {
+        return fourKeyMovement(Key.ARROW_LEFT, Key.ARROW_RIGHT, Key.ARROW_UP, Key.ARROW_DOWN, length);
+    }
+
+    @Override
+    public Vector fourKeyMovement(final Enum<?> leftAlias, final Enum<?> rightAlias, final Enum<?> upAlias, final Enum<?> downAlias, double length) {
+        return fourKeyMovement(
+            forceKeyForAlias(leftAlias),
+            forceKeyForAlias(rightAlias),
+            forceKeyForAlias(upAlias),
+            forceKeyForAlias(downAlias),
+            length);
+    }
+
+    @Override
+    public Vector fourKeyMovement(final Key left, final Key right, final Key up, final Key down, final double length) {
         return Vector.of(
-                axisSign(Key.ARROW_LEFT, Key.ARROW_RIGHT),
-                axisSign(Key.ARROW_UP, Key.ARROW_DOWN))
+                axisSign(left, right),
+                axisSign(up, down))
             .length(length);
     }
 

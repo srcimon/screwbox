@@ -14,8 +14,14 @@ import java.util.List;
 
 public class PlaygroundApp {
 
+    //TODO get inspiration at https://www.youtube.com/watch?v=8DfiTCvncQY
+
     public static void main(String[] args) {
         Engine screwBox = ScrewBox.createEngine("Playground");
+        screwBox.assets()
+            .enableLogging()
+            .prepareEngineAssetsAsync()
+            .prepareClassPackage(PlaygroundApp.class);
 
         GameConfig gameConfig = new GameConfig(List.of(
             new GameConfig.TeamConfig("Blue Team", Color.BLUE, List.of(
@@ -31,10 +37,6 @@ public class PlaygroundApp {
                 new GameConfig.PlayerConfig(null, true, "Laurel")
             ))),
             Duration.ofSeconds(2), Asset.asset(() -> Map.fromJson("maps/ctf_turbine.json")));
-
-        screwBox.assets()
-            .enableLogging()
-            .prepareEngineAssetsAsync();
 
         screwBox.scenes()
             .add(new GameScene(gameConfig))

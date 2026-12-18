@@ -1,0 +1,66 @@
+package dev.screwbox.playground.game.teams.health;
+
+import dev.screwbox.core.Engine;
+import dev.screwbox.core.Percent;
+import dev.screwbox.core.assets.Asset;
+import dev.screwbox.core.environment.Archetype;
+import dev.screwbox.core.environment.EntitySystem;
+import dev.screwbox.core.environment.ExecutionOrder;
+import dev.screwbox.core.environment.Order;
+import dev.screwbox.core.graphics.Color;
+import dev.screwbox.core.graphics.Offset;
+import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.graphics.Viewport;
+import dev.screwbox.core.graphics.options.SpriteDrawOptions;
+import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
+import dev.screwbox.core.utils.Cache;
+import dev.screwbox.playground.game.teams.HumanComponent;
+import dev.screwbox.playground.game.teams.PlayerComponent;
+import dev.screwbox.playground.game.teams.TeamInfoComponent;
+import dev.screwbox.playground.game.teams.ai.AttackComponent;
+import dev.screwbox.tiled.Tileset;
+
+import java.util.function.Supplier;
+
+import static dev.screwbox.core.assets.Asset.asset;
+
+@ExecutionOrder(Order.DEBUG_OVERLAY)
+public class HudSystem implements EntitySystem {
+
+    private static final int HUD_SCALE = 2;
+    private static final int TILE_SIZE = 16 * HUD_SCALE;
+
+    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, AttackComponent.class);
+    private static final Cache<String, Sprite> COLORIZED_HUD_ELEMENTS = new Cache<>();
+
+    private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
+    private static final Asset<Sprite> HEALTH = asset(() -> TILESET.get().findByName("health"));
+    private static final Asset<Sprite> HEALTHBAR = asset(() -> TILESET.get().findByName("healthbar"));
+    private static final Asset<Sprite> RELOAD = asset(() -> TILESET.get().findByName("reload"));
+    private static final Asset<Sprite> RELOADBAR = asset(() -> TILESET.get().findByName("reloadbar"));
+    private static final Asset<Sprite> EMPTY = asset(() -> TILESET.get().findByName("empty"));
+    private static final Asset<Sprite> FILLER = asset(() -> TILESET.get().findByName("filler"));
+
+    @Override
+    public void update(Engine engine) {
+        for (final var human : engine.environment().fetchAll(HUMANS)) {
+            var viewportId = human.get(HumanComponent.class).viewportId;
+            var reload = human.get(AttackComponent.class).scheduler.progress(engine.loop().time());
+            final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
+            engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
+                Offset barOffset = Offset.at(0, canvas.height() - TILE_SIZE);
+                canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
+                Percent health = human.get(HealthComponent.class).health;
+                canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(canvas.width() - TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(canvas.width() - TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));
+            });
+        }
+    }
+
+    private Sprite colorize(Supplier<Sprite> sprite, Color color, String name) {
+        return COLORIZED_HUD_ELEMENTS.getOrElse(name + color.rgb(), () -> sprite.get().replaceColor(Color.MAGENTA, color.opacity(0.4)).replaceColor(Color.YELLOW, color.opacity(0.15)));
+    }
+}

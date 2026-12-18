@@ -155,4 +155,31 @@ public record ScreenBounds(Offset offset, Size size) implements Sizeable {
             ? this
             : new ScreenBounds(x() + x, y() + y, width(), height());
     }
+
+    /**
+     * Returns the bottom left cornor of the bounds.
+     *
+     * @since 3.44.0
+     */
+    public Offset bottomLeft() {
+        return Offset.at(x(), maxY());
+    }
+
+    /**
+     * Returns the bottom right cornor of the bounds.
+     *
+     * @since 3.44.0
+     */
+    public Offset bottomRight() {
+        return Offset.at(maxX(), maxY());
+    }
+
+    /**
+     * Returns the top right cornor of the bounds.
+     *
+     * @since 3.44.0
+     */
+    public Offset topRight() {
+        return Offset.at(maxX(), y());
+    }
 }
