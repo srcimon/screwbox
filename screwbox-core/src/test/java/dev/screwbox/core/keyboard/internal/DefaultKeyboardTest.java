@@ -44,8 +44,8 @@ class DefaultKeyboardTest {
     @Test
     void stopRecording_notRecording_throwsException() {
         assertThatThrownBy(() -> keyboard.stopRecording())
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("keyboard is not recording");
+            .isInstanceOf(IllegalStateException.class)
+            .hasMessage("keyboard is not recording");
     }
 
     @Test
@@ -230,12 +230,12 @@ class DefaultKeyboardTest {
 
     @ParameterizedTest
     @CsvSource({
-            "W, 0, -16",
-            "WS, 0, 0",
-            "AD, 0, 0",
-            "AS, -11.3, 11.3",
-            "XZ, 0, 0",
-            "D, 16, 0"
+        "W, 0, -16",
+        "WS, 0, 0",
+        "AD, 0, 0",
+        "AS, -11.3, 11.3",
+        "XZ, 0, 0",
+        "D, 16, 0"
     })
     void wsadMovement_keysPressed_returnsMovement(String pressedKeys, double expectedX, double expectedY) {
         for (char character : pressedKeys.toCharArray()) {
@@ -253,10 +253,10 @@ class DefaultKeyboardTest {
 
     @ParameterizedTest
     @CsvSource({
-            "ARROW_UP, 0, -40",
-            "ARROW_DOWN, 0, 40",
-            "ARROW_LEFT, -40, 0",
-            "ARROW_RIGHT, 40, 0",
+        "ARROW_UP, 0, -40",
+        "ARROW_DOWN, 0, 40",
+        "ARROW_LEFT, -40, 0",
+        "ARROW_RIGHT, 40, 0",
     })
     void arrowKeyMovement_keysPressed_returnsMovement(Key pressedKey, double expectedX, double expectedY) {
         mockKeyPress(pressedKey);
@@ -264,6 +264,31 @@ class DefaultKeyboardTest {
         keyboard.update();
 
         Vector result = keyboard.arrowKeysMovement(40);
+
+        assertThat(result.x()).isEqualTo(expectedX);
+        assertThat(result.y()).isEqualTo(expectedY);
+    }
+
+    enum CustomFourKeys {
+        @DefaultKey(Key.J) LEFT,
+        @DefaultKey(Key.L) RIGHT,
+        @DefaultKey(Key.I) UP,
+        @DefaultKey(Key.K) DOWN,
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "I, 0, -51",
+        "K, 0, 51",
+        "J, -51, 0",
+        "L, 51, 0",
+    })
+    void fourKeyMovement_customControlSet_returnsResultVector(Key pressedKey, double expectedX, double expectedY) {
+        mockKeyPress(pressedKey);
+
+        keyboard.update();
+
+        Vector result = keyboard.fourKeyMovement(CustomFourKeys.LEFT, CustomFourKeys.RIGHT, CustomFourKeys.UP, CustomFourKeys.DOWN, 51);
 
         assertThat(result.x()).isEqualTo(expectedX);
         assertThat(result.y()).isEqualTo(expectedY);
@@ -295,22 +320,22 @@ class DefaultKeyboardTest {
     @Test
     void bindAlias_aliasNull_throwsException() {
         assertThatThrownBy(() -> keyboard.bindAlias(null, Key.NUMBER_1))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("alias must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("alias must not be null");
     }
 
     @Test
     void bindAlias_keyNull_throwsException() {
         assertThatThrownBy(() -> keyboard.bindAlias(MyControls.JUMP, null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("key must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("key must not be null");
     }
 
     @Test
     void isDown_noBindingForEnumValue_throwsException() {
         assertThatThrownBy(() -> keyboard.isDown(MyControls.LEFT))
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("missing key binding for MyControls.LEFT");
+            .isInstanceOf(IllegalStateException.class)
+            .hasMessage("missing key binding for MyControls.LEFT");
     }
 
     @Test
@@ -321,8 +346,8 @@ class DefaultKeyboardTest {
     @Test
     void isDown_aliasNull_throwsException() {
         assertThatThrownBy(() -> keyboard.isDown((MyControls) null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("alias must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("alias must not be null");
     }
 
     @Test
@@ -333,8 +358,8 @@ class DefaultKeyboardTest {
     @Test
     void isPressed_aliasNull_throwsException() {
         assertThatThrownBy(() -> keyboard.isPressed((MyControls) null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("alias must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("alias must not be null");
     }
 
     @Test
@@ -367,6 +392,7 @@ class DefaultKeyboardTest {
 
         assertThat(keyboard.axisSign(DefaultControlSet.LEFT, DefaultControlSet.RIGHT)).isZero();
     }
+
 
     private void mockKeyRelease(Key key) {
         when(keyEvent.getKeyCode()).thenReturn(key.code());
