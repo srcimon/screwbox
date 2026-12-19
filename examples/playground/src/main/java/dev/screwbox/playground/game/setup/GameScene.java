@@ -31,13 +31,15 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         engine.graphics().camera().setZoomRestriction(1, 8).setZoom(4);
         engine.graphics().light().setAmbientLight(Percent.of(0.2));
         engine.audio().configuration().setSoundRange(196);
-        engine.graphics().configuration().setResolution(1440, 810);
+
         engine.ui()
             .setNotificationSound(null)
             .setNotificationTimeout(Duration.ofSeconds(3))
             .setNotificationDesign(new InGameNotificationDesign(gameConfig.teams()));
 
         engine.graphics().configuration()
+            .setResolution(1440, 810)
+
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
