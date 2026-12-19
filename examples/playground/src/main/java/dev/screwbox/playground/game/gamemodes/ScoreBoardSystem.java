@@ -9,6 +9,7 @@ import dev.screwbox.core.environment.ExecutionOrder;
 import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
+import dev.screwbox.core.utils.Validate;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 
 import java.util.List;
@@ -31,12 +32,8 @@ public class ScoreBoardSystem implements EntitySystem {
     }
 
     public static Offset calculateTeamPosition(int teamIndex, int teamCount, int screenWidth, int cardWidth, int gap, int topMargin) {
-        if (teamCount < 1 || teamCount > 4) {
-            throw new IllegalArgumentException("Team count must be between 1 and 4");
-        }
-        if (teamIndex < 0 || teamIndex >= teamCount) {
-            throw new IllegalArgumentException("Team index must be between 0 and " + (teamCount - 1));
-        }
+        Validate.range(teamCount, 1, 4, "team count must be between 1 and 4");
+        Validate.range(teamIndex, 0, teamCount - 1, "team index must be between 1 and " + (teamCount - 1));
 
         int totalWidth = (teamCount * cardWidth) + ((teamCount - 1) * gap);
         int startX = (screenWidth - totalWidth) / 2;
