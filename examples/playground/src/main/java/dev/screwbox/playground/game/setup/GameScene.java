@@ -39,7 +39,6 @@ public record GameScene(GameConfig gameConfig) implements Scene {
 
         engine.graphics().configuration()
             .setResolution(1440, 810)
-
             .setIndirectLightIntensity(Percent.quarter())
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
