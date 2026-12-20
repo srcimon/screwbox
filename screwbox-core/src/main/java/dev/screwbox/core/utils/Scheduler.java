@@ -137,7 +137,7 @@ public class Scheduler implements Serializable {
      *
      * @since 3.41.0
      */
-    public void skipUntil(final Time time) {
+    public void suspendUntil(final Time time) {
         if (nextTick.isBefore(time)) {
             nextTick = time;
         }

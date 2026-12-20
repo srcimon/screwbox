@@ -120,19 +120,19 @@ class SchedulerTest {
     }
 
     @Test
-    void skipUntil_timeInFuture_noTickBefore() {
+    void suspendUntil_timeInFuture_noTickBefore() {
         Time targetTime = Duration.ofSeconds(10).addTo(Time.now());
 
-        scheduler.skipUntil(targetTime);
+        scheduler.suspendUntil(targetTime);
 
         assertThat(scheduler.isTick()).isFalse();
     }
 
     @Test
-    void skipUntil_timeInPast_leavesSchedulerUnchanged() {
+    void suspendUntil_timeInPast_leavesSchedulerUnchanged() {
         Time targetTime = Duration.ofSeconds(-10).addTo(Time.now());
 
-        scheduler.skipUntil(targetTime);
+        scheduler.suspendUntil(targetTime);
 
         assertThat(scheduler.isTick()).isTrue();
     }
