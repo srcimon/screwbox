@@ -23,7 +23,6 @@ public class ShotSystem implements EntitySystem {
                     if (target.get(PlayerComponent.class).teamId != invulnerableTeam) {
                         var healthComponent = target.get(HealthComponent.class);
                         healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
-
                         engine.environment().remove(shot);
                     }
                 }
