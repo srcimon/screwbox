@@ -7,8 +7,8 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
-import dev.screwbox.playground.game.teams.attacks.AttackIntentComponent;
-import dev.screwbox.playground.game.teams.attacks.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.AttackIntentComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 
 import java.util.List;
 

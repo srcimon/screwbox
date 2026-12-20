@@ -16,7 +16,7 @@ import dev.screwbox.playground.game.teams.humans.controls.PlayerTwoControlSet;
 import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
-import dev.screwbox.playground.game.teams.attacks.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {

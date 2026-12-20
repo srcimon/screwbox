@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams.attacks;
+package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Component;

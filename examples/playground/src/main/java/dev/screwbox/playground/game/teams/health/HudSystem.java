@@ -17,7 +17,7 @@ import dev.screwbox.core.utils.Cache;
 import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
-import dev.screwbox.playground.game.teams.attacks.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 import dev.screwbox.tiled.Tileset;
 
 import java.util.function.Supplier;

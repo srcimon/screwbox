@@ -17,7 +17,7 @@ import dev.screwbox.core.environment.ai.Objective;
 import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
 import dev.screwbox.playground.game.teams.bots.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
-import dev.screwbox.playground.game.teams.attacks.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 import dev.screwbox.playground.game.teams.bots.DefenseSpotComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 

@@ -4,8 +4,8 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
-import dev.screwbox.playground.game.teams.attacks.AttackIntentComponent;
-import dev.screwbox.playground.game.teams.attacks.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.AttackIntentComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 
 public class HumanAttackSystem implements EntitySystem {
 

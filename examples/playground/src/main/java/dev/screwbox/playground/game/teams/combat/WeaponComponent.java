@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams.attacks;
+package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.utils.Scheduler;
