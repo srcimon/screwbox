@@ -21,7 +21,6 @@ import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import static java.util.Objects.nonNull;
 
