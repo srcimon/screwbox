@@ -16,7 +16,7 @@ import dev.screwbox.playground.game.teams.humans.controls.PlayerTwoControlSet;
 import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
-import dev.screwbox.playground.game.teams.attacks.AttackComponent;
+import dev.screwbox.playground.game.teams.attacks.WeaponStateComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
@@ -31,7 +31,7 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new OccluderComponent(false))
             .add(new HealthComponent())
             .add(new CornerSlideComponent(), config -> config.graceDistance = 16)
-            .add(new AttackComponent())
+            .add(new WeaponStateComponent())
             .add(new HumanAttackComponent(), config -> {
                 config.upAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_UP : PlayerTwoControlSet.ATTACK_UP;
                 config.downAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_DOWN : PlayerTwoControlSet.ATTACK_DOWN;
