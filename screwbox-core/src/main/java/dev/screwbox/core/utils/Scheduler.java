@@ -98,12 +98,12 @@ public class Scheduler implements Serializable {
      * @see Loop#time()
      */
     public boolean isTick(final Time time) {
-        final boolean isNow = nextTick.isUnset() || time.isAfter(nextTick);
-        if (isNow) {
+        if (nextTick.isUnset() || time.isAfter(nextTick)) {
             restart(time);
             lastTick = time;
+            return true;
         }
-        return isNow;
+        return false;
     }
 
     /**
@@ -143,7 +143,11 @@ public class Scheduler implements Serializable {
         }
     }
 
-    //TODO new feature
+    /**
+     * Restarts the scheduler at the specified time. Will suspend the scheduler until the specified time.
+     *
+     * @since 3.44.0
+     */
     public void restart(final Time time) {
         if (jitter.isNone()) {
             nextTick = interval.addTo(time);
