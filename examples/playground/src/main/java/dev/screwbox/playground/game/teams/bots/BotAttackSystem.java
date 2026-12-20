@@ -23,30 +23,32 @@ public class BotAttackSystem implements EntitySystem {
         final var targets = engine.environment().fetchAll(TARGETS);
 
         for (final var attacker : attackers) {
-            if (!attacker.hasComponent(AttackIntentComponent.class)) {
-                final var weapon = attacker.get(WeaponComponent.class);
-                if (weapon.isReady) {
-                    tryToAttack(engine, attacker, targets);
+            processAttacker(engine, attacker, targets);
+        }
+    }
+
+    private static void processAttacker(Engine engine, Entity attacker, List<Entity> targets) {
+        if (!attacker.hasComponent(AttackIntentComponent.class)) {
+            final var weapon = attacker.get(WeaponComponent.class);
+            if (weapon.isReady) {
+                var botConfig = attacker.get(BotComponent.class);
+                var memberConfig = attacker.get(PlayerComponent.class);
+                for (final var target : targets.stream().filter(target -> target.get(PlayerComponent.class).teamId != memberConfig.teamId).toList()) {
+                    if (attacker.position().distanceTo(target.position()) < botConfig.range) {
+                        final var leadPoistion = target.position().add(target.get(PhysicsComponent.class).velocity.multiply(0.5));
+                        final var isFree = engine.navigation().raycastFrom(attacker.position())
+                            .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
+                            .ignoringEntities(target, attacker)
+                            .castingTo(leadPoistion)
+                            .noHit();
+                        if (isFree) {
+                            attacker.add(new AttackIntentComponent(leadPoistion.subtract(attacker.position())));
+                            return;
+                        }
+                    }
                 }
             }
         }
     }
 
-    private static void tryToAttack(Engine engine, Entity attacker, List<Entity> targets) {
-        var botConfig = attacker.get(BotComponent.class);
-        var memberConfig = attacker.get(PlayerComponent.class);
-        for (final var target : targets.stream().filter(target -> target.get(PlayerComponent.class).teamId != memberConfig.teamId).toList()) {
-            if (attacker.position().distanceTo(target.position()) < botConfig.range) {
-                final var leadPoistion = target.position().add(target.get(PhysicsComponent.class).velocity.multiply(0.5));
-                final var isFree = engine.navigation().raycastFrom(attacker.position())
-                    .checkingFor(Archetype.ofSpacial(ColliderComponent.class))
-                    .ignoringEntities(target, attacker)
-                    .castingTo(leadPoistion)
-                    .noHit();
-                if (isFree) {
-                    attacker.add(new AttackIntentComponent(leadPoistion.subtract(attacker.position())));
-                }
-            }
-        }
-    }
 }

@@ -42,6 +42,7 @@ public class FireWeaponSystem implements EntitySystem {
             var weapon = fireringEntity.get(WeaponComponent.class);
             weapon.isReady = false;
             weapon.amuniation--;
+            weapon.reloadScheduler.restart(engine.loop().time());
         }
     }
 }

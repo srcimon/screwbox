@@ -100,12 +100,7 @@ public class Scheduler implements Serializable {
     public boolean isTick(final Time time) {
         final boolean isNow = nextTick.isUnset() || time.isAfter(nextTick);
         if (isNow) {
-            if (jitter.isNone()) {
-                nextTick = interval.addTo(time);
-            } else {
-                final long nextJitterNanos = RANDOM.nextLong(-jitter.nanos(), jitter.nanos());
-                nextTick = interval.add(Duration.ofNanos(nextJitterNanos)).addTo(time);
-            }
+            restart(time);
             lastTick = time;
         }
         return isNow;
@@ -145,6 +140,16 @@ public class Scheduler implements Serializable {
     public void skipUntil(final Time time) {
         if (nextTick.isBefore(time)) {
             nextTick = time;
+        }
+    }
+
+    //TODO new feature
+    public void restart(final Time time) {
+        if (jitter.isNone()) {
+            nextTick = interval.addTo(time);
+        } else {
+            final long nextJitterNanos = RANDOM.nextLong(-jitter.nanos(), jitter.nanos());
+            nextTick = interval.add(Duration.ofNanos(nextJitterNanos)).addTo(time);
         }
     }
 
