@@ -3,11 +3,17 @@ package dev.screwbox.core.graphics.internal;
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.RenderingApi;
 import dev.screwbox.core.graphics.GraphicsConfiguration;
+import dev.screwbox.core.graphics.ScreenBounds;
+import dev.screwbox.core.graphics.SplitScreenOptions;
+import dev.screwbox.core.graphics.internal.renderer.DefaultRenderer;
 import dev.screwbox.core.graphics.internal.renderer.RenderPipeline;
+import dev.screwbox.core.graphics.light.Light;
+import dev.screwbox.core.graphics.postprocessing.PostProcessing;
+import dev.screwbox.core.graphics.smoke.Smoke;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoSettings;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,8 +28,25 @@ class DefaultGraphicsTest {
     @Mock
     RenderPipeline renderPipeline;
 
-    @Spy
-    GraphicsConfiguration configuration = new GraphicsConfiguration(RenderingApi.DIRECT_3D);
+    @Mock
+    DefaultScreen screen;
+
+    @Mock
+    PostProcessing postProcessing;
+
+    @Mock
+    Light light;
+
+    @Mock
+    Smoke smoke;
+
+    @BeforeEach
+    void setUp() {
+        GraphicsConfiguration configuration = new GraphicsConfiguration(RenderingApi.DIRECT_3D);
+        DefaultCanvas canvas = new DefaultCanvas(new DefaultRenderer(), new ScreenBounds(0, 0, 640, 480));
+        DefaultViewport viewport = new DefaultViewport(canvas, new DefaultCamera(canvas));
+        graphics = new DefaultGraphics(configuration, screen, renderPipeline, new ViewportManager(viewport, renderPipeline), postProcessing, light, smoke);
+    }
 
     @Test
     void renderDuration_returnsRenderDurationFromPipeline() {
@@ -35,5 +58,11 @@ class DefaultGraphicsTest {
     void renderTaskCount_returnsRenderTaskCountFromPipeline() {
         when(renderPipeline.renderTaskCount()).thenReturn(413);
         assertThat(graphics.renderTaskCount()).isEqualTo(413);
+    }
+
+    @Test
+    void enableSplitScreenMode_twoViewports_setsSplitScreenModeEnabled() {
+        graphics.enableSplitScreenMode(SplitScreenOptions.viewports(2));
+        assertThat(graphics.isSplitScreenModeEnabled()).isTrue();
     }
 }
