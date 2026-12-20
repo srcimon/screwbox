@@ -7,6 +7,8 @@ import dev.screwbox.core.audio.SoundOptions;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
+import dev.screwbox.core.environment.ExecutionOrder;
+import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.core.TransformComponent;
 import dev.screwbox.core.environment.light.GlowComponent;
 import dev.screwbox.core.environment.light.PointLightComponent;
@@ -17,9 +19,10 @@ import dev.screwbox.core.graphics.SpriteBundle;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
+@ExecutionOrder(Order.SIMULATION_LATE)
 public class FireWeaponSystem implements EntitySystem {
 
-    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class);
+    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, WeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -36,6 +39,9 @@ public class FireWeaponSystem implements EntitySystem {
                 .add(new TransformComponent(Bounds.atPosition(fireringEntity.position(), 4, 4)))
             );
             fireringEntity.remove(AttackIntentComponent.class);
+            var weapon = fireringEntity.get(WeaponComponent.class);
+            weapon.isReady = false;
+            weapon.amuniation--;
         }
     }
 }
