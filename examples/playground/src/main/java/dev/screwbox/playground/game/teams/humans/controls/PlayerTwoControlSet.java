@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.controls;
+package dev.screwbox.playground.game.teams.humans.controls;
 
 import dev.screwbox.core.keyboard.DefaultKey;
 import dev.screwbox.core.keyboard.Key;

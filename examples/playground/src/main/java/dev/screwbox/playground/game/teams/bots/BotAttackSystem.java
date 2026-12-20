@@ -1,15 +1,13 @@
 package dev.screwbox.playground.game.teams.bots;
 
 import dev.screwbox.core.Engine;
-import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
-import dev.screwbox.core.environment.rendering.RenderComponent;
-import dev.screwbox.playground.game.GameFunctions;
-import dev.screwbox.playground.game.attacks.AttackComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
+import dev.screwbox.playground.game.teams.attacks.AttackComponent;
+import dev.screwbox.playground.game.teams.attacks.AttackIntentComponent;
 
 public class BotAttackSystem implements EntitySystem {
 
@@ -33,9 +31,7 @@ public class BotAttackSystem implements EntitySystem {
                         .castingTo(leadPoistion)
                         .noHit();
                     if (isFree && config.scheduler.isTick(engine.loop().time())) {
-                        Vector velocity = leadPoistion.subtract(attacker.position()).length(120);
-                        Vector position = attacker.position();
-                        GameFunctions.triggerShot(engine, memberConfig.teamId, velocity, position, attacker.get(RenderComponent.class).options.drawOrder());
+                        attacker.addIfNotPresent(new AttackIntentComponent(leadPoistion.subtract(attacker.position())));
                     }
                 }
             }
