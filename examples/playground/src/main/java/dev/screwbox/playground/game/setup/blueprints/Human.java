@@ -14,9 +14,9 @@ import dev.screwbox.core.environment.rendering.CameraTargetComponent;
 import dev.screwbox.playground.game.controls.PlayerOneControlSet;
 import dev.screwbox.playground.game.controls.PlayerTwoControlSet;
 import dev.screwbox.playground.game.setup.GameConfig;
-import dev.screwbox.playground.game.teams.HumanComponent;
-import dev.screwbox.playground.game.teams.HumanAttackComponent;
-import dev.screwbox.playground.game.teams.ai.AttackComponent;
+import dev.screwbox.playground.game.teams.humans.HumanComponent;
+import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
+import dev.screwbox.playground.game.attacks.AttackComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {

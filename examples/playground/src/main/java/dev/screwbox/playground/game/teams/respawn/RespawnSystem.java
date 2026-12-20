@@ -14,7 +14,7 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.utils.ListUtil;
-import dev.screwbox.playground.game.teams.HumanComponent;
+import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;

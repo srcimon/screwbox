@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams;
+package dev.screwbox.playground.game.teams.bots;
 
 import dev.screwbox.core.environment.Component;
 

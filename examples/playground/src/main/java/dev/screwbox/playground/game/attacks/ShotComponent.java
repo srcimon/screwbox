@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams.ai;
+package dev.screwbox.playground.game.attacks;
 
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Component;

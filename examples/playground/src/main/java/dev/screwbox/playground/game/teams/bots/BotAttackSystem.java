@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams.ai;
+package dev.screwbox.playground.game.teams.bots;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Vector;
@@ -8,7 +8,7 @@ import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.playground.game.GameFunctions;
-import dev.screwbox.playground.game.teams.BotComponent;
+import dev.screwbox.playground.game.attacks.AttackComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
 public class BotAttackSystem implements EntitySystem {

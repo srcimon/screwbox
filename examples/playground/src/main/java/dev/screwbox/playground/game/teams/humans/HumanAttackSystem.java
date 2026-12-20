@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams;
+package dev.screwbox.playground.game.teams.humans;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Vector;
@@ -6,7 +6,8 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.playground.game.GameFunctions;
-import dev.screwbox.playground.game.teams.ai.AttackComponent;
+import dev.screwbox.playground.game.attacks.AttackComponent;
+import dev.screwbox.playground.game.teams.PlayerComponent;
 
 public class HumanAttackSystem implements EntitySystem {
 

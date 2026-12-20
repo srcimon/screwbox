@@ -15,10 +15,10 @@ import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.gamemodes.ctf.FlagComponent;
 import dev.screwbox.core.environment.ai.Objective;
 import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
-import dev.screwbox.playground.game.teams.BotComponent;
+import dev.screwbox.playground.game.teams.bots.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
-import dev.screwbox.playground.game.teams.ai.AttackComponent;
-import dev.screwbox.playground.game.teams.ai.DefenseSpotComponent;
+import dev.screwbox.playground.game.attacks.AttackComponent;
+import dev.screwbox.playground.game.teams.bots.DefenseSpotComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.List;

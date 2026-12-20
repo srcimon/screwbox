@@ -3,7 +3,7 @@ package dev.screwbox.playground.game.setup.blueprints;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.AdvancedBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
-import dev.screwbox.playground.game.teams.ai.DefenseSpotComponent;
+import dev.screwbox.playground.game.teams.bots.DefenseSpotComponent;
 import dev.screwbox.tiled.GameObject;
 
 public class DefenseSpot implements AdvancedBlueprint<GameObject> {

@@ -14,7 +14,7 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.SpriteBundle;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
-import dev.screwbox.playground.game.teams.ai.ShotComponent;
+import dev.screwbox.playground.game.attacks.ShotComponent;
 
 public class GameFunctions {
 
