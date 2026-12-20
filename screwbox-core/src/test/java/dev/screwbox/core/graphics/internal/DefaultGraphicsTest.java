@@ -65,4 +65,27 @@ class DefaultGraphicsTest {
         graphics.enableSplitScreenMode(SplitScreenOptions.viewports(2));
         assertThat(graphics.isSplitScreenModeEnabled()).isTrue();
     }
+
+    @Test
+    void disableSplitScreenMode_splitScreenModeEnabled_disablesSplitScreenMode() {
+        graphics.enableSplitScreenMode(SplitScreenOptions.viewports(2));
+
+        graphics.disableSplitScreenMode();
+
+        assertThat(graphics.isSplitScreenModeEnabled()).isFalse();
+    }
+
+    @Test
+    void viewport_secondViewportWithoutSplitscreen_isEmpty() {
+        assertThat(graphics.viewport(1)).isEmpty();
+    }
+
+    @Test
+    void viewport_secondViewportWithSplitscreen_isNotEmpty() {
+        graphics.enableSplitScreenMode(SplitScreenOptions.viewports(2));
+
+        assertThat(graphics.viewport(0)).isNotEmpty();
+        assertThat(graphics.viewport(1)).isNotEmpty();
+    }
+
 }
