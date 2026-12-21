@@ -221,8 +221,9 @@ public class DefaultLight implements Light, Updatable {
             throw new IllegalStateException("rendering lights is already in progress");
         }
         updateRendererWithStaticViewports(); // avoid camera motion in async rendering
-        renderInProgress = true;
+
         if (configuration.isLightEnabled()) {
+            renderInProgress = true;
             for (final var lightRenderer : renderers) {
                 if (!ambientLight.isMax()) {
                     final var light = lightRenderer.renderLight();
@@ -232,9 +233,10 @@ public class DefaultLight implements Light, Updatable {
                 }
                 lightRenderer.renderGlows();
             }
+            reinitializeRenderers();
+            renderInProgress = false;
         }
-        reinitializeRenderers();
-        renderInProgress = false;
+
         return this;
     }
 
