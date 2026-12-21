@@ -24,7 +24,10 @@ public class RenderWeaponSystem implements EntitySystem {
                     .rotateAroundCenter(entity.position(), entity.position().addX(weapon.length / 2.0))
                     .add(-weapon.sprite.width() / 2.0, -weapon.sprite.height() / 2.0);
                 boolean isFlipped = weapon.direction.degrees() >= 180 && weapon.direction.degrees() <= Angle.MAX_DEGREES;
-                engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize().flippedVertical(isFlipped).rotation(weapon.direction.addDegrees(-90)).drawOrder(weapon.drawOrder));
+                engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize()
+                    .flippedVertical(isFlipped)
+                    .rotation(weapon.direction.addDegrees(-90))
+                    .drawOrder(weapon.drawOrder));
             }
         }
     }
