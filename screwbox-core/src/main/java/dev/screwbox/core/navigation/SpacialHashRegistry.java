@@ -16,9 +16,9 @@ import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 
 /**
- * A registry that stores {@link Entity entities} by a hash of their position. Can speed up searches by position within
- * a large list of {@link Entity entities}. Does not consider {@link Entity#bounds() bounds}. Use {@link SpacialIndex}
- * for more convenient usage.
+ * A registry that stores {@link Entity entities} or anything else that {@link HasBounds has bounds} by a hash of their
+ * position. Can speed up searches by position within a large list of {@link Entity entities}.
+ * Does not consider {@link Entity#bounds() bounds}. Use {@link SpacialIndex} for more convenient usage.
  *
  * @see SpacialIndex
  * @since 3.27.0
@@ -27,7 +27,7 @@ public class SpacialHashRegistry<T extends HasBounds> {
 
     private final double cellSize;
     private final int tableSizeMinusOne;
-    private final List<T>[] entityTable;
+    private final List<T>[] indexTable;
 
     public SpacialHashRegistry(final double cellSize, final List<T> entities) {
         Validate.positive(cellSize, "cell size must be positive");
@@ -35,8 +35,8 @@ public class SpacialHashRegistry<T extends HasBounds> {
         // tableSize must be 2^x to avoid cpu heavy modulo on index calculation
         final var tableSize = MathUtil.nextHighestPowerOfTwoNumber(entities.size() * 2.0);
 
-        entityTable = new List[tableSize];
-        this.tableSizeMinusOne = entityTable.length - 1;
+        indexTable = new List[tableSize];
+        this.tableSizeMinusOne = indexTable.length - 1;
         for (final var entity : entities) {
             Vector position = entity.position();
             final int index = createIndex(position);
@@ -51,10 +51,10 @@ public class SpacialHashRegistry<T extends HasBounds> {
      */
     public List<T> queryBucket(final Vector position) {
         final int index = createIndex(position);
-        final List<T> entities = entityTable[index];
-        return isNull(entities)
+        final List<T> bucketContent = indexTable[index];
+        return isNull(bucketContent)
             ? emptyList()
-            : entities;
+            : bucketContent;
     }
 
     /**
@@ -73,9 +73,9 @@ public class SpacialHashRegistry<T extends HasBounds> {
                 int index = createIndex(x, y);
                 if (!alreadyProcessedIndexes.contains(index)) {
                     alreadyProcessedIndexes.add(index);
-                    final List<T> entities = entityTable[index];
-                    if (nonNull(entities)) {
-                        found.addAll(entities);
+                    final List<T> bucketContent = indexTable[index];
+                    if (nonNull(bucketContent)) {
+                        found.addAll(bucketContent);
                     }
                 }
 
@@ -107,12 +107,12 @@ public class SpacialHashRegistry<T extends HasBounds> {
     }
 
     private void registerToKey(final T entity, final int key) {
-        List<T> entities = entityTable[key];
-        if (isNull(entities)) {
-            entities = new ArrayList<>();
+        List<T> bucketContent = indexTable[key];
+        if (isNull(bucketContent)) {
+            bucketContent = new ArrayList<>();
         }
-        entities.add(entity);
-        entityTable[key] = entities;
+        bucketContent.add(entity);
+        indexTable[key] = bucketContent;
     }
 
 }

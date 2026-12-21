@@ -1,9 +1,9 @@
-package dev.screwbox.playground.game.teams;
+package dev.screwbox.playground.game.teams.bots;
 
 import dev.screwbox.core.environment.Component;
 
 public class BotComponent implements Component {
 
     public boolean isDefensive;
-
+    public double range = 140;
 }

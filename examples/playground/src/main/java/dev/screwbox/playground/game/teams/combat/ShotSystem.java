@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.teams.ai;
+package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
@@ -23,7 +23,6 @@ public class ShotSystem implements EntitySystem {
                     if (target.get(PlayerComponent.class).teamId != invulnerableTeam) {
                         var healthComponent = target.get(HealthComponent.class);
                         healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
-
                         engine.environment().remove(shot);
                     }
                 }

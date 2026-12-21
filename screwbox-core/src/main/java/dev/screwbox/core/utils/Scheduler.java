@@ -98,17 +98,12 @@ public class Scheduler implements Serializable {
      * @see Loop#time()
      */
     public boolean isTick(final Time time) {
-        final boolean isNow = nextTick.isUnset() || time.isAfter(nextTick);
-        if (isNow) {
-            if (jitter.isNone()) {
-                nextTick = interval.addTo(time);
-            } else {
-                final long nextJitterNanos = RANDOM.nextLong(-jitter.nanos(), jitter.nanos());
-                nextTick = interval.add(Duration.ofNanos(nextJitterNanos)).addTo(time);
-            }
+        if (nextTick.isUnset() || time.isAfter(nextTick)) {
+            restart(time);
             lastTick = time;
+            return true;
         }
-        return isNow;
+        return false;
     }
 
     /**
@@ -142,9 +137,23 @@ public class Scheduler implements Serializable {
      *
      * @since 3.41.0
      */
-    public void skipUntil(final Time time) {
+    public void suspendUntil(final Time time) {
         if (nextTick.isBefore(time)) {
             nextTick = time;
+        }
+    }
+
+    /**
+     * Restarts the scheduler at the specified time. Will suspend the scheduler until the specified time.
+     *
+     * @since 3.44.0
+     */
+    public void restart(final Time time) {
+        if (jitter.isNone()) {
+            nextTick = interval.addTo(time);
+        } else {
+            final long nextJitterNanos = RANDOM.nextLong(-jitter.nanos(), jitter.nanos());
+            nextTick = interval.add(Duration.ofNanos(nextJitterNanos)).addTo(time);
         }
     }
 
