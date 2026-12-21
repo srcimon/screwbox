@@ -101,12 +101,12 @@ public final class Polygon implements Serializable {
      */
     public Vector closestPoint(final Vector point) {
         Vector closest = firstNode();
-        double closestDistance = closest.distance(point);
+        double distanceSquared = closest.distanceSquared(point);
         for (final var segment : segments()) {
             final var closestOnSegment = segment.closestPoint(point);
-            if (closestOnSegment.distance(point) < closestDistance) {
+            if (closestOnSegment.distanceSquared(point) < distanceSquared) {
                 closest = closestOnSegment;
-                closestDistance = closestOnSegment.distance(point);
+                distanceSquared = closestOnSegment.distance(point);
             }
         }
         return closest;

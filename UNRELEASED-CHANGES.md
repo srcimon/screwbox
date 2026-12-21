@@ -6,6 +6,7 @@
 - Retrieve frame from animated sprite using progress value
 - Use custom keys or aliases to move around using four keys in `Keyboard`
 - Retrieve prgress of `Scheduler` tick
+- Added `Vector.distanceSquared(Vector)`
 
 ### 🪛 Bug Fixes
 
