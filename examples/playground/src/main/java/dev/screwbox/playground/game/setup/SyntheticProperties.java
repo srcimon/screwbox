@@ -16,10 +16,8 @@ public final class SyntheticProperties {
     private SyntheticProperties() {
     }
 
-    //TODO Move into MapPropertiesSupport
-    public static void enrichMapPropertiesWithTeamInfos(Environment environment, Map map) {
+    public static void enrichMapPropertiesWithTeamInfos(final Environment environment, final Map map) {
         for (final var team : environment.fetchAllHaving(TeamInfoComponent.class)) {
-            final Set<Properties> mapProperties = map.allProperties();
             final int entityId = team.forceId();
             final TeamInfoComponent teamInfo = team.get(TeamInfoComponent.class);
             final var targetTeam = String.valueOf(teamInfo.index);
@@ -27,7 +25,7 @@ public final class SyntheticProperties {
             final var teamId = String.valueOf(entityId);
             final var teamColor = teamInfo.color.hex();
 
-            for (final var properties : mapProperties) {
+            for (final var properties : map.allProperties()) {
                 properties.tryGetString("team")
                     .filter(value -> value.equals(targetTeam))
                     .ifPresent(sourceValue -> {
@@ -39,7 +37,6 @@ public final class SyntheticProperties {
         }
     }
 
-    //TODO Move into MapPropertiesSupport
     public static ImportCondition<GameObject, String> hasSyntheticProperties() {
         return sourceMatches(object -> object.hasProperty("team-id"));
     }
