@@ -374,14 +374,14 @@ public final class Polygon implements Serializable {
      * Returns the index of the node within the {@link Polygon} that is the nearest to the specified position.
      */
     public int nearestIndex(final Vector position) {
-        double nearestDistance = definitionNodes.getFirst().distance(position);
+        double nearestDistance = definitionNodes.getFirst().distanceSquared(position);
         int nearestIndex = 0;
         int index = 0;
         for (final var other : definitionNodes) {
-            final double distance = position.distance(other);
+            final double distance = position.distanceSquared(other);
             if (distance < nearestDistance) {
                 nearestIndex = index;
-                nearestDistance = other.distance(position);
+                nearestDistance = other.distanceSquared(position);
             }
             index++;
         }
