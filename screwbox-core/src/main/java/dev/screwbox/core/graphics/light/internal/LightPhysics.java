@@ -145,7 +145,7 @@ public class LightPhysics {
 
         final List<IndirectLight> lights = new ArrayList<>();
         final var relevantOccluders = allIntersecting(lightBox);
-        final double radius = lightBox.height() / 2.0;
+        final double radius = lightBox.extents().y();
         final var normal = createNormalOfLightBox(lightBox);
         for (double degrees = minAngle; degrees < maxAngle; degrees += configuration.indirectLightRaySpacing()) {
 
@@ -338,7 +338,7 @@ public class LightPhysics {
     }
 
     private static Line createNormalOfLightBox(final Bounds lightBox) {
-        return Line.normal(lightBox.position(), -lightBox.height() / 2.0);
+        return Line.normal(lightBox.position(), -lightBox.extents().y());
     }
 
     private static List<Line> calculateLightProbes(final DirectionalLightBox lightBox, final List<Occluder> lightOccluders) {
