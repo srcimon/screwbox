@@ -65,7 +65,6 @@ public class FireWeaponSystem implements EntitySystem {
                  g2d.drawImage(source, x, y, null);
 
             // Example drawing a rotated shape:
-
             return clone;
         }
     }
@@ -75,18 +74,17 @@ public class FireWeaponSystem implements EntitySystem {
             final var intent = fireringEntity.get(AttackIntentComponent.class);
             final var velocity = intent.direction.length(140);
             final var weapon = fireringEntity.get(EquippedWeaponComponent.class);
-            Angle renderAngle = weapon.direction.addDegrees(-90);
-            final Vector origin = renderAngle
+            final Vector origin = weapon.direction.addDegrees(-90)
                 .rotateAroundCenter(fireringEntity.position(), fireringEntity.position().addX(weapon.length));
 
             engine.audio().playSound(SoundBundle.PHASER, SoundOptions.playOnce().position(fireringEntity.position()));
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
                 .add(new ShotComponent(), shot -> shot.teamId = fireringEntity.get(PlayerComponent.class).teamId)
-                .add(new SpotLightComponent(30, Color.WHITE.opacity(0.5)))
-                .add(new GlowComponent(20, Color.WHITE.opacity(0.3)), glow -> glow.lensFlare = null)
+                .add(new SpotLightComponent(30, Color.YELLOW.opacity(0.5)))
+                .add(new GlowComponent(20, Color.ORANGE.opacity(0.1)), glow -> glow.lensFlare = null)
                 .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
-                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((renderAngle.degrees() / 360))))//TODO Angle.percent()
+                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()
                     ))
                 .add(new PhysicsComponent(velocity), p -> p.ignoreCollisions = true)
                 .add(new TransformComponent(Bounds.atPosition(origin, 4, 4)))
