@@ -6,7 +6,7 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.utils.Scheduler;
 import dev.screwbox.tiled.Tileset;
 
-public class WeaponComponent implements Component {
+public class EquippedWeaponComponent implements Component {
 
     public int drawOrder;
     public Sprite sprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");

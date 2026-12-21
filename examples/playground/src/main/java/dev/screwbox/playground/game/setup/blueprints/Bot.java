@@ -17,7 +17,7 @@ import dev.screwbox.core.environment.ai.Objective;
 import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
 import dev.screwbox.playground.game.teams.bots.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
-import dev.screwbox.playground.game.teams.combat.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 import dev.screwbox.playground.game.teams.bots.DefenseSpotComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
@@ -34,7 +34,7 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new HealthComponent())
             .add(new PathMovementComponent(70, 2000))
             .add(new PhysicsComponent(), config -> config.friction = 10)
-            .add(new WeaponComponent())
+            .add(new EquippedWeaponComponent())
             .add(new BotComponent(), bot -> bot.isDefensive = playerConfig.isDefensive())
             .add(new ObjectivePathingComponent(), config -> config.objectives = List.of(
                 returnWithEnemeyFlagObjective(),

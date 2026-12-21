@@ -22,7 +22,7 @@ import dev.screwbox.playground.game.teams.PlayerComponent;
 @ExecutionOrder(Order.SIMULATION_LATE)
 public class FireWeaponSystem implements EntitySystem {
 
-    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, WeaponComponent.class);
+    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, EquippedWeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -39,7 +39,7 @@ public class FireWeaponSystem implements EntitySystem {
                 .add(new TransformComponent(Bounds.atPosition(fireringEntity.position(), 4, 4)))
             );
             fireringEntity.remove(AttackIntentComponent.class);
-            var weapon = fireringEntity.get(WeaponComponent.class);
+            var weapon = fireringEntity.get(EquippedWeaponComponent.class);
             weapon.isReady = false;
             weapon.amuniation--;
             weapon.reloadScheduler.restart(engine.loop().time());

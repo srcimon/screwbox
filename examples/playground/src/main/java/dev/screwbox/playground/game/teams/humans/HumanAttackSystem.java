@@ -6,23 +6,23 @@ import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.playground.game.teams.combat.AttackIntentComponent;
-import dev.screwbox.playground.game.teams.combat.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 
 public class HumanAttackSystem implements EntitySystem {
 
-    private static final Archetype ATTACKERS = Archetype.ofSpacial(WeaponComponent.class, HumanAttackComponent.class);
+    private static final Archetype ATTACKERS = Archetype.ofSpacial(EquippedWeaponComponent.class, HumanAttackComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var attacker : engine.environment().fetchAll(ATTACKERS)) {
-            var weapon = attacker.get(WeaponComponent.class);
+            var weapon = attacker.get(EquippedWeaponComponent.class);
             var controls = attacker.get(HumanAttackComponent.class);
             Vector velocity = engine.keyboard().fourKeyMovement(controls.leftAlias, controls.rightAlias, controls.upAlias, controls.downAlias, 120);
             if (velocity.isZero()) {
                 velocity = engine.mouse().position().subtract(attacker.position()).length(120);
             }
             if (!velocity.isZero()) {
-                attacker.get(WeaponComponent.class).direction = Angle.ofVector(velocity.invert());
+                attacker.get(EquippedWeaponComponent.class).direction = Angle.ofVector(velocity.invert());
                 if (engine.mouse().isDownLeft() && weapon.isReady) {
                     attacker.addIfNotPresent(new AttackIntentComponent(velocity));
                 }

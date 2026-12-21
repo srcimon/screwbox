@@ -14,7 +14,7 @@ import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.utils.ListUtil;
-import dev.screwbox.playground.game.teams.combat.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
@@ -47,7 +47,7 @@ public class RespawnSystem implements EntitySystem {
                     Entity respawnArea = ListUtil.pickRandom(availableAreas);
                     var renderComponent = player.get(RenderComponent.class);
                     renderComponent.options = renderComponent.options.drawOrder(respawnArea.get(RespawnAreaComponent.class).order);
-                    player.get(WeaponComponent.class).drawOrder = renderComponent.options.drawOrder()+1;
+                    player.get(EquippedWeaponComponent.class).drawOrder = renderComponent.options.drawOrder() + 1;
                     player.moveTo(respawnArea.bounds().randomPosition());
                     engine.environment().addEntity(player);
                     player.get(HealthComponent.class).health = Percent.max();
