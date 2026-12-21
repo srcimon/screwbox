@@ -120,19 +120,19 @@ class SchedulerTest {
     }
 
     @Test
-    void skipUntil_timeInFuture_noTickBefore() {
+    void suspendUntil_timeInFuture_noTickBefore() {
         Time targetTime = Duration.ofSeconds(10).addTo(Time.now());
 
-        scheduler.skipUntil(targetTime);
+        scheduler.suspendUntil(targetTime);
 
         assertThat(scheduler.isTick()).isFalse();
     }
 
     @Test
-    void skipUntil_timeInPast_leavesSchedulerUnchanged() {
+    void suspendUntil_timeInPast_leavesSchedulerUnchanged() {
         Time targetTime = Duration.ofSeconds(-10).addTo(Time.now());
 
-        scheduler.skipUntil(targetTime);
+        scheduler.suspendUntil(targetTime);
 
         assertThat(scheduler.isTick()).isTrue();
     }
@@ -148,4 +148,13 @@ class SchedulerTest {
         assertThat(scheduler.progress(Time.atNanos(123))).isEqualTo(Percent.zero());
     }
 
+    @Test
+    void restart_timeInFuture_suspendsSchedulerUntilNextIntervalAfterSpecifiedTime() {
+        scheduler.restart(Duration.ofSeconds(10).addTo(Time.now()));
+
+        assertThat(scheduler.isTick(Time.now())).isFalse();
+        assertThat(scheduler.isTick(Duration.ofSeconds(6).addTo(Time.now()))).isFalse();
+        assertThat(scheduler.isTick(Duration.ofSeconds(11).addTo(Time.now()))).isFalse();
+        assertThat(scheduler.isTick(Duration.ofSeconds(16).addTo(Time.now()))).isTrue();
+    }
 }

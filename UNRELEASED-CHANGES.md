@@ -6,6 +6,7 @@
 - Retrieve frame from animated sprite using progress value
 - Use custom keys or aliases to move around using four keys in `Keyboard`
 - Retrieve prgress of `Scheduler` tick
+- Restart schedulers
 
 ### 🪛 Bug Fixes
 
@@ -15,6 +16,7 @@
 
 - Added `ListUtil.emptyWhenNull(List)`
 - Access top right, bottom left and bottom right cornor of `ScreenBounds`
+- Renamed `Scheduler.suspendUntil(Time)`
 
 ### 📦 Dependency updates
 

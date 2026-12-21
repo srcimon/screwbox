@@ -2,6 +2,7 @@ package dev.screwbox.playground;
 
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.RenderingApi;
 import dev.screwbox.core.ScrewBox;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Color;
@@ -17,7 +18,7 @@ public class PlaygroundApp {
     //TODO get inspiration at https://www.youtube.com/watch?v=8DfiTCvncQY
 
     public static void main(String[] args) {
-        Engine screwBox = ScrewBox.createEngine("Playground");
+        Engine screwBox = ScrewBox.createEngine("Playground", RenderingApi.OPEN_GL);
         screwBox.assets()
             .enableLogging()
             .prepareEngineAssetsAsync()

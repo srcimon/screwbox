@@ -1,11 +1,10 @@
-package dev.screwbox.playground.game.teams.ai;
+package dev.screwbox.playground.game.teams.bots;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.utils.Scheduler;
-import dev.screwbox.playground.game.teams.BotComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
 import java.util.List;
