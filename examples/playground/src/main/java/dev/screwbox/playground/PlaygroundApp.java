@@ -26,9 +26,16 @@ public class PlaygroundApp {
 
         GameConfig gameConfig = new GameConfig(List.of(
             new GameConfig.TeamConfig("Blue Team", Color.BLUE, List.of(
-                new GameConfig.PlayerConfig(0, false, "Player")
+                new GameConfig.PlayerConfig(0, false, "Player"),
+                new GameConfig.PlayerConfig(null, false, "Bert"),
+                new GameConfig.PlayerConfig(null, true, "Ekrem"),
+                new GameConfig.PlayerConfig(null, true, "Lisa")
             )),
             new GameConfig.TeamConfig("Red Team", Color.RED, List.of(
+                new GameConfig.PlayerConfig(null, false, "Gwendel"),
+                new GameConfig.PlayerConfig(null, false, "Jonas"),
+                new GameConfig.PlayerConfig(null, true, "Ramone"),
+                new GameConfig.PlayerConfig(null, true, "Laurel")
             ))),
             Duration.ofSeconds(2), Asset.asset(() -> Map.fromJson("maps/ctf_turbine.json")));
 

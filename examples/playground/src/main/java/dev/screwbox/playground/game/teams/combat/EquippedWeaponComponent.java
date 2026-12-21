@@ -8,8 +8,9 @@ import dev.screwbox.tiled.Tileset;
 
 public class EquippedWeaponComponent implements Component {
 
-    public int drawOrder;
     public Sprite sprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
+    public Sprite shot = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot");
+    public int drawOrder;
     public boolean isReady = true;
     public Angle direction = Angle.degrees(90);
     public Scheduler reloadScheduler = Scheduler.ofMillis(500);
