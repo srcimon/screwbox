@@ -277,7 +277,7 @@ public class LightPhysics {
             for (final var other : occluder.lines(raycast.start())) {
                 final var intersection = raycast.intersectionPoint(other);
                 if (nonNull(intersection)) {
-                    var distance = raycast.start().distanceSquared(intersection);
+                    final var distance = raycast.start().distanceSquared(intersection);
                     if (distance < minDist) {
                         minDist = distance;
                         nearest = intersection;
