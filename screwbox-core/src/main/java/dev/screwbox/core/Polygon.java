@@ -106,7 +106,7 @@ public final class Polygon implements Serializable {
             final var closestOnSegment = segment.closestPoint(point);
             if (closestOnSegment.distanceSquared(point) < distanceSquared) {
                 closest = closestOnSegment;
-                distanceSquared = closestOnSegment.distance(point);
+                distanceSquared = closestOnSegment.distanceSquared(point);
             }
         }
         return closest;
