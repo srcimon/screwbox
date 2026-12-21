@@ -6,7 +6,7 @@ import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.Blueprint;
 import dev.screwbox.core.environment.light.GlowComponent;
-import dev.screwbox.core.environment.light.PointLightComponent;
+import dev.screwbox.core.environment.light.SpotLightComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Sprite;
@@ -25,7 +25,7 @@ public class Pickup implements Blueprint<GameObject> {
 
         return new Entity(object.id()).name("pickup (%s)".formatted(type))
             .bounds(Bounds.atPosition(object.position(), 16, 16))
-            .add(new PointLightComponent(40, Color.DARK_RED.opacity(0.5)))
+            .add(new SpotLightComponent(40, Color.DARK_RED.opacity(0.5)))
             .add(new PickupComponent(), pickup -> {
                 pickup.type = type;
                 pickup.respawnDuration = Duration.ofSeconds(15);
