@@ -17,6 +17,7 @@
 - Access top right, bottom left and bottom right cornor of `ScreenBounds`
 - Slightly improved light performance when light is disabled
 - Renamed `Scheduler.suspendUntil(Time)`
+- Renamed `Vector.distance(Vector)`
 
 ### 📦 Dependency updates
 

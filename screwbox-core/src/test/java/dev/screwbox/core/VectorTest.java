@@ -122,19 +122,19 @@ class VectorTest {
     }
 
     @Test
-    void distanceTo_noLength_returnsZero() {
+    void distance_noLength_returnsZero() {
         Vector from = $(2, 2);
         Vector to = $(2, 2);
 
-        assertThat(from.distanceTo(to)).isZero();
+        assertThat(from.distance(to)).isZero();
     }
 
     @Test
-    void distanceTo_differentPoints_returnsLength() {
+    void distance_differentPoints_returnsLength() {
         Vector from = $(2, 2);
         Vector to = $(20, 2);
 
-        assertThat(from.distanceTo(to)).isEqualTo(18);
+        assertThat(from.distance(to)).isEqualTo(18);
     }
 
     @Test

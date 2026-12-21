@@ -96,7 +96,7 @@ class ObjectivePathingSystemTest {
 
         Objective secondaryObjective = Objective.targetClasses(PhysicsComponent.class)
             .priority(50)
-            .where((bot, target) -> bot.position().distanceTo(target.position()) > 5000.0);
+            .where((bot, target) -> bot.position().distance(target.position()) > 5000.0);
 
         objectivePathingComponent.objectives = List.of(primaryObjective, secondaryObjective);
         environment

@@ -239,7 +239,7 @@ public final class Line implements Serializable, Comparable<Line> {
      * Returns the length of the line.
      */
     public double length() {
-        return start.distanceTo(end);
+        return start.distance(end);
     }
 
     @Override

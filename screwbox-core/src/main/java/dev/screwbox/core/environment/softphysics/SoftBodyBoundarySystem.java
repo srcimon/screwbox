@@ -68,7 +68,7 @@ public class SoftBodyBoundarySystem implements EntitySystem {
                     final Entity nodeA = softBody.nodes.get(i);
                     final Entity nodeB = softBody.nodes.get((i + 1) % softBody.nodes.size());
 
-                    double distA = nodeA.position().distanceTo(intersection);
+                    double distA = nodeA.position().distance(intersection);
 
                     double weightA = Math.clamp(1.0 - (distA / bodyEdge.length()), 0, 1);
                     double weightB = 1.0 - weightA; // Der Rest geht an Node B
@@ -98,7 +98,7 @@ public class SoftBodyBoundarySystem implements EntitySystem {
         int edgeIndex = -1;
 
         for (int i = 0; i < bodySegments.size(); i++) {
-            double dist = bodySegments.get(i).center().distanceTo(corner);
+            double dist = bodySegments.get(i).center().distance(corner);
             if (dist < minDistance) {
                 minDistance = dist;
                 closestEdge = bodySegments.get(i);

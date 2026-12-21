@@ -73,7 +73,7 @@ public class ObjectivePathingSystem implements EntitySystem {
             for (final var target : environment.fetchAll(objective.target())) {
                 if (objective.isMatch(bot, target)) {
                     int bonus = objective == config.activeObjective ? stickynessBonus : 0;
-                    final double distance = target.position().distanceTo(bot.position());
+                    final double distance = target.position().distance(bot.position());
                     final boolean isWithinCloseRange = distance < config.closeRangeRadius;
                     final int priority = (isWithinCloseRange ? objective.closeRangePriority() : objective.longRangePriority()) + bonus + randomBonus;
                     candidates.add(new Candiate(target, priority, distance, objective));

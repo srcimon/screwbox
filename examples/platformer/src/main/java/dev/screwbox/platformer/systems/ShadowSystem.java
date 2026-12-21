@@ -57,7 +57,7 @@ public class ShadowSystem implements EntitySystem {
                     renderComponent.options = renderComponent.options.opacity(Percent.zero());
                 } else {
                     shadow.moveTo(position.get());
-                    final double length = linkedPosition.distanceTo(position.get());
+                    final double length = linkedPosition.distance(position.get());
                     final double calculatedOpacity = Math.clamp((64 - length) / 100, 0, 1);
                     renderComponent.options = renderComponent.options.opacity(Percent.of(calculatedOpacity));
                 }
