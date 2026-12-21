@@ -10,8 +10,6 @@ import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.RectangleDrawOptions;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 
-import java.nio.file.WatchEvent;
-
 import static dev.screwbox.core.environment.Order.DEBUG_OVERLAY;
 import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
 
@@ -23,10 +21,14 @@ public class RenderWeaponSystem implements EntitySystem {
     @Override
     public void update(Engine engine) {
         for (final var entity : engine.environment().fetchAll(ARMED)) {
-            final var weapon = entity.get(EquippedWeaponComponent.class);
-            var weaponPoint = weapon.direction.addDegrees(90).rotateAroundCenter(entity.position(), entity.position().addX(10));
-            engine.graphics().world().drawRectangle(Bounds.atOrigin(weaponPoint, 1,1), RectangleDrawOptions.filled(Color.WHITE).drawOrder(DEBUG_OVERLAY.drawOrder()));
-            engine.graphics().world().drawSprite(weapon.sprite, weaponPoint, SpriteDrawOptions.originalSize().rotation(weapon.direction.addDegrees(90)).drawOrder(weapon.drawOrder));
+            for (final var viewport : engine.graphics().viewports()) {
+                //TODO intersectiontest
+                final var weapon = entity.get(EquippedWeaponComponent.class);
+                var weaponPoint = weapon.direction.addDegrees(90).rotateAroundCenter(entity.position(), entity.position().addX(4));
+                Vector renderOrigin = weaponPoint.add(-weapon.sprite.width()/2.0, -weapon.sprite.height()/2.0);
+                boolean isFlipped = weapon.direction.degrees() > 0  && weapon.direction.degrees() < 180;
+                engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize().flippedVertical(isFlipped).rotation(weapon.direction.addDegrees(90)).drawOrder(weapon.drawOrder));
+            }
         }
     }
 }
