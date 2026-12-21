@@ -20,10 +20,11 @@ public class RenderWeaponSystem implements EntitySystem {
         for (final var entity : engine.environment().fetchAll(ARMED)) {
             if (engine.graphics().isVisible(entity.bounds().scale(2))) {
                 final var weapon = entity.get(EquippedWeaponComponent.class);
-                Angle renderRotation = weapon.direction.addDegrees(-90);
-                Vector renderOrigin = renderRotation.rotateAroundCenter(entity.position(), entity.position().addX(4)).add(-weapon.sprite.width() / 2.0, -weapon.sprite.height() / 2.0);
+                Vector renderOrigin = weapon.direction.addDegrees(-90)
+                    .rotateAroundCenter(entity.position(), entity.position().addX(weapon.length / 2.0))
+                    .add(-weapon.sprite.width() / 2.0, -weapon.sprite.height() / 2.0);
                 boolean isFlipped = weapon.direction.degrees() >= 180 && weapon.direction.degrees() <= Angle.MAX_DEGREES;
-                engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize().flippedVertical(isFlipped).rotation(renderRotation).drawOrder(weapon.drawOrder));
+                engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize().flippedVertical(isFlipped).rotation(weapon.direction.addDegrees(-90)).drawOrder(weapon.drawOrder));
             }
         }
     }
