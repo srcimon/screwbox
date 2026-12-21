@@ -40,7 +40,7 @@ class SoftPhysicsSystemTest {
 
         environment.update();
 
-        assertThat(target.position().distanceTo(linked.position())).isEqualTo(100);
+        assertThat(target.position().distance(linked.position())).isEqualTo(100);
         assertThat(linked.get(SoftLinkComponent.class).angle).isEqualTo(Angle.degrees(270));
         assertThat(linked.get(SoftLinkComponent.class).length).isEqualTo(100.0);
     }
@@ -67,18 +67,18 @@ class SoftPhysicsSystemTest {
         environment.update(); // length initialization
         environment.update();
 
-        assertThat(target.position().distanceTo(linked.position())).isEqualTo(94.0, offset(0.1));
+        assertThat(target.position().distance(linked.position())).isEqualTo(94.0, offset(0.1));
         assertThat(linked.get(SoftLinkComponent.class).angle).isEqualTo(Angle.degrees(270));
         assertThat(linked.get(SoftLinkComponent.class).length).isEqualTo(10.0);
 
         environment.update();
 
-        assertThat(target.position().distanceTo(linked.position())).isEqualTo(82.0, offset(0.1));
+        assertThat(target.position().distance(linked.position())).isEqualTo(82.0, offset(0.1));
         assertThat(linked.get(SoftLinkComponent.class).angle).isEqualTo(Angle.degrees(270));
 
         environment.updateTimes(4);
 
-        assertThat(target.position().distanceTo(linked.position())).isEqualTo(20.0, offset(0.1));
+        assertThat(target.position().distance(linked.position())).isEqualTo(20.0, offset(0.1));
         assertThat(linked.get(SoftLinkComponent.class).angle).isEqualTo(Angle.degrees(90));
     }
 
@@ -101,7 +101,7 @@ class SoftPhysicsSystemTest {
 
         environment.update();
 
-        assertThat(target.position().distanceTo(linked.position())).isEqualTo(100.0);
+        assertThat(target.position().distance(linked.position())).isEqualTo(100.0);
         assertThat(linked.get(SoftLinkComponent.class).angle).isEqualTo(Angle.degrees(270));
     }
 

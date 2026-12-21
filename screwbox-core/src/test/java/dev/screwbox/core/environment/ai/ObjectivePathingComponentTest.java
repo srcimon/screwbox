@@ -14,7 +14,7 @@ class ObjectivePathingComponentTest {
     void testSerializationRoundtrip() {
         var component = new ObjectivePathingComponent();
         Objective objective = Objective.targetClasses(TransformComponent.class)
-            .where((bot, target) -> bot.position().distanceTo(target.position()) < 10);
+            .where((bot, target) -> bot.position().distance(target.position()) < 10);
 
         component.objectives = List.of(objective);
         component.activeObjective = objective;

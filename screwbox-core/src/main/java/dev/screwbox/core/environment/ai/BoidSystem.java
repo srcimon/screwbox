@@ -77,7 +77,7 @@ public class BoidSystem implements EntitySystem {
         var separationSteer = Vector.zero();
         var diffSum = Vector.zero();
         for (final var nearbyBoid : nearbyBoids) {
-            final double distance = boid.position().distanceTo(nearbyBoid.position());
+            final double distance = boid.position().distance(nearbyBoid.position());
             final var diff = boid.position().subtract(nearbyBoid.position());
             diffSum = diffSum.add(diff.divide(Math.max(0.1, distance * distance)));
         }

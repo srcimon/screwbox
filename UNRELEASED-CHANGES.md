@@ -6,6 +6,7 @@
 - Retrieve frame from animated sprite using progress value
 - Use custom keys or aliases to move around using four keys in `Keyboard`
 - Retrieve prgress of `Scheduler` tick
+- Added `Vector.distanceSquared(Vector)`
 
 ### 🪛 Bug Fixes
 
@@ -17,6 +18,7 @@
 - Access top right, bottom left and bottom right cornor of `ScreenBounds`
 - Slightly improved light performance when light is disabled
 - Renamed `Scheduler.suspendUntil(Time)`
+- Renamed `Vector.distance(Vector)`
 
 ### 📦 Dependency updates
 

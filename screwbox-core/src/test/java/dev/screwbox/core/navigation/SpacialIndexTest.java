@@ -63,7 +63,7 @@ class SpacialIndexTest {
         spacialIndex.refresh(createEntities(51));
 
         assertThat(spacialIndex.findEntities($(20, 10), 20)).hasSize(3)
-            .allMatch(entity -> entity.position().distanceTo($(20, 10)) <= 20);
+            .allMatch(entity -> entity.position().distance($(20, 10)) <= 20);
     }
 
     @Test

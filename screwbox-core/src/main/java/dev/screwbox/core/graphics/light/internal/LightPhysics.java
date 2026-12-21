@@ -57,7 +57,7 @@ public class LightPhysics {
                 final List<Line> pointSpecificLights = new ArrayList<>();
                 final boolean isBetweenX = sourcePosition.x() > bounds.minX() && sourcePosition.x() < bounds.maxX();
                 final boolean isBetweenY = sourcePosition.y() > bounds.minY() && sourcePosition.y() < bounds.maxY();
-                lines.sort(comparingDouble(border -> border.center().distanceTo(sourcePosition)));
+                lines.sort(comparingDouble(border -> border.center().distanceSquared(sourcePosition)));
                 if (isBetweenX != isBetweenY) {
                     pointSpecificLights.add(lines.get(lines.get(1).intersects(Line.between(bounds.position(), sourcePosition)) ? 0 : 1));
                 }
@@ -145,7 +145,7 @@ public class LightPhysics {
 
         final List<IndirectLight> lights = new ArrayList<>();
         final var relevantOccluders = allIntersecting(lightBox);
-        final double radius = lightBox.height() / 2.0;
+        final double radius = lightBox.extents().y();
         final var normal = createNormalOfLightBox(lightBox);
         for (double degrees = minAngle; degrees < maxAngle; degrees += configuration.indirectLightRaySpacing()) {
 
@@ -156,7 +156,7 @@ public class LightPhysics {
 
             while (true) {
                 final var bounce = findBounce(raycast, relevantOccluders);
-                final double rayLength = isNull(bounce) ? raycast.length() : raycast.start().distanceTo(bounce.start());
+                final double rayLength = isNull(bounce) ? raycast.length() : raycast.start().distance(bounce.start());
 
                 if (depth > 0) {
                     final Line indirectLightRay = isNull(bounce) ? raycast : Line.between(raycast.start(), bounce.start());
@@ -257,7 +257,7 @@ public class LightPhysics {
         final List<FastSortingLine> definitionLines = new ArrayList<>();
         for (final var probe : calculateLightProbes(lightBox, relevantOccluders)) {
             final Line nearest = findNearest(probe, relevantOccluders);
-            final double score = nearest.start().distanceTo(lightBox.origin());
+            final double score = nearest.start().distanceSquared(lightBox.origin());
             definitionLines.add(new FastSortingLine(nearest, score));
         }
         definitionLines.sort(null);
@@ -277,7 +277,7 @@ public class LightPhysics {
             for (final var other : occluder.lines(raycast.start())) {
                 final var intersection = raycast.intersectionPoint(other);
                 if (nonNull(intersection)) {
-                    var distance = raycast.start().distanceTo(intersection);
+                    final var distance = raycast.start().distanceSquared(intersection);
                     if (distance < minDist) {
                         minDist = distance;
                         nearest = intersection;
@@ -298,7 +298,7 @@ public class LightPhysics {
             for (final var other : occluder.bounceLines(raycast.start())) {
                 final var intersection = raycast.intersectionPoint(other);
                 if (nonNull(intersection)) {
-                    final var distance = raycast.start().distanceTo(intersection);
+                    final var distance = raycast.start().distanceSquared(intersection);
                     if (distance < minDist) {
                         collidedLine = other;
                         minDist = distance;
@@ -338,7 +338,7 @@ public class LightPhysics {
     }
 
     private static Line createNormalOfLightBox(final Bounds lightBox) {
-        return Line.normal(lightBox.position(), -lightBox.height() / 2.0);
+        return Line.normal(lightBox.position(), -lightBox.extents().y());
     }
 
     private static List<Line> calculateLightProbes(final DirectionalLightBox lightBox, final List<Occluder> lightOccluders) {

@@ -69,7 +69,7 @@ public class FluidEffectsSystem implements EntitySystem {
     private static Predicate<Playback> alreadyPlayingWaterSoundsNear(final FluidEffectsComponent effects, final Vector position) {
         return playback -> nonNull(playback.options().position())
                            && effects.sounds.contains(playback.sound())
-                           && position.distanceTo(playback.options().position()) < effects.soundSuppressionRange;
+                           && position.distance(playback.options().position()) < effects.soundSuppressionRange;
     }
 
 

@@ -192,10 +192,21 @@ public final class Vector implements Serializable {
     /**
      * Calculates the distance between this and the other {@link Vector}.
      */
-    public double distanceTo(final Vector other) {
+    public double distance(final Vector other) {
+        return Math.sqrt(distanceSquared(other));
+    }
+
+    /**
+     * Calculates the squared distance between this and the other {@link Vector}.
+     * Slightly more performant than {@link #distance(Vector)}. Use whenever used for sorting by distance to
+     * improve performance.
+     *
+     * @since 3.44.0
+     */
+    public double distanceSquared(final Vector other) {
         final double deltaX = x() - other.x;
         final double deltaY = y() - other.y;
-        return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        return deltaX * deltaX + deltaY * deltaY;
     }
 
     /**
@@ -266,7 +277,7 @@ public final class Vector implements Serializable {
         double minDistance = Double.MAX_VALUE;
         Vector nearest = null;
         for (var other : others) {
-            final double distance = distanceTo(other);
+            final double distance = distanceSquared(other);
             if (distance < minDistance) {
                 nearest = other;
                 minDistance = distance;
@@ -386,7 +397,7 @@ public final class Vector implements Serializable {
         if (step == 0) {
             return this;
         }
-        final double distance = distanceTo(target);
+        final double distance = distance(target);
 
         if (distance == 0) {
             return this;

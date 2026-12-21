@@ -32,10 +32,10 @@ public class Raycast {
         for (final Entity entity : entities) {
             if (isNotFiltered(entity)) {
                 for (final var intersection : ray.intersections(borders.extractFrom(entity.bounds()))) {
-                    final double distance = intersection.distanceTo(ray.start());
-                    if (distance < currentDistance) {
+                    final double distanceSquared = intersection.distanceSquared(ray.start());
+                    if (distanceSquared < currentDistance) {
                         currentHit = intersection;
-                        currentDistance = distance;
+                        currentDistance = distanceSquared;
                     }
                 }
             }
@@ -120,7 +120,7 @@ public class Raycast {
             if (isNotFiltered(entity)) {
                 for (var intersection : ray.intersections(borders.extractFrom(entity.bounds()))) {
                     if (nonNull(intersection)) {
-                        double distance = intersection.distanceTo(ray.start());
+                        double distance = intersection.distance(ray.start());
                         if (distance < currentDistance) {
                             currentDistance = distance;
                             currentEntity = entity;
