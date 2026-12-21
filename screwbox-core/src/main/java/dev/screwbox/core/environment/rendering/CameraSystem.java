@@ -24,7 +24,7 @@ public class CameraSystem implements EntitySystem {
 
                 final var cameraBounds = engine.environment().tryFetchSingleton(CAMERA_BOUNDS);
                 if (target.allowTeleport
-                    && targetBounds.position().distanceTo(cameraPosition) > viewport.visibleArea().width() / 2.0 * engine.graphics().viewports().size()
+                    && targetBounds.position().distance(cameraPosition) > viewport.visibleArea().width() / 2.0 * engine.graphics().viewports().size()
                     && (cameraBounds.isEmpty()
                         || cameraBounds.get().bounds().expand(-2 * targetBounds.extents().length()).contains(targetBounds.position()))) {
                     viewport.camera().setPosition(targetBounds.position());

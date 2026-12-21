@@ -102,11 +102,11 @@ public class SoftBodyCollisionSystem implements EntitySystem {
 
     private static void resolvePointInPolygonCollision(final double resolveSpeed, final CollisionCheck check, final Vector node, final int nodeNr) {
         Line closest = check.secondSoftBody.shape.segments().getFirst();
-        double distance = closest.closestPoint(node).distanceTo(node);
+        double distance = closest.closestPoint(node).distance(node);
         int segmentNr = 0;
         for (int i = 1; i < check.secondSoftBody.shape.segments().size(); i++) {
             var segment = check.secondSoftBody.shape.segments().get(i);
-            double currentDistance = segment.closestPoint(node).distanceTo(node);
+            double currentDistance = segment.closestPoint(node).distance(node);
             if (currentDistance < distance) {
                 closest = segment;
                 distance = currentDistance;

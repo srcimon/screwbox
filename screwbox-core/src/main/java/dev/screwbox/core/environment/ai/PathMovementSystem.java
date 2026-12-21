@@ -36,14 +36,14 @@ public class PathMovementSystem implements EntitySystem {
 
     private static Polygon updateMover(final Entity mover, final Polygon path, final double acceleration, final double speed) {
         // has reached last target
-        if (mover.position().distanceTo(path.lastNode()) < 1) {
+        if (mover.position().distance(path.lastNode()) < 1) {
             mover.get(PhysicsComponent.class).velocity = Vector.zero();
             mover.remove(TargetMovementComponent.class);
             return path;
         }
 
         // check if near target
-        final var updatedPath = path.nodeCount() > 1 && mover.position().distanceTo(path.firstNode()) < mover.bounds().extents().length()
+        final var updatedPath = path.nodeCount() > 1 && mover.position().distance(path.firstNode()) < mover.bounds().extents().length()
             ? path.removeNode(0)
             : path;
 

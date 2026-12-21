@@ -46,7 +46,7 @@ public class SpacialIndex<T extends HasBounds> {
         final Collection<T> prefetchedEntities = prefetchEntities(position, radius);
         final List<T> nearbyEntities = new ArrayList<>();
         for (final var entity : prefetchedEntities) {
-            if (entity.position().distanceTo(position) <= radius && entityFilter.test(entity)) {
+            if (entity.position().distance(position) <= radius && entityFilter.test(entity)) {
                 nearbyEntities.add(entity);
             }
         }
@@ -63,7 +63,7 @@ public class SpacialIndex<T extends HasBounds> {
         final List<T> prefetchedEntities = prefetchEntities(position, radius);
         final List<T> nearbyEntities = new ArrayList<>();
         for (final var entity : prefetchedEntities) {
-            if (entity.position().distanceTo(position) <= radius) {
+            if (entity.position().distance(position) <= radius) {
                 nearbyEntities.add(entity);
             }
         }

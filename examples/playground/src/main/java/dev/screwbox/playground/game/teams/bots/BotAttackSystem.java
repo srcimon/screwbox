@@ -34,7 +34,7 @@ public class BotAttackSystem implements EntitySystem {
                 var botConfig = attacker.get(BotComponent.class);
                 var memberConfig = attacker.get(PlayerComponent.class);
                 for (final var target : targets.stream().filter(target -> target.get(PlayerComponent.class).teamId != memberConfig.teamId).toList()) {
-                    if (attacker.position().distanceTo(target.position()) < botConfig.range) {
+                    if (attacker.position().distance(target.position()) < botConfig.range) {
                         final var leadPoistion = target.position().add(target.get(PhysicsComponent.class).velocity.multiply(0.5));
                         final var isFree = engine.navigation().raycastFrom(attacker.position())
                             .checkingFor(Archetype.ofSpacial(ColliderComponent.class))

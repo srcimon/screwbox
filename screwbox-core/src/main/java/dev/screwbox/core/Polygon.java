@@ -101,12 +101,12 @@ public final class Polygon implements Serializable {
      */
     public Vector closestPoint(final Vector point) {
         Vector closest = firstNode();
-        double closestDistance = closest.distanceTo(point);
+        double distanceSquared = closest.distanceSquared(point);
         for (final var segment : segments()) {
             final var closestOnSegment = segment.closestPoint(point);
-            if (closestOnSegment.distanceTo(point) < closestDistance) {
+            if (closestOnSegment.distanceSquared(point) < distanceSquared) {
                 closest = closestOnSegment;
-                closestDistance = closestOnSegment.distanceTo(point);
+                distanceSquared = closestOnSegment.distanceSquared(point);
             }
         }
         return closest;
@@ -374,14 +374,14 @@ public final class Polygon implements Serializable {
      * Returns the index of the node within the {@link Polygon} that is the nearest to the specified position.
      */
     public int nearestIndex(final Vector position) {
-        double nearestDistance = definitionNodes.getFirst().distanceTo(position);
+        double nearestDistance = definitionNodes.getFirst().distanceSquared(position);
         int nearestIndex = 0;
         int index = 0;
         for (final var other : definitionNodes) {
-            final double distance = position.distanceTo(other);
+            final double distance = position.distanceSquared(other);
             if (distance < nearestDistance) {
                 nearestIndex = index;
-                nearestDistance = other.distanceTo(position);
+                nearestDistance = other.distanceSquared(position);
             }
             index++;
         }

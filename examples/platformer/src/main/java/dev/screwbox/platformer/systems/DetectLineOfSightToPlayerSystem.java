@@ -24,7 +24,7 @@ public class DetectLineOfSightToPlayerSystem implements EntitySystem {
         for (var detector : engine.environment().fetchAll(DETECTORS)) {
             var detectorPosition = detector.position();
             var detectorComponent = detector.get(DetectLineOfSightToPlayerComponent.class);
-            detectorComponent.isInLineOfSight = detectorPosition.distanceTo(playerPosition)
+            detectorComponent.isInLineOfSight = detectorPosition.distance(playerPosition)
                                                 < detectorComponent.maxDitance && engine.navigation()
                                                         .raycastFrom(detectorPosition)
                                                         .checkingFor(COLLIDERS)

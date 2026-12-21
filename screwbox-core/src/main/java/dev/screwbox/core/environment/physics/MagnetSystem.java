@@ -24,7 +24,7 @@ public class MagnetSystem implements EntitySystem {
             for (final var body : bodies) {
                 if (!magnet.equals(body)) {
                     final var bodyPhysics = body.get(PhysicsComponent.class);
-                    final var distance = body.position().distanceTo(magnetPosition);
+                    final var distance = body.position().distance(magnetPosition);
                     final var force = Math.max(0, (magnetComponent.range - distance) / magnetComponent.range)
                             * magnetComponent.force * delta * bodyPhysics.magnetModifier;
                     bodyPhysics.velocity = bodyPhysics.velocity

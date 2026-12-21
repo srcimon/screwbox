@@ -236,7 +236,7 @@ public final class SoftPhysicsSupport {
     private static double detectLength(final Vector startPosition, final int targetId, final List<Entity> entities) {
         for (final var entity : entities) {
             if (entity.id().isPresent() && entity.forceId() == targetId) {
-                return entity.position().distanceTo(startPosition);
+                return entity.position().distance(startPosition);
             }
         }
         throw new IllegalArgumentException("missing target entity with id " + targetId);

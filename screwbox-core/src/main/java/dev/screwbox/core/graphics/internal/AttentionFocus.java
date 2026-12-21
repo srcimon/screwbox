@@ -14,7 +14,7 @@ public class AttentionFocus {
     public double distanceTo(final Vector position) {
         var minDistance = Double.MAX_VALUE;
         for (var viewport : viewportManager.viewports()) {
-            final var distance = viewport.camera().position().distanceTo(position);
+            final var distance = viewport.camera().position().distance(position);
             if (distance < minDistance) {
                 minDistance = distance;
             }
