@@ -1,7 +1,6 @@
 package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.Angle;
-import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.utils.Scheduler;
@@ -9,6 +8,7 @@ import dev.screwbox.tiled.Tileset;
 
 public class WeaponComponent implements Component {
 
+    public int drawOrder;
     public Sprite sprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
     public boolean isReady = true;
     public Angle direction = Angle.degrees(90);
