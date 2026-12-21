@@ -45,7 +45,7 @@ public class BotAttackSystem implements EntitySystem {
                             .noHit();
                         if (isFree) {
                             Vector direction = leadPoistion.subtract(attacker.position());
-                            attacker.get(EquippedWeaponComponent.class).direction = Angle.ofVector(direction.invert());
+                            attacker.get(EquippedWeaponComponent.class).direction = Angle.ofVector(direction);
                             attacker.add(new AttackIntentComponent(direction));
                             return;
                         }
