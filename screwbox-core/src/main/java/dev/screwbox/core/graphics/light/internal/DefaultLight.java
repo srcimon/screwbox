@@ -259,10 +259,8 @@ public class DefaultLight implements Light, Updatable {
 
     private void reinitializeRenderers() {
         renderers.clear();
-        if (configuration.isLightEnabled()) {
-            for (final var viewport : viewportManager.viewports()) {
-                renderers.add(createLightRender(viewport));
-            }
+        for (final var viewport : viewportManager.viewports()) {
+            renderers.add(createLightRender(viewport));
         }
     }
 
