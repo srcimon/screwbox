@@ -1,0 +1,19 @@
+{ "columns":4,
+ "image":"weapons.png",
+ "imageheight":64,
+ "imagewidth":64,
+ "margin":0,
+ "name":"weapons",
+ "spacing":0,
+ "tilecount":16,
+ "tiledversion":"1.12.1",
+ "tileheight":16,
+ "tiles":[
+        {
+         "id":0,
+         "type":"handgun"
+        }],
+ "tilewidth":16,
+ "type":"tileset",
+ "version":"1.10"
+}

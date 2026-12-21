@@ -1,10 +1,13 @@
 package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.environment.Component;
+import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.utils.Scheduler;
+import dev.screwbox.tiled.Tileset;
 
 public class WeaponComponent implements Component {
 
+    public Sprite sprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
     public boolean isReady = true;
     public Scheduler reloadScheduler = Scheduler.ofMillis(500);
     public int amuniation = 999999;//TODO Use
