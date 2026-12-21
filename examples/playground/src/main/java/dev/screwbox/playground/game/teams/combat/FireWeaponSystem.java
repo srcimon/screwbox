@@ -80,8 +80,8 @@ public class FireWeaponSystem implements EntitySystem {
             engine.audio().playSound(SoundBundle.PHASER, SoundOptions.playOnce().position(fireringEntity.position()));
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
                 .add(new ShotComponent(), shot -> shot.teamId = fireringEntity.get(PlayerComponent.class).teamId)
-                .add(new SpotLightComponent(30, Color.YELLOW.opacity(0.5)))
-                .add(new GlowComponent(20, Color.ORANGE.opacity(0.1)), glow -> glow.lensFlare = null)
+                .add(new SpotLightComponent(20, Color.ORANGE.opacity(0.25)))
+                .add(new GlowComponent(10, Color.ORANGE.opacity(0.2)), glow -> glow.lensFlare = null)
                 .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()

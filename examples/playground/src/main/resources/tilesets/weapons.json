@@ -25,6 +25,10 @@
                 }, 
                 {
                  "duration":100,
+                 "tileid":4
+                }, 
+                {
+                 "duration":100,
                  "tileid":6
                 }],
          "id":4,
