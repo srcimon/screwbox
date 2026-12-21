@@ -57,7 +57,7 @@ public class LightPhysics {
                 final List<Line> pointSpecificLights = new ArrayList<>();
                 final boolean isBetweenX = sourcePosition.x() > bounds.minX() && sourcePosition.x() < bounds.maxX();
                 final boolean isBetweenY = sourcePosition.y() > bounds.minY() && sourcePosition.y() < bounds.maxY();
-                lines.sort(comparingDouble(border -> border.center().distance(sourcePosition)));
+                lines.sort(comparingDouble(border -> border.center().distanceSquared(sourcePosition)));
                 if (isBetweenX != isBetweenY) {
                     pointSpecificLights.add(lines.get(lines.get(1).intersects(Line.between(bounds.position(), sourcePosition)) ? 0 : 1));
                 }

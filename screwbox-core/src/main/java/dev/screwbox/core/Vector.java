@@ -277,7 +277,7 @@ public final class Vector implements Serializable {
         double minDistance = Double.MAX_VALUE;
         Vector nearest = null;
         for (var other : others) {
-            final double distance = distance(other);
+            final double distance = distanceSquared(other);
             if (distance < minDistance) {
                 nearest = other;
                 minDistance = distance;
