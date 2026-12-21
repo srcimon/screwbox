@@ -1,6 +1,8 @@
 package dev.screwbox.playground.game.teams.bots;
 
+import dev.screwbox.core.Angle;
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
@@ -42,7 +44,9 @@ public class BotAttackSystem implements EntitySystem {
                             .castingTo(leadPoistion)
                             .noHit();
                         if (isFree) {
-                            attacker.add(new AttackIntentComponent(leadPoistion.subtract(attacker.position())));
+                            Vector direction = leadPoistion.subtract(attacker.position());
+                            attacker.get(WeaponComponent.class).direction = Angle.ofVector(direction.invert());
+                            attacker.add(new AttackIntentComponent(direction));
                             return;
                         }
                     }
