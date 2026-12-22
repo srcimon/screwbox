@@ -297,7 +297,11 @@ public record Angle(double degrees) implements Serializable, Comparable<Angle> {
         return Double.compare(degrees, other.degrees);
     }
 
-    //TODO new feature
+    /**
+     * Returns percentage of full circle.
+     *
+     * @since 3.44.0
+     */
     public Percent circle() {
         return Percent.of(degrees / MAX_DEGREES);
     }
