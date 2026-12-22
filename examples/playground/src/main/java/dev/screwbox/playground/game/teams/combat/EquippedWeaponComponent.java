@@ -13,7 +13,7 @@ public class EquippedWeaponComponent implements Component {
     public int drawOrder;
     public boolean isReady = true;
     public Angle direction = Angle.degrees(90);
-    public Scheduler reloadScheduler = Scheduler.ofMillis(500);
+    public Scheduler reloadScheduler = Scheduler.ofMillis(900);
     public int amuniation = 999999;//TODO Use
     public double length = 8;
 }
