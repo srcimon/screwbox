@@ -6,7 +6,6 @@ import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Sprite;
@@ -14,17 +13,18 @@ import dev.screwbox.core.graphics.Viewport;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
 import dev.screwbox.core.utils.Cache;
-import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
+import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.tiled.Tileset;
 
 import java.util.function.Supplier;
 
 import static dev.screwbox.core.assets.Asset.asset;
+import static dev.screwbox.core.environment.Order.PRESENTATION_UI;
 
-@ExecutionOrder(Order.DEBUG_OVERLAY)
+@ExecutionOrder(PRESENTATION_UI)
 public class HudSystem implements EntitySystem {
 
     private static final int HUD_SCALE = 2;

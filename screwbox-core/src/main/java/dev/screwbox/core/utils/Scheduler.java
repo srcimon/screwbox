@@ -155,6 +155,7 @@ public class Scheduler implements Serializable {
             final long nextJitterNanos = RANDOM.nextLong(-jitter.nanos(), jitter.nanos());
             nextTick = interval.add(Duration.ofNanos(nextJitterNanos)).addTo(time);
         }
+        lastTick = time;
     }
 
     /**
