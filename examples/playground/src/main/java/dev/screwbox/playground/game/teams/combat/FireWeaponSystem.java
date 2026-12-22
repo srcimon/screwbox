@@ -30,7 +30,7 @@ public class FireWeaponSystem implements EntitySystem {
     public void update(Engine engine) {
         for (final var fireringEntity : engine.environment().fetchAll(FIREING)) {
             final var intent = fireringEntity.get(AttackIntentComponent.class);
-            final var velocity = intent.direction.length(180);
+            final var velocity = intent.direction.length(120);
             final var weapon = fireringEntity.get(EquippedWeaponComponent.class);
             final Vector origin = weapon.direction.addDegrees(-90)
                 .rotateAroundCenter(fireringEntity.position(), fireringEntity.position().addX(weapon.length));
@@ -42,8 +42,8 @@ public class FireWeaponSystem implements EntitySystem {
                     shot.dissolveSound = weapon.dissolveSound;
                     shot.impact = ListUtil.pickRandom(weapon.impactSprites);
                 })
-                .add(new GlowComponent(16, Color.WHITE.opacity(0.25)))
-                .add(new SpotLightComponent(16, Color.BLACK))
+                .add(new GlowComponent(16, Color.hex("#3d9aba").opacity(0.25)))
+                .add(new SpotLightComponent(8, Color.BLACK))
                 .add(new RenderComponent(weapon.shotSprite, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress( weapon.direction.circle().addWithOverflow(-0.25)))

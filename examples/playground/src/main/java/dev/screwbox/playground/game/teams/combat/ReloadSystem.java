@@ -8,7 +8,7 @@ import dev.screwbox.core.utils.Scheduler;
 public class ReloadSystem implements EntitySystem {
 
     private static final Archetype WEAPONS = Archetype.ofSpacial(EquippedWeaponComponent.class);
-    private static final Scheduler SCHEDULER = Scheduler.ofMillis(100);
+    private static final Scheduler SCHEDULER = Scheduler.ofMillis(50);
 
     @Override
     public void update(Engine engine) {
