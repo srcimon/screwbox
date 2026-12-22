@@ -6,10 +6,18 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.utils.Scheduler;
 import dev.screwbox.tiled.Tileset;
 
-public class EquippedWeaponComponent implements Component {
+import java.util.List;
 
+public class EquippedWeaponComponent implements Component {
+//TODO use asset loading
     public Sprite sprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
     public Sprite shot = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot");
+    public List<Sprite> impact = List.of(
+        Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-1"),
+        Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-2"),
+        Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-3"),
+        Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-4")
+    );//TODO Find multipleByName
     public int drawOrder;
     public boolean isReady = true;
     public Angle direction = Angle.degrees(90);

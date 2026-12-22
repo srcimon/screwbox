@@ -33,6 +33,22 @@
                 }],
          "id":4,
          "type":"handgun-shot"
+        }, 
+        {
+         "id":8,
+         "type":"handgun-impact-1"
+        }, 
+        {
+         "id":9,
+         "type":"handgun-impact-2"
+        }, 
+        {
+         "id":10,
+         "type":"handgun-impact-3"
+        }, 
+        {
+         "id":11,
+         "type":"handgun-impact-4"
         }],
  "tilewidth":16,
  "type":"tileset",

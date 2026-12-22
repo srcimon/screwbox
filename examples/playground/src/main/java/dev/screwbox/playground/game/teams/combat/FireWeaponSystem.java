@@ -22,6 +22,7 @@ import dev.screwbox.core.graphics.Shader;
 import dev.screwbox.core.graphics.ShaderSetup;
 import dev.screwbox.core.graphics.internal.ImageOperations;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
+import dev.screwbox.core.utils.ListUtil;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
 import java.awt.*;
@@ -82,6 +83,7 @@ private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolv
                 .add(new ShotComponent(), shot -> {
                     shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
                     shot.dissolveSound=DISSOLVE;
+                    shot.impact = ListUtil.pickRandom(weapon.impact);
                 })
                 .add(new SpotLightComponent(30, Color.WHITE.opacity(0.25)))
                 .add(new GlowComponent(10, Color.BLUE.opacity(0.2)))
