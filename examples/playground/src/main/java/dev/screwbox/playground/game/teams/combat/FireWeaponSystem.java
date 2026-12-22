@@ -87,8 +87,8 @@ public class FireWeaponSystem implements EntitySystem {
                     shot.dissolveSound = DISSOLVE;
                     shot.impact = ListUtil.pickRandom(weapon.impact);
                 })
-                .add(new SpotLightComponent(30, Color.WHITE.opacity(0.25)))
-                .add(new GlowComponent(10, Color.BLUE.opacity(0.2)))
+                    .add(new GlowComponent(16, Color.WHITE.opacity(0.25)))
+                .add(new SpotLightComponent(16, Color.BLACK))
                 .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()
