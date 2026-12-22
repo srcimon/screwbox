@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.gamemodes;
+package dev.screwbox.playground.game.teams.gamemodes;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.assets.FontBundle;

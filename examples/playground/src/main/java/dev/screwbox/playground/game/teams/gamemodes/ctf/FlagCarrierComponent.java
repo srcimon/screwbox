@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.gamemodes.ctf;
+package dev.screwbox.playground.game.teams.gamemodes.ctf;
 
 import dev.screwbox.core.environment.Component;
 

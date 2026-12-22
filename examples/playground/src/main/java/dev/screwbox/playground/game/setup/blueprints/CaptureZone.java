@@ -4,7 +4,7 @@ import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.AdvancedBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
-import dev.screwbox.playground.game.gamemodes.ctf.CaptureZoneComponent;
+import dev.screwbox.playground.game.teams.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.tiled.GameObject;
 
 public class CaptureZone implements AdvancedBlueprint<GameObject> {
