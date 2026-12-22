@@ -32,8 +32,9 @@ import java.awt.image.BufferedImage;
 public class FireWeaponSystem implements EntitySystem {
 
     private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, EquippedWeaponComponent.class);
-private static final Asset<Sound> HANDGUN = Sound.assetFromFile("sounds/handgun.wav");
-private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolve.wav");
+    private static final Asset<Sound> HANDGUN = Sound.assetFromFile("sounds/handgun.wav");
+    private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolve.wav");
+
     //TODO new feature
     static class RotationShader extends Shader {
 
@@ -61,14 +62,15 @@ private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolv
 
             // 4. Draw your rotated graphics here (e.g., another BufferedImage or shapes)
             // Example drawing an overlay image centered:
-             int x = centerX - (source.getWidth() / 2);
-             int y = centerY - (source.getHeight() / 2);
-                 g2d.drawImage(source, x, y, null);
+            int x = centerX - (source.getWidth() / 2);
+            int y = centerY - (source.getHeight() / 2);
+            g2d.drawImage(source, x, y, null);
 
             // Example drawing a rotated shape:
             return clone;
         }
     }
+
     @Override
     public void update(Engine engine) {
         for (final var fireringEntity : engine.environment().fetchAll(FIREING)) {
@@ -82,7 +84,7 @@ private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolv
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
                 .add(new ShotComponent(), shot -> {
                     shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
-                    shot.dissolveSound=DISSOLVE;
+                    shot.dissolveSound = DISSOLVE;
                     shot.impact = ListUtil.pickRandom(weapon.impact);
                 })
                 .add(new SpotLightComponent(30, Color.WHITE.opacity(0.25)))
@@ -90,7 +92,7 @@ private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolv
                 .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()
-                    ))
+                ))
                 .add(new PhysicsComponent(velocity), p -> p.ignoreCollisions = true)
                 .add(new TransformComponent(Bounds.atPosition(origin, 4, 4)))
             );
