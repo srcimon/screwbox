@@ -14,23 +14,6 @@
          "type":"handgun"
         }, 
         {
-         "animation":[
-                {
-                 "duration":100,
-                 "tileid":4
-                }, 
-                {
-                 "duration":100,
-                 "tileid":5
-                }, 
-                {
-                 "duration":100,
-                 "tileid":4
-                }, 
-                {
-                 "duration":100,
-                 "tileid":6
-                }],
          "id":4,
          "type":"handgun-shot"
         }, 
