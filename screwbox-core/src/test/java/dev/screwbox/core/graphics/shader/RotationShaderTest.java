@@ -18,6 +18,4 @@ class RotationShaderTest {
 
         verifyIsSameImage(result, "shader/apply_halfProgress_returnsRotated.png");
     }
-
-
 }
