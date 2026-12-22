@@ -32,6 +32,19 @@ class AngleTest {
         assertThat(angle.degrees()).isEqualTo(degrees);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "0,0",
+        "0.5",
+        "0.25",
+        "0.1"})
+    void circle_specifiedPercentage_returnsPercentOfCircle(double percent) {
+        Percent percentOfCircle = Percent.of(percent);
+
+        var angle = Angle.circle(percentOfCircle);
+        assertThat(angle.circle()).isEqualTo(percentOfCircle);
+    }
+
     @Test
     void random_calledFourTimes_createsAtLeastTwoDistinctAngles() {
         Set<Angle> randomAngles = new HashSet<>();
