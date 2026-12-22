@@ -1,10 +1,13 @@
 package dev.screwbox.playground.game.teams.combat;
 
+import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.audio.SoundOptions;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
+import dev.screwbox.core.environment.physics.PhysicsComponent;
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.playground.game.map.ShotObstacleComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
@@ -33,6 +36,10 @@ public class ShotSystem implements EntitySystem {
             for (final var collider : engine.environment().fetchAll(OBSTACLES)) {
                 if (collider.intersects(shot)) {
                     endShot(engine, shot, shotComponent);
+                    engine.graphics().smoke().emit(
+                        Bounds.atPosition(shot.position(), 8, 8),
+                        shot.get(PhysicsComponent.class).velocity.invert(),
+                        2, Color.WHITE);
                 }
             }
         }

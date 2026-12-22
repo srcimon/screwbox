@@ -83,8 +83,8 @@ private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolv
                     shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
                     shot.dissolveSound=DISSOLVE;
                 })
-                .add(new SpotLightComponent(20, Color.WHITE.opacity(0.25)))
-                .add(new GlowComponent(10, Color.BLUE.opacity(0.2)), glow -> glow.lensFlare = null)
+                .add(new SpotLightComponent(30, Color.WHITE.opacity(0.25)))
+                .add(new GlowComponent(10, Color.BLUE.opacity(0.2)))
                 .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()
