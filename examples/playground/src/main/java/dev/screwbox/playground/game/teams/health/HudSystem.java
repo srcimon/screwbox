@@ -45,7 +45,8 @@ public class HudSystem implements EntitySystem {
     public void update(Engine engine) {
         for (final var human : engine.environment().fetchAll(HUMANS)) {
             var viewportId = human.get(HumanComponent.class).viewportId;
-            var reload = human.get(EquippedWeaponComponent.class).reloadScheduler.progress(engine.loop().time());
+            EquippedWeaponComponent weapon = human.get(EquippedWeaponComponent.class);
+            var reload = weapon.isReady ? Percent.max() : weapon.reloadScheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
                 Offset barOffset = Offset.at(0, canvas.height() - TILE_SIZE);
