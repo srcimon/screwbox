@@ -32,8 +32,6 @@ import java.awt.image.BufferedImage;
 public class FireWeaponSystem implements EntitySystem {
 
     private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, EquippedWeaponComponent.class);
-    private static final Asset<Sound> HANDGUN = Sound.assetFromFile("sounds/handgun.wav");
-    private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolve.wav");
 
     //TODO new feature
     static class RotationShader extends Shader {
@@ -80,16 +78,16 @@ public class FireWeaponSystem implements EntitySystem {
             final Vector origin = weapon.direction.addDegrees(-90)
                 .rotateAroundCenter(fireringEntity.position(), fireringEntity.position().addX(weapon.length));
 
-            engine.audio().playSound(HANDGUN, SoundOptions.playOnce().position(fireringEntity.position()).randomness(0.02));
+            engine.audio().playSound(weapon.sound, SoundOptions.playOnce().position(fireringEntity.position()).randomness(0.02));
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
                 .add(new ShotComponent(), shot -> {
                     shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
-                    shot.dissolveSound = DISSOLVE;
-                    shot.impact = ListUtil.pickRandom(weapon.impact);
+                    shot.dissolveSound = weapon.dissolveSound;
+                    shot.impact = ListUtil.pickRandom(weapon.impactSprites);
                 })
                     .add(new GlowComponent(16, Color.WHITE.opacity(0.25)))
                 .add(new SpotLightComponent(16, Color.BLACK))
-                .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
+                .add(new RenderComponent(weapon.shotSprite, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()
                 ))

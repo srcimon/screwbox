@@ -1,6 +1,8 @@
 package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.Angle;
+import dev.screwbox.core.assets.Asset;
+import dev.screwbox.core.audio.Sound;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.utils.Scheduler;
@@ -10,14 +12,17 @@ import java.util.List;
 
 public class EquippedWeaponComponent implements Component {
 //TODO use asset loading
-    public Sprite sprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
-    public Sprite shot = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot");
-    public List<Sprite> impact = List.of(
+    public Sprite weaponSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
+    public Sprite shotSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot");
+    public List<Sprite> impactSprites = List.of(
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-1"),
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-2"),
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-3"),
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-4")
     );//TODO Find multipleByName
+
+    public Asset<Sound> sound = Sound.assetFromFile("sounds/handgun.wav");
+    public Asset<Sound> dissolveSound = Sound.assetFromFile("sounds/dissolve.wav");
     public int drawOrder;
     public boolean isReady = true;
     public Angle direction = Angle.degrees(90);

@@ -23,9 +23,9 @@ public class RenderWeaponSystem implements EntitySystem {
                 final boolean isBehind = weapon.direction.degrees() >= 315 || weapon.direction.degrees() <= 45;
                 Vector renderOrigin = weapon.direction.addDegrees(-90)
                     .rotateAroundCenter(entity.position(), entity.position().addX(weapon.length / 2.0))
-                    .add(-weapon.sprite.width() / 2.0, -weapon.sprite.height() / 2.0);
+                    .add(-weapon.weaponSprite.width() / 2.0, -weapon.weaponSprite.height() / 2.0);
                 boolean isFlipped = weapon.direction.degrees() >= 180 && weapon.direction.degrees() <= Angle.MAX_DEGREES;
-                engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize()
+                engine.graphics().world().drawSprite(weapon.weaponSprite, renderOrigin, SpriteDrawOptions.originalSize()
                     .flippedVertical(isFlipped)
                     .rotation(weapon.direction.addDegrees(-90))
                     .drawOrder(weapon.drawOrder - (isBehind ? 2 : 0)));
