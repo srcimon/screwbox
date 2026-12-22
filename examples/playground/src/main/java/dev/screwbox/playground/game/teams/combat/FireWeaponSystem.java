@@ -1,5 +1,6 @@
 package dev.screwbox.playground.game.teams.combat;
 
+import dev.screwbox.core.Angle;
 import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
@@ -47,7 +48,7 @@ public class FireWeaponSystem implements EntitySystem {
                 .add(new SpotLightComponent(16, Color.BLACK))
                 .add(new RenderComponent(weapon.shotSprite, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
-                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(Percent.of((weapon.direction.degrees() / 360)).addWithOverflow(-0.25)))//TODO Angle.percent()
+                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress( weapon.direction.circle().addWithOverflow(-0.25)))
                 ))
                 .add(new PhysicsComponent(velocity), p -> p.ignoreCollisions = true)
                 .add(new TransformComponent(Bounds.atPosition(origin, 4, 4)))

@@ -296,4 +296,9 @@ public record Angle(double degrees) implements Serializable, Comparable<Angle> {
     public int compareTo(final Angle other) {
         return Double.compare(degrees, other.degrees);
     }
+
+    //TODO new feature
+    public Percent circle() {
+        return Percent.of(degrees / MAX_DEGREES);
+    }
 }
