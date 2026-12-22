@@ -1,6 +1,8 @@
 package dev.screwbox.playground.game.teams.bots;
 
+import dev.screwbox.core.Angle;
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
@@ -8,13 +10,13 @@ import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.combat.AttackIntentComponent;
-import dev.screwbox.playground.game.teams.combat.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 
 import java.util.List;
 
 public class BotAttackSystem implements EntitySystem {
 
-    private static final Archetype ATTACKERS = Archetype.ofSpacial(WeaponComponent.class, PlayerComponent.class, BotComponent.class);
+    private static final Archetype ATTACKERS = Archetype.ofSpacial(EquippedWeaponComponent.class, PlayerComponent.class, BotComponent.class);
     private static final Archetype TARGETS = Archetype.ofSpacial(PlayerComponent.class, PhysicsComponent.class);
 
     @Override
@@ -29,7 +31,7 @@ public class BotAttackSystem implements EntitySystem {
 
     private static void processAttacker(Engine engine, Entity attacker, List<Entity> targets) {
         if (!attacker.hasComponent(AttackIntentComponent.class)) {
-            final var weapon = attacker.get(WeaponComponent.class);
+            final var weapon = attacker.get(EquippedWeaponComponent.class);
             if (weapon.isReady) {
                 var botConfig = attacker.get(BotComponent.class);
                 var memberConfig = attacker.get(PlayerComponent.class);
@@ -42,7 +44,9 @@ public class BotAttackSystem implements EntitySystem {
                             .castingTo(leadPoistion)
                             .noHit();
                         if (isFree) {
-                            attacker.add(new AttackIntentComponent(leadPoistion.subtract(attacker.position())));
+                            Vector direction = leadPoistion.subtract(attacker.position());
+                            attacker.get(EquippedWeaponComponent.class).direction = Angle.ofVector(direction);
+                            attacker.add(new AttackIntentComponent(direction));
                             return;
                         }
                     }

@@ -7,9 +7,9 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.ui.NotificationDetails;
 import dev.screwbox.playground.design.InGameNotificationDesign;
-import dev.screwbox.playground.game.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
+import dev.screwbox.playground.game.teams.gamemodes.ctf.FlagCarrierComponent;
 
 public class HealthSystem implements EntitySystem {
 

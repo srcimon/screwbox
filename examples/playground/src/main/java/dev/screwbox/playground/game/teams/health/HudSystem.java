@@ -6,7 +6,6 @@ import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Sprite;
@@ -14,23 +13,24 @@ import dev.screwbox.core.graphics.Viewport;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
 import dev.screwbox.core.utils.Cache;
-import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
-import dev.screwbox.playground.game.teams.combat.WeaponComponent;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
+import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.tiled.Tileset;
 
 import java.util.function.Supplier;
 
 import static dev.screwbox.core.assets.Asset.asset;
+import static dev.screwbox.core.environment.Order.PRESENTATION_UI;
 
-@ExecutionOrder(Order.DEBUG_OVERLAY)
+@ExecutionOrder(PRESENTATION_UI)
 public class HudSystem implements EntitySystem {
 
     private static final int HUD_SCALE = 2;
     private static final int TILE_SIZE = 16 * HUD_SCALE;
 
-    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, WeaponComponent.class);
+    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, EquippedWeaponComponent.class);
     private static final Cache<String, Sprite> COLORIZED_HUD_ELEMENTS = new Cache<>();
 
     private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
@@ -45,7 +45,8 @@ public class HudSystem implements EntitySystem {
     public void update(Engine engine) {
         for (final var human : engine.environment().fetchAll(HUMANS)) {
             var viewportId = human.get(HumanComponent.class).viewportId;
-            var reload = human.get(WeaponComponent.class).reloadScheduler.progress(engine.loop().time());
+            EquippedWeaponComponent weapon = human.get(EquippedWeaponComponent.class);
+            var reload = weapon.isReady ? Percent.max() : weapon.reloadScheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
                 Offset barOffset = Offset.at(0, canvas.height() - TILE_SIZE);

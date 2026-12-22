@@ -2,7 +2,7 @@ package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.Bounds;
 import dev.screwbox.core.Engine;
-import dev.screwbox.core.audio.SoundBundle;
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.audio.SoundOptions;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
@@ -11,35 +11,47 @@ import dev.screwbox.core.environment.ExecutionOrder;
 import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.core.TransformComponent;
 import dev.screwbox.core.environment.light.GlowComponent;
-import dev.screwbox.core.environment.light.PointLightComponent;
+import dev.screwbox.core.environment.light.SpotLightComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
-import dev.screwbox.core.graphics.SpriteBundle;
+import dev.screwbox.core.graphics.ShaderSetup;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
+import dev.screwbox.core.graphics.shader.RotationShader;
+import dev.screwbox.core.utils.ListUtil;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
 @ExecutionOrder(Order.SIMULATION_LATE)
 public class FireWeaponSystem implements EntitySystem {
 
-    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, WeaponComponent.class);
+    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, EquippedWeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var fireringEntity : engine.environment().fetchAll(FIREING)) {
-            var intent = fireringEntity.get(AttackIntentComponent.class);
-            var velocity = intent.direction.length(120);
-            engine.audio().playSound(SoundBundle.PHASER, SoundOptions.playOnce().position(fireringEntity.position()));
+            final var intent = fireringEntity.get(AttackIntentComponent.class);
+            final var velocity = intent.direction.length(180);
+            final var weapon = fireringEntity.get(EquippedWeaponComponent.class);
+            final Vector origin = weapon.direction.addDegrees(-90)
+                .rotateAroundCenter(fireringEntity.position(), fireringEntity.position().addX(weapon.length));
+
+            engine.audio().playSound(weapon.sound, SoundOptions.playOnce().position(fireringEntity.position()).randomness(0.02));
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
-                .add(new ShotComponent(), shot -> shot.teamId = fireringEntity.get(PlayerComponent.class).teamId)
-                .add(new PointLightComponent(40, Color.RED.opacity(0.5)))
-                .add(new GlowComponent(42, Color.RED.opacity(0.1)), glow -> glow.lensFlare = null)
-                .add(new RenderComponent(SpriteBundle.DOT_YELLOW, SpriteDrawOptions.scaled(0.25).drawOrder(fireringEntity.get(RenderComponent.class).options.drawOrder())))
+                .add(new ShotComponent(), shot -> {
+                    shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
+                    shot.dissolveSound = weapon.dissolveSound;
+                    shot.impact = ListUtil.pickRandom(weapon.impactSprites);
+                })
+                .add(new GlowComponent(16, Color.WHITE.opacity(0.25)))
+                .add(new SpotLightComponent(16, Color.BLACK))
+                .add(new RenderComponent(weapon.shotSprite, SpriteDrawOptions.originalSize()
+                    .drawOrder(weapon.drawOrder)
+                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress( weapon.direction.circle().addWithOverflow(-0.25)))
+                ))
                 .add(new PhysicsComponent(velocity), p -> p.ignoreCollisions = true)
-                .add(new TransformComponent(Bounds.atPosition(fireringEntity.position(), 4, 4)))
+                .add(new TransformComponent(Bounds.atPosition(origin, 4, 4)))
             );
             fireringEntity.remove(AttackIntentComponent.class);
-            var weapon = fireringEntity.get(WeaponComponent.class);
             weapon.isReady = false;
             weapon.amuniation--;
             weapon.reloadScheduler.restart(engine.loop().time());
