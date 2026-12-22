@@ -13,8 +13,8 @@ import java.util.List;
 
 public class EquippedWeaponComponent implements Component {
     //TODO use asset loading
-    public Sprite weaponSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun").compileShader(new RotationShader());
-    public Sprite shotSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot");
+    public Sprite weaponSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
+    public Sprite shotSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot").compileShader(new RotationShader());
     public List<Sprite> impactSprites = List.of(
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-1"),
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-2"),
