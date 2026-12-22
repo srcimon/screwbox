@@ -20,6 +20,7 @@ public class RenderWeaponSystem implements EntitySystem {
         for (final var entity : engine.environment().fetchAll(ARMED)) {
             if (engine.graphics().isVisible(entity.bounds().scale(2))) {
                 final var weapon = entity.get(EquippedWeaponComponent.class);
+                final boolean isBehind = weapon.direction.degrees() >= 315 || weapon.direction.degrees() <= 45;
                 Vector renderOrigin = weapon.direction.addDegrees(-90)
                     .rotateAroundCenter(entity.position(), entity.position().addX(weapon.length / 2.0))
                     .add(-weapon.sprite.width() / 2.0, -weapon.sprite.height() / 2.0);
@@ -27,7 +28,7 @@ public class RenderWeaponSystem implements EntitySystem {
                 engine.graphics().world().drawSprite(weapon.sprite, renderOrigin, SpriteDrawOptions.originalSize()
                     .flippedVertical(isFlipped)
                     .rotation(weapon.direction.addDegrees(-90))
-                    .drawOrder(weapon.drawOrder));
+                    .drawOrder(weapon.drawOrder - (isBehind ? 2 : 0)));
             }
         }
     }

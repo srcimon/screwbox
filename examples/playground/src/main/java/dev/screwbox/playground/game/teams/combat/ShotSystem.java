@@ -1,6 +1,8 @@
 package dev.screwbox.playground.game.teams.combat;
 
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.audio.Sound;
+import dev.screwbox.core.audio.SoundOptions;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.playground.game.map.ShotObstacleComponent;
@@ -11,6 +13,7 @@ public class ShotSystem implements EntitySystem {
     private static final Archetype SHOTS = Archetype.ofSpacial(ShotComponent.class);
     private static final Archetype TARGETS = Archetype.ofSpacial(PlayerComponent.class);
     private static final Archetype OBSTACLES = Archetype.ofSpacial(ShotObstacleComponent.class);
+
 
     @Override
     public void update(Engine engine) {
@@ -29,6 +32,7 @@ public class ShotSystem implements EntitySystem {
             }
             for (final var collider : engine.environment().fetchAll(OBSTACLES)) {
                 if (collider.intersects(shot)) {
+                    engine.audio().playSound(shotComponent.dissolveSound, SoundOptions.playOnce().position(shot.position()));
                     engine.environment().remove(shot);
                 }
             }

@@ -37,7 +37,8 @@ import java.awt.image.BufferedImage;
 public class FireWeaponSystem implements EntitySystem {
 
     private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, EquippedWeaponComponent.class);
-private static final Asset<Sound> HANDGUN = Asset.asset(() -> Synthesizer.generateMumble("piss", Voice.fixed(1203L).baseBlipDuration(Duration.ofMillis(100)).baseFrequency(200).vibratoSpeed(10).waveType(Voice.WaveType.SINE)));
+private static final Asset<Sound> HANDGUN = Sound.assetFromFile("sounds/handgun.wav");
+private static final Asset<Sound> DISSOLVE = Sound.assetFromFile("sounds/dissolve.wav");
     //TODO new feature
     static class RotationShader extends Shader {
 
@@ -84,7 +85,10 @@ private static final Asset<Sound> HANDGUN = Asset.asset(() -> Synthesizer.genera
 
             engine.audio().playSound(HANDGUN, SoundOptions.playOnce().position(fireringEntity.position()).randomness(0.02));
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
-                .add(new ShotComponent(), shot -> shot.teamId = fireringEntity.get(PlayerComponent.class).teamId)
+                .add(new ShotComponent(), shot -> {
+                    shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
+                    shot.dissolveSound=DISSOLVE;
+                })
                 .add(new SpotLightComponent(20, Color.WHITE.opacity(0.25)))
                 .add(new GlowComponent(10, Color.BLUE.opacity(0.2)), glow -> glow.lensFlare = null)
                 .add(new RenderComponent(weapon.shot, SpriteDrawOptions.originalSize()
