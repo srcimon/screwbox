@@ -4,7 +4,9 @@ import dev.screwbox.core.Engine;
 import dev.screwbox.core.audio.Sound;
 import dev.screwbox.core.audio.SoundOptions;
 import dev.screwbox.core.environment.Archetype;
+import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
+import dev.screwbox.core.graphics.light.ShockwaveOptions;
 import dev.screwbox.playground.game.map.ShotObstacleComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
@@ -26,16 +28,20 @@ public class ShotSystem implements EntitySystem {
                     if (target.get(PlayerComponent.class).teamId != invulnerableTeam) {
                         var healthComponent = target.get(HealthComponent.class);
                         healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
-                        engine.environment().remove(shot);
+                        endShot(engine, shot, shotComponent);
                     }
                 }
             }
             for (final var collider : engine.environment().fetchAll(OBSTACLES)) {
                 if (collider.intersects(shot)) {
-                    engine.audio().playSound(shotComponent.dissolveSound, SoundOptions.playOnce().position(shot.position()));
-                    engine.environment().remove(shot);
+                    endShot(engine, shot, shotComponent);
                 }
             }
         }
+    }
+
+    private static void endShot(Engine engine, Entity shot, ShotComponent shotComponent) {
+        engine.audio().playSound(shotComponent.dissolveSound, SoundOptions.playOnce().position(shot.position()));
+        engine.environment().remove(shot);
     }
 }
