@@ -5,14 +5,15 @@ import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.audio.Sound;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.core.graphics.shader.RotationShader;
 import dev.screwbox.core.utils.Scheduler;
 import dev.screwbox.tiled.Tileset;
 
 import java.util.List;
 
 public class EquippedWeaponComponent implements Component {
-//TODO use asset loading
-    public Sprite weaponSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
+    //TODO use asset loading
+    public Sprite weaponSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun").compileShader(new RotationShader());
     public Sprite shotSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot");
     public List<Sprite> impactSprites = List.of(
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-1"),
