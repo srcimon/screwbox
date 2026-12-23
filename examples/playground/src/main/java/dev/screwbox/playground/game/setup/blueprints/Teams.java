@@ -50,9 +50,13 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                             .add(new RenderComponent(), config -> config.isSortOrthographic = true)
                             .add(new DynamicSpriteComponent(), config -> {
                                 config.standingFront = tileset.findByName("standing-front");
+                                config.standingLeftFront = tileset.findByName("standing-left-front");
+                                config.standingRightFront = tileset.findByName("standing-right-front");
                                 config.standingRight = tileset.findByName("standing-right");
                                 config.standingLeft = tileset.findByName("standing-left");
                                 config.standingBack = tileset.findByName("standing-back");
+                                config.standingLeftBack = tileset.findByName("standing-left-back");
+                                config.standingRightBack = tileset.findByName("standing-right-back");
                             });
 
                         teamInfo.deadPlayers.add(player);

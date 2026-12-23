@@ -26,22 +26,36 @@ public class DynamicSpriteSystem implements EntitySystem {
     }
 
     private Sprite fetchSprite(Vector currentVelocity, DynamicSpriteComponent config) {
-      //  if(currentVelocity.isZero()) {
-        if(config.velocity.y() < 0) {
-            return config.standingBack;
-        }
-        if(config.velocity.y() > 0) {
-            return config.standingFront;
-        }
-            if(config.velocity.x() > 0) {
-                return config.standingRight;
+        if (config.velocity.y() < 0) {
+            if (config.velocity.x() == 0) {
+                return config.standingBack;
             }
-            if(config.velocity.x() < 0) {
-                return config.standingLeft;
+            if (config.velocity.x() > 0) {
+                return config.standingRightBack;
             }
+            if (config.velocity.x() < 0) {
+                return config.standingLeftBack;
+            }
+        }
+        if (config.velocity.y() > 0) {
+            if (config.velocity.x() == 0) {
+                return config.standingFront;
+            }
+            if (config.velocity.x() > 0) {
+                return config.standingRightFront;
+            }
+            if (config.velocity.x() < 0) {
+                return config.standingLeftFront;
+            }
+        }
+        if (config.velocity.x() > 0) {
+            return config.standingRight;
+        }
+        if (config.velocity.x() < 0) {
+            return config.standingLeft;
+        }
 
 
-     //   }
         return config.standingFront;
     }
 }

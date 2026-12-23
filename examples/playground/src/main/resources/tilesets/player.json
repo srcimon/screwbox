@@ -1,11 +1,11 @@
-{ "columns":4,
+{ "columns":8,
  "image":"player.png",
  "imageheight":64,
- "imagewidth":64,
+ "imagewidth":128,
  "margin":0,
  "name":"player",
  "spacing":0,
- "tilecount":16,
+ "tilecount":32,
  "tiledversion":"1.12.1",
  "tileheight":16,
  "tiles":[
@@ -15,15 +15,31 @@
         }, 
         {
          "id":1,
-         "type":"standing-left"
+         "type":"standing-left-front"
         }, 
         {
          "id":2,
-         "type":"standing-right"
+         "type":"standing-left"
         }, 
         {
          "id":3,
+         "type":"standing-left-back"
+        }, 
+        {
+         "id":4,
          "type":"standing-back"
+        }, 
+        {
+         "id":5,
+         "type":"standing-right-back"
+        }, 
+        {
+         "id":6,
+         "type":"standing-right"
+        }, 
+        {
+         "id":7,
+         "type":"standing-right-front"
         }],
  "tilewidth":16,
  "type":"tileset",

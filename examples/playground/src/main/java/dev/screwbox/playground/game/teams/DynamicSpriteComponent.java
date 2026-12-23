@@ -8,7 +8,11 @@ public class DynamicSpriteComponent implements Component {
 
     public Vector velocity = Vector.y(1);
     public Sprite standingFront;
-    public Sprite standingRight;
+    public Sprite standingLeftFront;
+    public Sprite standingRightFront;
     public Sprite standingLeft;
+    public Sprite standingRight;
     public Sprite standingBack;
+    public Sprite standingLeftBack;
+    public Sprite standingRightBack;
 }
