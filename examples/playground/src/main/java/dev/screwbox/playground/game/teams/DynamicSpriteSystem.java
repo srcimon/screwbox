@@ -16,7 +16,7 @@ import static java.util.Objects.nonNull;
 
 public class DynamicSpriteSystem implements EntitySystem {
 
-    private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, EquippedWeaponComponent.class, HumanAttackComponent.class);
+    private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, EquippedWeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -24,7 +24,8 @@ public class DynamicSpriteSystem implements EntitySystem {
             final var velocity = player.get(PhysicsComponent.class).velocity;
             final var config = player.get(DynamicSpriteComponent.class);
 
-            final var weaponDirection = player.get(HumanAttackComponent.class).useMouse ?
+            var humanAttackComponent = player.get(HumanAttackComponent.class);
+            final var weaponDirection = nonNull(humanAttackComponent) && humanAttackComponent.useMouse ?
                 player.get(EquippedWeaponComponent.class).direction
                 : null;
             player.get(RenderComponent.class).sprite = fetchSprite(velocity, config, weaponDirection);
