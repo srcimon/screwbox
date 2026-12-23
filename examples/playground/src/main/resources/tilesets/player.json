@@ -1,0 +1,23 @@
+{ "columns":4,
+ "image":"player.png",
+ "imageheight":64,
+ "imagewidth":64,
+ "margin":0,
+ "name":"player",
+ "spacing":0,
+ "tilecount":16,
+ "tiledversion":"1.12.1",
+ "tileheight":16,
+ "tiles":[
+        {
+         "id":0,
+         "type":"standing-front"
+        }, 
+        {
+         "id":1,
+         "type":"standing-right"
+        }],
+ "tilewidth":16,
+ "type":"tileset",
+ "version":"1.10"
+}
