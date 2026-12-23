@@ -2,6 +2,7 @@ package dev.screwbox.tiled;
 
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.assets.Asset;
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Frame;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Size;
@@ -206,5 +207,29 @@ public class Tileset {
      */
     public String findType(final int id) {
         return typesById.get(id);
+    }
+
+    //TODO new featuee
+    public Tileset replaceColor(Color orignal, Color replacement) {
+        var newSprites = new ArrayList<Sprite>();
+
+        for (final Sprite sprite : allSprites) {
+            Sprite updatedSprite = sprite.replaceColor(orignal, replacement);
+            newSprites.add(updatedSprite);
+            for (var entry : spritesById.entrySet()) {
+                if (entry.getValue().equals(sprite)) {
+                    entry.setValue(updatedSprite);
+                }
+            }
+            for (var entry : spritesByName.entrySet()) {
+                if (entry.getValue().equals(sprite)) {
+                    entry.setValue(updatedSprite);
+                }
+            }
+        }
+
+        allSprites.clear();
+        allSprites.addAll(newSprites);
+        return this;
     }
 }

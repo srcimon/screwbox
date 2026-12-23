@@ -5,7 +5,6 @@ import dev.screwbox.core.environment.importing.ComplexBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
-import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.utils.Cache;
 import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.DynamicSpriteComponent;
@@ -23,17 +22,25 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
 
     //TODO try to reuse existing sprites
 
+    public static void main(String[] args) {
+        System.out.println(Color.BLUE.rgb());
+        System.out.println(Color.BLUE.adjustBrightness(1.0).rgb());
+    }
     @Override
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
-
-        Cache<Color, Tileset> colorizedTileset = new Cache<>();
+        Cache<Color, Tileset> colorizedTilesets = new Cache<>();
         final var teams = new ArrayList<Entity>();
         int teamIndex = 0;
         for (var team : gameConfig.teams()) {
             int teamId = idPool.allocateId();
             final int currentTeamIndex = teamIndex;
-            final var tileset = Tileset.fromJson("tilesets/player.json");
-            tileset.replaceColor(Color.MAGENTA, team.color());
+
+            var tileset = colorizedTilesets.getOrElse(team.color(), () -> Tileset.fromJson("tilesets/player.json")
+                .replaceColor(Color.MAGENTA, team.color())
+                .replaceColor(Color.hex("#cc00cc"), team.color().adjustBrightness(-0.3))//TODO Color.darker(),
+                .replaceColor(Color.hex("#ff40ff"), team.color().adjustBrightness(0.3))//TODO Color.bighter()
+            );
+
             teams.add(new Entity(teamId)
                 .name("base (%s)".formatted(team.name()))
                 .add(new TeamInfoComponent(), teamInfo -> {
