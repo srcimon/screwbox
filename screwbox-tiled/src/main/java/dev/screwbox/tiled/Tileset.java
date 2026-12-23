@@ -93,9 +93,7 @@ public class Tileset {
 
     public Sprite findById(final int id) {
         final Sprite sprite = spritesById.get(id);
-        if (isNull(sprite)) {
-            throw new IllegalArgumentException("sprite not found: " + id);
-        }
+        Validate.isFalse(isNull(sprite), "sprite not found: " + id);
         return sprite;
     }
 
