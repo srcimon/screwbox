@@ -1,5 +1,6 @@
 package dev.screwbox.playground.game.teams;
 
+import dev.screwbox.core.Angle;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
@@ -7,6 +8,7 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 
 public class DynamicSpriteSystem implements EntitySystem {
 
@@ -17,7 +19,8 @@ public class DynamicSpriteSystem implements EntitySystem {
         for (final var player : engine.environment().fetchAll(PLAYERS)) {
             final var velocity = player.get(PhysicsComponent.class).velocity;
             final var config = player.get(DynamicSpriteComponent.class);
-            player.get(RenderComponent.class).sprite = fetchSprite(velocity, config);
+            var weaponDirection = player.get(EquippedWeaponComponent.class).direction;
+            player.get(RenderComponent.class).sprite = fetchSprite(velocity, config, weaponDirection);
 
             if (!velocity.isZero()) {
                 config.velocity = velocity;
@@ -25,8 +28,9 @@ public class DynamicSpriteSystem implements EntitySystem {
         }
     }
 
-    private Sprite fetchSprite(Vector currentVelocity, DynamicSpriteComponent config) {
-        if(!currentVelocity.isZero()) {
+    private Sprite fetchSprite(Vector currentVelocity, DynamicSpriteComponent config, Angle weaponDirection) {
+        // walking
+        if (!currentVelocity.isZero()) {
             if (config.velocity.x() > 0) {
                 return config.walkingRight;
             }
@@ -34,8 +38,11 @@ public class DynamicSpriteSystem implements EntitySystem {
                 return config.walkingLeft;
             }
         }
+
+        config.velocity = weaponDirection.rotate(Vector.y(-10));
+        // standing
         if (config.velocity.y() < 0) {
-            if (config.velocity.x() == 0) {
+            if (isNearlyzero(config.velocity.x())) {
                 return config.standingBack;
             }
             if (config.velocity.x() > 0) {
@@ -46,7 +53,7 @@ public class DynamicSpriteSystem implements EntitySystem {
             }
         }
         if (config.velocity.y() > 0) {
-            if (config.velocity.x() == 0) {
+            if (isNearlyzero(config.velocity.x())) {
                 return config.standingFront;
             }
             if (config.velocity.x() > 0) {
@@ -65,5 +72,9 @@ public class DynamicSpriteSystem implements EntitySystem {
 
 
         return config.standingFront;
+    }
+
+    private boolean isNearlyzero(double distance) {
+        return Math.abs(distance) < 0.5;
     }
 }
