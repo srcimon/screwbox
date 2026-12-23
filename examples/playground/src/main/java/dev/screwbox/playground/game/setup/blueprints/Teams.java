@@ -1,15 +1,18 @@
 package dev.screwbox.playground.game.setup.blueprints;
 
+import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.ComplexBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
 import dev.screwbox.core.environment.rendering.RenderComponent;
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Size;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.playground.game.setup.GameConfig;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
 import dev.screwbox.tiled.Map;
+import dev.screwbox.tiled.Tileset;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +20,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
+    private static final Asset<Sprite> STANDING_FRONT = Tileset.spriteAssetFromJson("tilesets/player.json", "standing-front");
 
     @Override
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
@@ -38,7 +42,7 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                                 config.teamId = teamId;
                                 config.name = playerConfig.name();
                             })
-                            .add(new RenderComponent(Sprite.placeholder(team.color(), Size.square(10))), config
+                            .add(new RenderComponent(STANDING_FRONT.get().replaceColor(Color.MAGENTA, team.color())), config
                                 -> config.isSortOrthographic = true);
 
                         teamInfo.deadPlayers.add(player);
