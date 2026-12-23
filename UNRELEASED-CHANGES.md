@@ -13,6 +13,7 @@
 ### 🪛 Bug Fixes
 
 - Fixed NPE in `PathMovementSystem`
+- Fixed `Color.adjustBrightness()` did not brighten certain colors
 
 ### 🧽 Cleanup & refactoring
 

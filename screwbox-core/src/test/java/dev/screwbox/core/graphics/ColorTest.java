@@ -232,9 +232,9 @@ class ColorTest {
     }
 
     @Test
-    void adjustBrightness_redBrightenMax_isStillRed() {
-        var adjustedColor = Color.RED.adjustBrightness(1.0);
-        assertThat(adjustedColor).isEqualTo(Color.RED);
+    void adjustBrightness_redBrightenMax_isBrightRed() {
+        var adjustedColor = Color.RED.adjustBrightness(0.4);
+        assertThat(adjustedColor).isEqualTo(Color.rgb(255, 102, 102));
     }
 
     @Test

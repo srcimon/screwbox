@@ -358,13 +358,22 @@ public final class Color implements Serializable {
      *
      * @since 3.20.0
      */
+    //TODO rething over adjustments
     public Color adjustBrightness(final double adjustment) {
         Validate.range(adjustment, -1.0, 1.0, "adjustment must be between -1.0 and 1.0");
+
+        if (adjustment <= 0) {
+            return Color.rgb(
+                clampRgbRange((int) ((1.0 + adjustment) * r)),
+                clampRgbRange((int) ((1.0 + adjustment) * g)),
+                clampRgbRange((int) ((1.0 + adjustment) * b))
+                , opacity);
+        }
         return Color.rgb(
-            clampRgbRange((int) ((1.0 + adjustment) * r)),
-            clampRgbRange((int) ((1.0 + adjustment) * g)),
-            clampRgbRange((int) ((1.0 + adjustment) * b))
-            , opacity);
+            clampRgbRange((int) (r + (255 - r) * adjustment)),
+            clampRgbRange((int) (g + (255 - g) * adjustment)),
+            clampRgbRange((int) (b + (255 - b) * adjustment)),
+            opacity);
     }
 
     /**
