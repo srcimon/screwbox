@@ -40,6 +40,40 @@
         {
          "id":7,
          "type":"standing-right-front"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":10
+                }, 
+                {
+                 "duration":100,
+                 "tileid":18
+                }, 
+                {
+                 "duration":100,
+                 "tileid":26
+                }],
+         "id":10,
+         "type":"walking-left"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":14
+                }, 
+                {
+                 "duration":100,
+                 "tileid":22
+                }, 
+                {
+                 "duration":100,
+                 "tileid":30
+                }],
+         "id":14,
+         "type":"walking-right"
         }],
  "tilewidth":16,
  "type":"tileset",
