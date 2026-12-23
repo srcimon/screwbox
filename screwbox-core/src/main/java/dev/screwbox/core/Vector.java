@@ -106,7 +106,9 @@ public final class Vector implements Serializable {
      * {@link Vector} and the given x- and y-components.
      */
     public Vector add(final double x, final double y) {
-        return Vector.of(this.x + x, this.y + y);
+        return x == 0 && y == 0
+            ? this
+            : Vector.of(this.x + x, this.y + y);
     }
 
     /**

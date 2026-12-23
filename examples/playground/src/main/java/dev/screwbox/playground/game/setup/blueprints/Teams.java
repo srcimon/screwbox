@@ -1,6 +1,7 @@
 package dev.screwbox.playground.game.setup.blueprints;
 
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.ComplexBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
@@ -49,7 +50,10 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                                 config.teamId = teamId;
                                 config.name = playerConfig.name();
                             })
-                            .add(new RenderComponent(), config -> config.isSortOrthographic = true)
+                            .add(new RenderComponent(), config -> {
+                                config.isSortOrthographic = true;
+                                config.offset= Vector.y(-2);
+                            })
                             .add(new DynamicSpriteComponent(), config -> {
                                 config.standingFront = tileset.findByName("standing-front");
                                 config.standingLeftFront = tileset.findByName("standing-left-front");
