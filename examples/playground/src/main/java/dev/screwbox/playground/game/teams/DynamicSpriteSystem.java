@@ -21,7 +21,6 @@ public class DynamicSpriteSystem implements EntitySystem {
             final var config = player.get(DynamicSpriteComponent.class);
             var weaponDirection = player.get(EquippedWeaponComponent.class).direction;
             player.get(RenderComponent.class).sprite = fetchSprite(velocity, config, weaponDirection);
-
             if (!velocity.isZero()) {
                 config.velocity = velocity;
             }
@@ -75,6 +74,6 @@ public class DynamicSpriteSystem implements EntitySystem {
     }
 
     private boolean isNearlyzero(double distance) {
-        return Math.abs(distance) < 0.5;
+        return Math.abs(distance) < 0.75;
     }
 }

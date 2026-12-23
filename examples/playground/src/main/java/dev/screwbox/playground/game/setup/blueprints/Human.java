@@ -1,6 +1,5 @@
 package dev.screwbox.playground.game.setup.blueprints;
 
-import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.controls.MovementControlComponent;
 import dev.screwbox.core.environment.importing.AdvancedBlueprint;
@@ -11,13 +10,13 @@ import dev.screwbox.core.environment.physics.CornerSlideComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.CameraLeadComponent;
 import dev.screwbox.core.environment.rendering.CameraTargetComponent;
-import dev.screwbox.playground.game.teams.humans.controls.PlayerOneControlSet;
-import dev.screwbox.playground.game.teams.humans.controls.PlayerTwoControlSet;
 import dev.screwbox.playground.game.setup.GameConfig;
-import dev.screwbox.playground.game.teams.humans.HumanComponent;
-import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
 import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
+import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
+import dev.screwbox.playground.game.teams.humans.HumanComponent;
+import dev.screwbox.playground.game.teams.humans.controls.PlayerOneControlSet;
+import dev.screwbox.playground.game.teams.humans.controls.PlayerTwoControlSet;
 
 public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
 
@@ -26,7 +25,6 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
         boolean isPlayerOne = playerConfig.humanPlayerId() == 0;
 
         return new Entity(idPool.allocateId())
-            .bounds(Bounds.$$(0, 0, 10, 10))
             .add(new AvoidanceComponent())
             .add(new OccluderComponent(false))
             .add(new HealthComponent())

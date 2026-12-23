@@ -1,7 +1,8 @@
 package dev.screwbox.playground.game.setup.blueprints;
 
-import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;
+import dev.screwbox.core.environment.ai.Objective;
+import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
 import dev.screwbox.core.environment.ai.PathMovementComponent;
 import dev.screwbox.core.environment.importing.AdvancedBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
@@ -10,15 +11,13 @@ import dev.screwbox.core.environment.navigation.AvoidanceComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.playground.game.pickups.PickupComponent;
 import dev.screwbox.playground.game.setup.GameConfig;
+import dev.screwbox.playground.game.teams.PlayerComponent;
+import dev.screwbox.playground.game.teams.bots.BotComponent;
+import dev.screwbox.playground.game.teams.bots.DefenseSpotComponent;
+import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
 import dev.screwbox.playground.game.teams.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.teams.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.teams.gamemodes.ctf.FlagComponent;
-import dev.screwbox.core.environment.ai.Objective;
-import dev.screwbox.core.environment.ai.ObjectivePathingComponent;
-import dev.screwbox.playground.game.teams.bots.BotComponent;
-import dev.screwbox.playground.game.teams.PlayerComponent;
-import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
-import dev.screwbox.playground.game.teams.bots.DefenseSpotComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.List;
@@ -28,7 +27,6 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
     @Override
     public Entity assembleFrom(final GameConfig.PlayerConfig playerConfig, final IdPool idPool) {
         return new Entity(idPool.allocateId())
-            .bounds(Bounds.$$(0, 0, 10, 10))
             .add(new AvoidanceComponent())
             .add(new OccluderComponent(false))
             .add(new HealthComponent())
@@ -56,6 +54,7 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .where((bot, target) -> target.get(PickupComponent.class).type.isValueableFor(bot));
 
     }
+
     private static Objective attackEnemyFlagCarrierObjective() {
         return Objective.targetClasses(FlagCarrierComponent.class)
             .name("attack enemy flag carriers")
@@ -86,7 +85,7 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
     }
 
     private static Objective captureEnemyFlagObjective() {
-        return Objective .targetClasses(FlagComponent.class)
+        return Objective.targetClasses(FlagComponent.class)
             .name("capture enemy flag")
             .closeRangePriority(50)
             .longRangePriority(10)

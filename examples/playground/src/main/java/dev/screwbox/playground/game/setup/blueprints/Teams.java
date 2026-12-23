@@ -1,5 +1,6 @@
 package dev.screwbox.playground.game.setup.blueprints;
 
+import dev.screwbox.core.Bounds;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.importing.ComplexBlueprint;
 import dev.screwbox.core.environment.importing.IdPool;
@@ -43,6 +44,7 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                         var player = bluprint.assembleFrom(playerConfig, idPool);
 
                         player
+                            .bounds(Bounds.$$(0, 0, 10, 8))
                             .add(new PlayerComponent(), config -> {
                                 config.teamId = teamId;
                                 config.name = playerConfig.name();
