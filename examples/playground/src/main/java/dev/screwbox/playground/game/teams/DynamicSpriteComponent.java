@@ -6,7 +6,8 @@ import dev.screwbox.core.graphics.Sprite;
 
 public class DynamicSpriteComponent implements Component {
 
-    public Vector velocity = Vector.y(1);
+    public Vector velocity;
+
     public Sprite standingFront;
     public Sprite standingLeftFront;
     public Sprite standingRightFront;
