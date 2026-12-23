@@ -9,27 +9,32 @@ import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
+import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
+
+import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 
 public class DynamicSpriteSystem implements EntitySystem {
 
-    private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, EquippedWeaponComponent.class);
+    private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, EquippedWeaponComponent.class, HumanAttackComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var player : engine.environment().fetchAll(PLAYERS)) {
             final var velocity = player.get(PhysicsComponent.class).velocity;
             final var config = player.get(DynamicSpriteComponent.class);
-            player.get(RenderComponent.class).sprite = fetchSprite(velocity, config);
-            if(!velocity.isZero()) {
+
+            final var weaponDirection = player.get(HumanAttackComponent.class).useMouse ?
+                player.get(EquippedWeaponComponent.class).direction
+                : null;
+            player.get(RenderComponent.class).sprite = fetchSprite(velocity, config, weaponDirection);
+            if (!velocity.isZero()) {
                 config.velocity = velocity;
             }
         }
     }
 
-    private Sprite fetchSprite(Vector velocity, DynamicSpriteComponent config) {
-        if(config.velocity == null) {
-            return config.standingFront;
-        }
+    private Sprite fetchSprite(Vector velocity, DynamicSpriteComponent config, Angle weaponDirection) {
         // walking
         if (!velocity.isZero()) {
             //TODO implement other directions
@@ -41,9 +46,38 @@ public class DynamicSpriteSystem implements EntitySystem {
             }
         }
 
+        // standing using weapon direction
+        if (nonNull(weaponDirection)) {
+            if (weaponDirection.degrees() > 315) {
+                return config.standingBack;
+            }
+            if (weaponDirection.degrees() > 270) {
+                return config.standingLeftBack;
+            }
+            if (weaponDirection.degrees() > 225) {
+                return config.standingLeft;
+            }
+            if (weaponDirection.degrees() > 180) {
+                return config.standingLeftFront;
+            }
+            if (weaponDirection.degrees() > 135) {
+                return config.standingFront;
+            }
+            if (weaponDirection.degrees() > 90) {
+                return config.standingRightFront;
+            }
+            if (weaponDirection.degrees() > 45) {
+                return config.standingRight;
+            }
+            return config.standingRightBack;
+        }
+
         // standing
+        if(isNull(config.velocity)) {
+            return config.standingFront;
+        }
         if (config.velocity.y() < 0) {
-            if (config.velocity.x()==0) {
+            if (config.velocity.x() == 0) {
                 return config.standingBack;
             }
             if (config.velocity.x() > 0) {
@@ -54,7 +88,7 @@ public class DynamicSpriteSystem implements EntitySystem {
             }
         }
         if (config.velocity.y() > 0) {
-            if (config.velocity.x()==0) {
+            if (config.velocity.x() == 0) {
                 return config.standingFront;
             }
             if (config.velocity.x() > 0) {

@@ -24,7 +24,7 @@ public class HumanAttackSystem implements EntitySystem {
                 if (engine.mouse().isDownLeft() && weapon.isReady) {
                     attacker.addIfNotPresent(new AttackIntentComponent(velocity));
                 }
-            } else {
+            } else if (!velocity.isZero()) {
                 attacker.get(EquippedWeaponComponent.class).direction = Angle.ofVector(velocity);
                 if (weapon.isReady) {
                     attacker.addIfNotPresent(new AttackIntentComponent(velocity));
