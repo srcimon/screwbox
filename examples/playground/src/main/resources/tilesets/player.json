@@ -15,7 +15,15 @@
         }, 
         {
          "id":1,
+         "type":"standing-left"
+        }, 
+        {
+         "id":2,
          "type":"standing-right"
+        }, 
+        {
+         "id":3,
+         "type":"standing-back"
         }],
  "tilewidth":16,
  "type":"tileset",

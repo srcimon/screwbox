@@ -51,6 +51,8 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                             .add(new DynamicSpriteComponent(), config -> {
                                 config.standingFront = tileset.findByName("standing-front");
                                 config.standingRight = tileset.findByName("standing-right");
+                                config.standingLeft = tileset.findByName("standing-left");
+                                config.standingBack = tileset.findByName("standing-back");
                             });
 
                         teamInfo.deadPlayers.add(player);

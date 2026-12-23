@@ -1,10 +1,12 @@
 package dev.screwbox.playground.game.teams;
 
 import dev.screwbox.core.Engine;
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
+import dev.screwbox.core.graphics.Sprite;
 
 public class DynamicSpriteSystem implements EntitySystem {
 
@@ -12,15 +14,34 @@ public class DynamicSpriteSystem implements EntitySystem {
 
     @Override
     public void update(Engine engine) {
-        for(final var player : engine.environment().fetchAll(PLAYERS)) {
-            final var velocity =  player.get(PhysicsComponent.class).velocity;
+        for (final var player : engine.environment().fetchAll(PLAYERS)) {
+            final var velocity = player.get(PhysicsComponent.class).velocity;
             final var config = player.get(DynamicSpriteComponent.class);
-            boolean isStanding = velocity.isZero();
-            if(isStanding) {
-                player.get(RenderComponent.class).sprite = config.standingFront;
-            } else {
-                player.get(RenderComponent.class).sprite = config.standingRight;
+            player.get(RenderComponent.class).sprite = fetchSprite(velocity, config);
+
+            if (!velocity.isZero()) {
+                config.velocity = velocity;
             }
         }
+    }
+
+    private Sprite fetchSprite(Vector currentVelocity, DynamicSpriteComponent config) {
+      //  if(currentVelocity.isZero()) {
+        if(config.velocity.y() < 0) {
+            return config.standingBack;
+        }
+        if(config.velocity.y() > 0) {
+            return config.standingFront;
+        }
+            if(config.velocity.x() > 0) {
+                return config.standingRight;
+            }
+            if(config.velocity.x() < 0) {
+                return config.standingLeft;
+            }
+
+
+     //   }
+        return config.standingFront;
     }
 }
