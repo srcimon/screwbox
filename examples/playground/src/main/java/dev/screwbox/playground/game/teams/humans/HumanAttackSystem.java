@@ -18,7 +18,7 @@ public class HumanAttackSystem implements EntitySystem {
             var weapon = attacker.get(EquippedWeaponComponent.class);
             var controls = attacker.get(HumanAttackComponent.class);
             Vector velocity = engine.keyboard().fourKeyMovement(controls.leftAlias, controls.rightAlias, controls.upAlias, controls.downAlias, 120);
-            if (velocity.isZero()) {
+            if (velocity.isZero() && controls.useMouse) {
                 velocity = engine.mouse().position().subtract(attacker.position()).length(120);
                 attacker.get(EquippedWeaponComponent.class).direction = Angle.ofVector(velocity);
                 if (engine.mouse().isDownLeft() && weapon.isReady) {

@@ -31,6 +31,7 @@ public class Human implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .add(new CornerSlideComponent(), config -> config.graceDistance = 16)
             .add(new EquippedWeaponComponent())
             .add(new HumanAttackComponent(), config -> {
+                config.useMouse = isPlayerOne;
                 config.upAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_UP : PlayerTwoControlSet.ATTACK_UP;
                 config.downAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_DOWN : PlayerTwoControlSet.ATTACK_DOWN;
                 config.leftAlias = isPlayerOne ? PlayerOneControlSet.ATTACK_LEFT : PlayerTwoControlSet.ATTACK_LEFT;
