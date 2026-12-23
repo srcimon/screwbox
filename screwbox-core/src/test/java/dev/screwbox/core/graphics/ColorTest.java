@@ -318,4 +318,16 @@ class ColorTest {
         assertThat(result.b()).isEqualTo(38);
         assertThat(result.opacity().value()).isEqualTo(0.94, offset(0.01));
     }
+
+    @Test
+    void brighter_blue_returnsBrightBlue() {
+        Color color = Color.BLUE.brighter();
+        assertThat(color).isEqualTo(Color.rgb(76, 76, 255));
+    }
+
+    @Test
+    void brighter_blue_returnsDarkBlue() {
+        Color color = Color.BLUE.darker();
+        assertThat(color).isEqualTo(Color.rgb(0, 0, 178));
+    }
 }

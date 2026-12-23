@@ -20,12 +20,6 @@ import static java.util.Objects.isNull;
 
 public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
 
-    //TODO try to reuse existing sprites
-
-    public static void main(String[] args) {
-        System.out.println(Color.BLUE.rgb());
-        System.out.println(Color.BLUE.adjustBrightness(1.0).rgb());
-    }
     @Override
     public List<Entity> assembleFrom(final Map map, final IdPool idPool) {
         Cache<Color, Tileset> colorizedTilesets = new Cache<>();
@@ -37,8 +31,8 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
 
             var tileset = colorizedTilesets.getOrElse(team.color(), () -> Tileset.fromJson("tilesets/player.json")
                 .replaceColor(Color.MAGENTA, team.color())
-                .replaceColor(Color.hex("#cc00cc"), team.color().adjustBrightness(-0.3))//TODO Color.darker(),
-                .replaceColor(Color.hex("#ff40ff"), team.color().adjustBrightness(0.3))//TODO Color.bighter()
+                .replaceColor(Color.hex("#cc00cc"), team.color().darker())
+                .replaceColor(Color.hex("#ff40ff"), team.color().brighter())
             );
 
             teams.add(new Entity(teamId)

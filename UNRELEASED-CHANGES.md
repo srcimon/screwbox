@@ -9,6 +9,7 @@
 - Retrieve percentage of full circle from `Angle`
 - Added `Vector.distanceSquared(Vector)`
 - Added `RotationShader`
+- Added `Color.darker()` and `.brighter()`
 
 ### 🪛 Bug Fixes
 
