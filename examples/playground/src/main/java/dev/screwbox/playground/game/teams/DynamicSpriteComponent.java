@@ -21,4 +21,5 @@ public class DynamicSpriteComponent implements Component {
     public Sprite walkingLeft;
     public Sprite walkingFront;
     public Sprite walkingLeftFront;
+    public Sprite walkingRightFront;
 }

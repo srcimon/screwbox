@@ -42,6 +42,9 @@ public class DynamicSpriteSystem implements EntitySystem {
                 if (velocity.x() < 0) {
                     return config.walkingLeftFront;
                 }
+                if (velocity.x() > 0) {
+                    return config.walkingRightFront;
+                }
                return config.walkingFront;
             }
             //TODO implement other directions

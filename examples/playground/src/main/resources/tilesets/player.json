@@ -108,6 +108,23 @@
                 }],
          "id":14,
          "type":"walking-right"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":15
+                }, 
+                {
+                 "duration":100,
+                 "tileid":23
+                }, 
+                {
+                 "duration":100,
+                 "tileid":31
+                }],
+         "id":15,
+         "type":"walking-right-front"
         }],
  "tilewidth":16,
  "type":"tileset",
