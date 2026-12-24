@@ -96,6 +96,57 @@
          "animation":[
                 {
                  "duration":100,
+                 "tileid":11
+                }, 
+                {
+                 "duration":100,
+                 "tileid":19
+                }, 
+                {
+                 "duration":100,
+                 "tileid":27
+                }],
+         "id":11,
+         "type":"walking-left-back"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":12
+                }, 
+                {
+                 "duration":100,
+                 "tileid":20
+                }, 
+                {
+                 "duration":100,
+                 "tileid":28
+                }],
+         "id":12,
+         "type":"walking-back"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":13
+                }, 
+                {
+                 "duration":100,
+                 "tileid":21
+                }, 
+                {
+                 "duration":100,
+                 "tileid":29
+                }],
+         "id":13,
+         "type":"walking-right-back"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
                  "tileid":14
                 }, 
                 {
