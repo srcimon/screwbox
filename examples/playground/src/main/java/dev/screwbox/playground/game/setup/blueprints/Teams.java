@@ -66,6 +66,8 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
 
                                 config.walkingRight = tileset.findByName("walking-right");
                                 config.walkingLeft = tileset.findByName("walking-left");
+                                config.walkingFront = tileset.findByName("walking-front");
+                                config.walkingLeftFront = tileset.findByName("walking-left-front");
                             });
 
                         teamInfo.deadPlayers.add(player);

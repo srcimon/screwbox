@@ -38,6 +38,12 @@ public class DynamicSpriteSystem implements EntitySystem {
     private Sprite fetchSprite(Vector velocity, DynamicSpriteComponent config, Angle weaponDirection) {
         // walking
         if (!velocity.isZero()) {
+            if (velocity.y() > 0) {
+                if (velocity.x() < 0) {
+                    return config.walkingLeftFront;
+                }
+               return config.walkingFront;
+            }
             //TODO implement other directions
             if (velocity.x() > 0) {
                 return config.walkingRight;

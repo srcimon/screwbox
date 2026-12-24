@@ -45,6 +45,40 @@
          "animation":[
                 {
                  "duration":100,
+                 "tileid":8
+                }, 
+                {
+                 "duration":100,
+                 "tileid":16
+                }, 
+                {
+                 "duration":100,
+                 "tileid":24
+                }],
+         "id":8,
+         "type":"walking-front"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":9
+                }, 
+                {
+                 "duration":100,
+                 "tileid":17
+                }, 
+                {
+                 "duration":100,
+                 "tileid":25
+                }],
+         "id":9,
+         "type":"walking-left-front"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
                  "tileid":10
                 }, 
                 {
