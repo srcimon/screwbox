@@ -11,6 +11,7 @@
 - Added `RotationShader`
 - Added `Color.darker()` and `.brighter()`
 - Support rendering offset in `RenderComponent`
+- Replace colors of complete `Tileset`
 
 ### 🪛 Bug Fixes
 

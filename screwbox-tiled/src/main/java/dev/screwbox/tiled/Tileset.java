@@ -40,7 +40,11 @@ public class Tileset {
         return new Tileset(tilesetEntity);
     }
 
-    Tileset(final TilesetEntity tilesetEntity) {
+    private Tileset() {
+
+    }
+
+    private Tileset(final TilesetEntity tilesetEntity) {
         this(List.of(tilesetEntity));
     }
 
@@ -209,27 +213,30 @@ public class Tileset {
         return typesById.get(id);
     }
 
-    //TODO new featuee
-    public Tileset replaceColor(Color oldColor, Color newColor) {
-        var newSprites = new ArrayList<Sprite>();
+    /**
+     * Returns a new tileset with updated colores.
+     *
+     * @since 3.44.0
+     */
+    public Tileset replaceColor(final Color oldColor, final Color newColor) {
+        final var recoloredTileset = new Tileset();
 
+        final Map<Sprite, Sprite> lookupMap = new HashMap<>();
         for (final Sprite sprite : allSprites) {
-            Sprite updatedSprite = sprite.replaceColor(oldColor, newColor);
-            newSprites.add(updatedSprite);
-            for (var entry : spritesById.entrySet()) {
-                if (entry.getValue().equals(sprite)) {
-                    entry.setValue(updatedSprite);
-                }
-            }
-            for (var entry : spritesByName.entrySet()) {
-                if (entry.getValue().equals(sprite)) {
-                    entry.setValue(updatedSprite);
-                }
-            }
+            var recoloredSprite = sprite.replaceColor(oldColor, newColor);
+            recoloredTileset.allSprites.add(recoloredSprite);
+            lookupMap.put(sprite, recoloredSprite);
         }
 
-        allSprites.clear();
-        allSprites.addAll(newSprites);
-        return this;
+        for (final var entry : spritesById.entrySet()) {
+            recoloredTileset.spritesById.put(entry.getKey(), lookupMap.get(entry.getValue()));
+        }
+
+        for (final var entry : spritesByName.entrySet()) {
+            recoloredTileset.spritesByName.put(entry.getKey(), lookupMap.get(entry.getValue()));
+        }
+
+        recoloredTileset.typesById.putAll(typesById);
+        return recoloredTileset;
     }
 }
