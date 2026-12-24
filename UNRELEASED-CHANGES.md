@@ -1,4 +1,4 @@
-### 🚀 Features & improvements
+Öl### 🚀 Features & improvements
 
 - Stroke width of rectangles scales with zoom
 - `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
@@ -15,8 +15,8 @@
 
 ### 🪛 Bug Fixes
 
-- Fixed NPE in `PathMovementSystem`
 - Fixed `Color.adjustBrightness()` did not brighten certain colors
+- Fixed NPE in `PathMovementSystem`
 
 ### 🧽 Cleanup & refactoring
 
