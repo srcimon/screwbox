@@ -358,13 +358,43 @@ public final class Color implements Serializable {
      *
      * @since 3.20.0
      */
-    public Color adjustBrightness(final double adjustment) {
-        Validate.range(adjustment, -1.0, 1.0, "adjustment must be between -1.0 and 1.0");
+    public Color adjustBrightness(final double value) {
+        Validate.range(value, -1.0, 1.0, "adjustment must be between -1.0 and 1.0");
+
+        if (value <= 0) {
+            return Color.rgb(
+                clampRgbRange((int) ((1.0 + value) * r)),
+                clampRgbRange((int) ((1.0 + value) * g)),
+                clampRgbRange((int) ((1.0 + value) * b))
+                , opacity);
+        }
         return Color.rgb(
-            clampRgbRange((int) ((1.0 + adjustment) * r)),
-            clampRgbRange((int) ((1.0 + adjustment) * g)),
-            clampRgbRange((int) ((1.0 + adjustment) * b))
-            , opacity);
+            clampRgbRange((int) (r + (255 - r) * value)),
+            clampRgbRange((int) (g + (255 - g) * value)),
+            clampRgbRange((int) (b + (255 - b) * value)),
+            opacity);
+    }
+
+    /**
+     * Returns a brighter version of the current {@link Color}.
+     *
+     * @see #adjustBrightness(double)
+     * @see #darker()
+     * @since 3.44.0
+     */
+    public Color brighter() {
+        return adjustBrightness(0.3);
+    }
+
+    /**
+     * Returns a darker version of the current {@link Color}.
+     *
+     * @see #adjustBrightness(double)
+     * @see #brighter()
+     * @since 3.44.0
+     */
+    public Color darker() {
+        return adjustBrightness(-0.3);
     }
 
     /**

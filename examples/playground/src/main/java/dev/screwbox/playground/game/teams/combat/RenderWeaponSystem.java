@@ -6,6 +6,7 @@ import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
+import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 
 import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
@@ -23,7 +24,8 @@ public class RenderWeaponSystem implements EntitySystem {
                 final boolean isBehind = weapon.direction.degrees() >= 315 || weapon.direction.degrees() <= 45;
                 Vector renderOrigin = weapon.direction.addDegrees(-90)
                     .rotateAroundCenter(entity.position(), entity.position().addX(weapon.length / 2.0))
-                    .add(-weapon.weaponSprite.width() / 2.0, -weapon.weaponSprite.height() / 2.0);
+                    .add(-weapon.weaponSprite.width() / 2.0, -weapon.weaponSprite.height() / 2.0)
+                    .addY(-4);
                 boolean isFlipped = weapon.direction.degrees() >= 180 && weapon.direction.degrees() <= Angle.MAX_DEGREES;
                 engine.graphics().world().drawSprite(weapon.weaponSprite, renderOrigin, SpriteDrawOptions.originalSize()
                     .flippedVertical(isFlipped)

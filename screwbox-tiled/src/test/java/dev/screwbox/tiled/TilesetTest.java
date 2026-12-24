@@ -1,6 +1,7 @@
 package dev.screwbox.tiled;
 
 import dev.screwbox.core.assets.Asset;
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Sprite;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -137,5 +138,17 @@ class TilesetTest {
     void findType_idHasType_returnsType() {
         var underworld = Tileset.fromJson("underworld.json");
         assertThat(underworld.findType(5)).isEqualTo("myNamedSprite");
+    }
+
+    @Test
+    void replaceColor_whiteToBlue_retursnRecoloredTileset() {
+        Tileset recolored = tileset.replaceColor(Color.WHITE, Color.BLUE);
+
+        assertThat(recolored.all()).hasSize(1);
+        assertThat(recolored.findById(4)).isNotNull();
+        assertThat(recolored.findByName("underworld")).isNotNull();
+
+        assertThat(tileset.findById(4).singleFrame().colorAt(50,50)).isEqualTo(Color.WHITE);
+        assertThat(recolored.findById(4).singleFrame().colorAt(50,50)).isEqualTo(Color.BLUE);
     }
 }

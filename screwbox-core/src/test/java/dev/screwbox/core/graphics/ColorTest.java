@@ -232,9 +232,9 @@ class ColorTest {
     }
 
     @Test
-    void adjustBrightness_redBrightenMax_isStillRed() {
-        var adjustedColor = Color.RED.adjustBrightness(1.0);
-        assertThat(adjustedColor).isEqualTo(Color.RED);
+    void adjustBrightness_redBrightenMax_isBrightRed() {
+        var adjustedColor = Color.RED.adjustBrightness(0.4);
+        assertThat(adjustedColor).isEqualTo(Color.rgb(255, 102, 102));
     }
 
     @Test
@@ -317,5 +317,17 @@ class ColorTest {
         assertThat(result.g()).isEqualTo(42);
         assertThat(result.b()).isEqualTo(38);
         assertThat(result.opacity().value()).isEqualTo(0.94, offset(0.01));
+    }
+
+    @Test
+    void brighter_blue_returnsBrightBlue() {
+        Color color = Color.BLUE.brighter();
+        assertThat(color).isEqualTo(Color.rgb(76, 76, 255));
+    }
+
+    @Test
+    void brighter_blue_returnsDarkBlue() {
+        Color color = Color.BLUE.darker();
+        assertThat(color).isEqualTo(Color.rgb(0, 0, 178));
     }
 }

@@ -1,5 +1,6 @@
 package dev.screwbox.core.environment.rendering;
 
+import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.graphics.Sprite;
@@ -43,6 +44,13 @@ public class RenderComponent implements Component {
      * @since 3.14.0
      */
     public boolean isSortOrthographic = false;
+
+    /**
+     * Set the rendering offset to shift rendering from actual entity bounds.
+     *
+     * @since 3.44.0
+     */
+    public Vector offset = Vector.zero();
 
     public RenderComponent() {
         this(Sprite.invisible());

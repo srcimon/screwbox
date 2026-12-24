@@ -9,10 +9,14 @@
 - Retrieve percentage of full circle from `Angle`
 - Added `Vector.distanceSquared(Vector)`
 - Added `RotationShader`
+- Added `Color.darker()` and `.brighter()`
+- Support rendering offset in `RenderComponent`
+- Replace colors of complete `Tileset`
 
 ### 🪛 Bug Fixes
 
 - Fixed NPE in `PathMovementSystem`
+- Fixed `Color.adjustBrightness()` did not brighten certain colors
 
 ### 🧽 Cleanup & refactoring
 

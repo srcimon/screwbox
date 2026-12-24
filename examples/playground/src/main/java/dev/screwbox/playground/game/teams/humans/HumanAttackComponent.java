@@ -8,4 +8,5 @@ public class HumanAttackComponent implements Component {
     public Enum<?> leftAlias;
     public Enum<?> upAlias;
     public Enum<?> downAlias;
+    public boolean useMouse;
 }

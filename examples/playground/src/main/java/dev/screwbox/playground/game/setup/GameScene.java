@@ -57,7 +57,12 @@ public record GameScene(GameConfig gameConfig) implements Scene {
     @Override
     public void populate(Environment environment) {
         environment
-            .enableAllFeatures()
+            .enableControls()
+            .enableLight()
+            .enableNavigation()
+            .enablePhysics()
+            .enableRendering()
+            .enableAi()
             .addSystem(new LogFpsSystem())
             .addSystemsFromPackage("dev.screwbox.playground.game")
 

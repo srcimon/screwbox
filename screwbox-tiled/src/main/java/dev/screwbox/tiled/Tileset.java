@@ -2,6 +2,7 @@ package dev.screwbox.tiled;
 
 import dev.screwbox.core.Duration;
 import dev.screwbox.core.assets.Asset;
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Frame;
 import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Size;
@@ -39,7 +40,11 @@ public class Tileset {
         return new Tileset(tilesetEntity);
     }
 
-    Tileset(final TilesetEntity tilesetEntity) {
+    private Tileset() {
+
+    }
+
+    private Tileset(final TilesetEntity tilesetEntity) {
         this(List.of(tilesetEntity));
     }
 
@@ -93,9 +98,7 @@ public class Tileset {
 
     public Sprite findById(final int id) {
         final Sprite sprite = spritesById.get(id);
-        if (isNull(sprite)) {
-            throw new IllegalArgumentException("sprite not found: " + id);
-        }
+        Validate.isFalse(isNull(sprite), "sprite not found: " + id);
         return sprite;
     }
 
@@ -208,5 +211,32 @@ public class Tileset {
      */
     public String findType(final int id) {
         return typesById.get(id);
+    }
+
+    /**
+     * Returns a new tileset with updated colores.
+     *
+     * @since 3.44.0
+     */
+    public Tileset replaceColor(final Color oldColor, final Color newColor) {
+        final var recoloredTileset = new Tileset();
+
+        final Map<Sprite, Sprite> lookupMap = new HashMap<>();
+        for (final Sprite sprite : allSprites) {
+            var recoloredSprite = sprite.replaceColor(oldColor, newColor);
+            recoloredTileset.allSprites.add(recoloredSprite);
+            lookupMap.put(sprite, recoloredSprite);
+        }
+
+        for (final var entry : spritesById.entrySet()) {
+            recoloredTileset.spritesById.put(entry.getKey(), lookupMap.get(entry.getValue()));
+        }
+
+        for (final var entry : spritesByName.entrySet()) {
+            recoloredTileset.spritesByName.put(entry.getKey(), lookupMap.get(entry.getValue()));
+        }
+
+        recoloredTileset.typesById.putAll(typesById);
+        return recoloredTileset;
     }
 }

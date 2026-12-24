@@ -33,7 +33,7 @@ public class RenderSystem implements EntitySystem {
                 final RenderComponent render = entity.get(RenderComponent.class);
                 final double width = render.sprite.width() * render.options.scale();
                 final double height = render.sprite.height() * render.options.scale();
-                final var spriteBounds = Bounds.atPosition(entity.position(), width, height);
+                final var spriteBounds = Bounds.atPosition(entity.position().add(render.offset), width, height);
 
                 final var entityScreenBounds = viewport.toCanvas(spriteBounds, render.parallaxX, render.parallaxY);
                 if (visibleBounds.intersects(entityScreenBounds)) {
