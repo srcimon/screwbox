@@ -4,6 +4,7 @@ import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.graphics.Sprite;
 
+//TODO directly store Tileset here?
 public class DynamicSpriteComponent implements Component {
 
     public Vector velocity;
