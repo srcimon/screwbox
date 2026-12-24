@@ -45,7 +45,11 @@ public class RenderComponent implements Component {
      */
     public boolean isSortOrthographic = false;
 
-    //TODO new feature
+    /**
+     * Set the rendering offset to shift rendering from actual entity bounds.
+     *
+     * @since 3.44.0
+     */
     public Vector offset = Vector.zero();
 
     public RenderComponent() {

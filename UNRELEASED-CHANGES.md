@@ -10,6 +10,7 @@
 - Added `Vector.distanceSquared(Vector)`
 - Added `RotationShader`
 - Added `Color.darker()` and `.brighter()`
+- Support rendering offset in `RenderComponent`
 
 ### 🪛 Bug Fixes
 
