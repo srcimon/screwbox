@@ -210,11 +210,11 @@ public class Tileset {
     }
 
     //TODO new featuee
-    public Tileset replaceColor(Color orignal, Color replacement) {
+    public Tileset replaceColor(Color oldColor, Color newColor) {
         var newSprites = new ArrayList<Sprite>();
 
         for (final Sprite sprite : allSprites) {
-            Sprite updatedSprite = sprite.replaceColor(orignal, replacement);
+            Sprite updatedSprite = sprite.replaceColor(oldColor, newColor);
             newSprites.add(updatedSprite);
             for (var entry : spritesById.entrySet()) {
                 if (entry.getValue().equals(sprite)) {

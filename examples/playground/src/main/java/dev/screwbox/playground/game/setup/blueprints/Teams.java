@@ -31,10 +31,13 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
             int teamId = idPool.allocateId();
             final int currentTeamIndex = teamIndex;
 
-            var tileset = colorizedTilesets.getOrElse(team.color(), () -> Tileset.fromJson("tilesets/player.json")
-                .replaceColor(Color.MAGENTA, team.color())
-                .replaceColor(Color.hex("#cc00cc"), team.color().darker())
-                .replaceColor(Color.hex("#ff40ff"), team.color().brighter())
+            var tileset = colorizedTilesets.getOrElse(team.color(), () -> {
+                    var set = Tileset.fromJson("tilesets/player.json");
+                    set.replaceColor(Color.MAGENTA, team.color());
+                    set.replaceColor(Color.hex("#cc00cc"), team.color().darker());
+                    set.replaceColor(Color.hex("#ff40ff"), team.color().brighter());
+                    return set;
+                }
             );
 
             teams.add(new Entity(teamId)
@@ -52,7 +55,7 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                             })
                             .add(new RenderComponent(), config -> {
                                 config.isSortOrthographic = true;
-                                config.offset= Vector.y(-2);
+                                config.offset = Vector.y(-2);
                             })
                             .add(new DynamicSpriteComponent(), config -> {
                                 config.standingFront = tileset.findByName("standing-front");

@@ -18,6 +18,7 @@ public class PlaygroundApp {
     //TODO get inspiration at https://www.youtube.com/watch?v=8DfiTCvncQY
     public static void main(String[] args) {
         Engine screwBox = ScrewBox.createEngine("Playground", RenderingApi.OPEN_GL);
+
         screwBox.assets()
             .enableLogging()
             .prepareEngineAssetsAsync()
