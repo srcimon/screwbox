@@ -31,14 +31,10 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
             int teamId = idPool.allocateId();
             final int currentTeamIndex = teamIndex;
 
-            var tileset = colorizedTilesets.getOrElse(team.color(), () -> {
-                    var set = Tileset.fromJson("tilesets/player.json");
-                    set.replaceColor(Color.MAGENTA, team.color());
-                    set.replaceColor(Color.hex("#cc00cc"), team.color().darker());
-                    set.replaceColor(Color.hex("#ff40ff"), team.color().brighter());
-                    return set;
-                }
-            );
+            var tileset = colorizedTilesets.getOrElse(team.color(), () -> Tileset.fromJson("tilesets/player.json")
+                .replaceColor(Color.MAGENTA, team.color())
+                .replaceColor(Color.hex("#cc00cc"), team.color().darker())
+                .replaceColor(Color.hex("#ff40ff"), team.color().brighter()));
 
             teams.add(new Entity(teamId)
                 .name("base (%s)".formatted(team.name()))
