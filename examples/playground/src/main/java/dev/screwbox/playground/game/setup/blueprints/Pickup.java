@@ -17,11 +17,16 @@ import dev.screwbox.tiled.Tileset;
 
 public class Pickup implements Blueprint<GameObject> {
 
-    private static final Asset<Sprite> SPRITE = Tileset.spriteAssetFromJson("tilesets/pickups.json", "health");
+    private static final Asset<Sprite> HEALTH = Tileset.spriteAssetFromJson("tilesets/pickups.json", "health");
+    private static final Asset<Sprite> AMMO = Tileset.spriteAssetFromJson("tilesets/pickups.json", "ammo");
 
     @Override
     public Entity assembleFrom(GameObject object) {
         final var type = object.properties().getEnum("type", PickupType.class);
+        final var sprite = switch (type) {
+            case HEALTH -> HEALTH;
+            case AMMO -> AMMO;
+        };
 
         return new Entity(object.id()).name("pickup (%s)".formatted(type))
             .bounds(Bounds.atPosition(object.position(), 16, 16))
@@ -31,6 +36,6 @@ public class Pickup implements Blueprint<GameObject> {
                 pickup.respawnDuration = Duration.ofSeconds(15);
             })
             .add(new GlowComponent(20, Color.RED.opacity(0.3)))
-            .add(new RenderComponent(SPRITE, object.layer().order()));
+            .add(new RenderComponent(sprite, object.layer().order()));
     }
 }

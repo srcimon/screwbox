@@ -4,6 +4,7 @@ import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.audio.Sound;
 import dev.screwbox.core.audio.SoundBundle;
 import dev.screwbox.core.environment.Entity;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 
 import java.util.function.Consumer;
@@ -19,7 +20,15 @@ public enum PickupType {
         },
         player -> player.get(HealthComponent.class).health.value() < 0.5,
         SoundBundle.PLING.asset()
-    );
+    ),
+    AMMO(
+        player -> true,
+        player -> {
+            final var weapon = player.get(WeaponComponent.class);
+            weapon.amuniation += 20;//TODO fixup inventory
+        },
+        player -> player.get(WeaponComponent.class).amuniation < 10,
+        SoundBundle.PLING.asset());
 
     private final Predicate<Entity> canPickup;
     private final Consumer<Entity> pickup;

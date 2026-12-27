@@ -1,5 +1,5 @@
 { "columns":8,
- "image":"..\/tilesets\/pickups.png",
+ "image":"pickups.png",
  "imageheight":64,
  "imagewidth":128,
  "margin":0,
@@ -12,6 +12,10 @@
         {
          "id":0,
          "type":"health"
+        }, 
+        {
+         "id":1,
+         "type":"ammo"
         }],
  "tilewidth":16,
  "type":"tileset",
