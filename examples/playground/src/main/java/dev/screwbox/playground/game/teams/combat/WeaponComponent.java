@@ -26,7 +26,7 @@ public class WeaponComponent implements Component {
     public Asset<Sound> dissolveSound = Sound.assetFromFile("sounds/dissolve.wav");
     public int drawOrder;
     public boolean isReady = true;
-    public boolean isLoaded = true;
+    public boolean isLoaded = false;
     public Angle direction = Angle.degrees(90);
     public Scheduler reloadScheduler = Scheduler.ofMillis(800);
     public int amuniation = 4;//TODO Use
