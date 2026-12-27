@@ -64,6 +64,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .enableRendering()
             .enableSmoke()
             .enableAi()
+            .enableTweening()
             .addSystem(new LogFpsSystem())
             .addSystemsFromPackage("dev.screwbox.playground.game")
 
