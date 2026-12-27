@@ -7,8 +7,8 @@ import dev.screwbox.core.ScrewBox;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.playground.design.SceneTransitions;
-import dev.screwbox.playground.game.setup.GameConfig;
-import dev.screwbox.playground.game.setup.GameScene;
+import dev.screwbox.playground.game.GameConfig;
+import dev.screwbox.playground.game.GameScene;
 import dev.screwbox.tiled.Map;
 
 import java.util.List;
