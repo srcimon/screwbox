@@ -43,7 +43,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
             .setMaxLightBounces(1)
             .setIndirectLightRaySpacing(4)
             .setLightmapBlur(4)
-            .setLightQuality(Percent.of(0.4))
+            .setLightQuality(Percent.of(0.35))
             .setLightBounceLengthLoss(Percent.of(0.8))
             .setIndirectLightDiameter(6)
             .setSmokeCellSize(3)
