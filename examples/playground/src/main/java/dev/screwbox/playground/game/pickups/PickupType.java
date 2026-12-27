@@ -35,7 +35,7 @@ public enum PickupType {
     private final Predicate<Entity> isValuable;
     private final Asset<Sound> sound;
 
-    PickupType(final Predicate<Entity> canPickup, final Consumer<Entity> pickup, final Predicate<Entity> isValuable, Asset<Sound> sound) {
+    PickupType(final Predicate<Entity> canPickup, final Consumer<Entity> pickup, final Predicate<Entity> isValuable, final Asset<Sound> sound) {
         this.canPickup = canPickup;
         this.pickup = pickup;
         this.isValuable = isValuable;
