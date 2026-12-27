@@ -16,7 +16,6 @@ import dev.screwbox.core.environment.tweening.TweenDestroyComponent;
 import dev.screwbox.core.environment.tweening.TweenOpacityComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.utils.Pixelperfect;
-import dev.screwbox.playground.game.map.ShotObstacleComponent;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.health.HealthComponent;
 

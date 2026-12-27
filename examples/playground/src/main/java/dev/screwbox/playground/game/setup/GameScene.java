@@ -11,7 +11,7 @@ import dev.screwbox.core.graphics.smoke.Smoke;
 import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.scenes.Scene;
 import dev.screwbox.playground.design.InGameNotificationDesign;
-import dev.screwbox.playground.game.map.MapConfig;
+import dev.screwbox.playground.game.setup.blueprints.MapConfig;
 import dev.screwbox.playground.game.setup.blueprints.*;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Layer;

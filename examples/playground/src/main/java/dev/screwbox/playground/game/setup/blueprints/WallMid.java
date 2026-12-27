@@ -8,7 +8,7 @@ import dev.screwbox.core.environment.navigation.ObstacleComponent;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.environment.smoke.SmokeObstacleComponent;
-import dev.screwbox.playground.game.map.ShotObstacleComponent;
+import dev.screwbox.playground.game.teams.combat.ShotObstacleComponent;
 import dev.screwbox.tiled.Tile;
 
 public class WallMid implements Blueprint<Tile> {

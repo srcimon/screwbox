@@ -8,7 +8,7 @@ import dev.screwbox.core.environment.light.OccluderComponent;
 import dev.screwbox.core.environment.navigation.ObstacleComponent;
 import dev.screwbox.core.environment.physics.ColliderComponent;
 import dev.screwbox.core.environment.smoke.SmokeObstacleComponent;
-import dev.screwbox.playground.game.map.ShotObstacleComponent;
+import dev.screwbox.playground.game.teams.combat.ShotObstacleComponent;
 import dev.screwbox.tiled.Tile;
 
 public class WallTopEdgeBase implements Blueprint<Tile> {
