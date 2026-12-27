@@ -149,6 +149,7 @@ public class Scheduler implements Serializable {
      * @since 3.44.0
      */
     public void restart(final Time time) {
+        lastTick = time;
         if (jitter.isNone()) {
             nextTick = interval.addTo(time);
         } else {
