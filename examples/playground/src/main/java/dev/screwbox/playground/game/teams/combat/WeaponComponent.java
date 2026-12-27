@@ -29,6 +29,6 @@ public class WeaponComponent implements Component {
     public boolean isLoaded = false;
     public Angle direction = Angle.degrees(90);
     public Scheduler reloadScheduler = Scheduler.ofMillis(800);
-    public int amuniation = 4;//TODO Use
+    public int amuniation = 40;//TODO Use
     public double length = 8;
 }
