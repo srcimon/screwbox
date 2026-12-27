@@ -8,9 +8,7 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.core.TransformComponent;
-import dev.screwbox.core.environment.light.GlowComponent;
 import dev.screwbox.core.environment.light.SpotLightComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
@@ -21,17 +19,19 @@ import dev.screwbox.core.graphics.shader.RotationShader;
 import dev.screwbox.core.utils.ListUtil;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 
-@ExecutionOrder(Order.SIMULATION_LATE)
+import static dev.screwbox.core.environment.Order.SIMULATION_LATE;
+
+@ExecutionOrder(SIMULATION_LATE)
 public class FireWeaponSystem implements EntitySystem {
 
-    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, EquippedWeaponComponent.class);
+    private static final Archetype FIREING = Archetype.ofSpacial(AttackIntentComponent.class, PlayerComponent.class, WeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var fireringEntity : engine.environment().fetchAll(FIREING)) {
             final var intent = fireringEntity.get(AttackIntentComponent.class);
             final var velocity = intent.direction.length(120);
-            final var weapon = fireringEntity.get(EquippedWeaponComponent.class);
+            final var weapon = fireringEntity.get(WeaponComponent.class);
             final Vector origin = weapon.direction.addDegrees(-90)
                 .rotateAroundCenter(fireringEntity.position(), fireringEntity.position().addX(weapon.length));
 
@@ -45,13 +45,13 @@ public class FireWeaponSystem implements EntitySystem {
                 .add(new SpotLightComponent(44, Color.BLACK))
                 .add(new RenderComponent(weapon.shotSprite, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
-                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress( weapon.direction.circle().addWithOverflow(-0.25)))
+                    .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(weapon.direction.circle().addWithOverflow(-0.25)))
                 ))
                 .add(new PhysicsComponent(velocity), p -> p.ignoreCollisions = true)
                 .add(new TransformComponent(Bounds.atPosition(origin, 4, 4)))
             );
             fireringEntity.remove(AttackIntentComponent.class);
-            weapon.isReady = false;
+            weapon.isLoaded = false;
             weapon.amuniation--;
             weapon.reloadScheduler.restart(engine.loop().time());
         }

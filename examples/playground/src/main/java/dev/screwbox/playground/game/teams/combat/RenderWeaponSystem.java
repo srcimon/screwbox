@@ -6,7 +6,6 @@ import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
 
 import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
@@ -14,13 +13,13 @@ import static dev.screwbox.core.environment.Order.PRESENTATION_WORLD;
 @ExecutionOrder(PRESENTATION_WORLD)
 public class RenderWeaponSystem implements EntitySystem {
 
-    private static final Archetype ARMED = Archetype.ofSpacial(EquippedWeaponComponent.class);
+    private static final Archetype ARMED = Archetype.ofSpacial(WeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
         for (final var entity : engine.environment().fetchAll(ARMED)) {
             if (engine.graphics().isVisible(entity.bounds().scale(2))) {
-                final var weapon = entity.get(EquippedWeaponComponent.class);
+                final var weapon = entity.get(WeaponComponent.class);
                 final boolean isBehind = weapon.direction.degrees() >= 315 || weapon.direction.degrees() <= 45;
                 Vector renderOrigin = weapon.direction.addDegrees(-90)
                     .rotateAroundCenter(entity.position(), entity.position().addX(weapon.length / 2.0))

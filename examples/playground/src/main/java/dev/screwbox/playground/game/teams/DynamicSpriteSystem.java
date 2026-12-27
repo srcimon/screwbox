@@ -8,7 +8,7 @@ import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Sprite;
-import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 import dev.screwbox.playground.game.teams.humans.HumanAttackComponent;
 
 import static java.util.Objects.isNull;
@@ -16,7 +16,7 @@ import static java.util.Objects.nonNull;
 
 public class DynamicSpriteSystem implements EntitySystem {
 
-    private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, EquippedWeaponComponent.class);
+    private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, WeaponComponent.class);
 
     @Override
     public void update(Engine engine) {
@@ -26,7 +26,7 @@ public class DynamicSpriteSystem implements EntitySystem {
 
             var humanAttackComponent = player.get(HumanAttackComponent.class);
             final var weaponDirection = nonNull(humanAttackComponent) && humanAttackComponent.useMouse ?
-                player.get(EquippedWeaponComponent.class).direction
+                player.get(WeaponComponent.class).direction
                 : null;
             player.get(RenderComponent.class).sprite = fetchSprite(velocity, config, weaponDirection);
             if (!velocity.isZero()) {

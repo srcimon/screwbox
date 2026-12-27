@@ -15,7 +15,7 @@ import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
 import dev.screwbox.core.utils.Cache;
 import dev.screwbox.playground.game.teams.PlayerComponent;
 import dev.screwbox.playground.game.teams.TeamInfoComponent;
-import dev.screwbox.playground.game.teams.combat.EquippedWeaponComponent;
+import dev.screwbox.playground.game.teams.combat.WeaponComponent;
 import dev.screwbox.playground.game.teams.humans.HumanComponent;
 import dev.screwbox.tiled.Tileset;
 
@@ -30,7 +30,7 @@ public class HudSystem implements EntitySystem {
     private static final int HUD_SCALE = 2;
     private static final int TILE_SIZE = 16 * HUD_SCALE;
 
-    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, EquippedWeaponComponent.class);
+    private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, WeaponComponent.class);
     private static final Cache<String, Sprite> COLORIZED_HUD_ELEMENTS = new Cache<>();
 
     private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
@@ -45,8 +45,8 @@ public class HudSystem implements EntitySystem {
     public void update(Engine engine) {
         for (final var human : engine.environment().fetchAll(HUMANS)) {
             var viewportId = human.get(HumanComponent.class).viewportId;
-            EquippedWeaponComponent weapon = human.get(EquippedWeaponComponent.class);
-            var reload = weapon.isReady ? Percent.max() : weapon.reloadScheduler.progress(engine.loop().time());
+            WeaponComponent weapon = human.get(WeaponComponent.class);
+            var reload = weapon.isLoaded ? Percent.max() : weapon.reloadScheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
                 Offset barOffset = Offset.at(0, canvas.height() - TILE_SIZE);

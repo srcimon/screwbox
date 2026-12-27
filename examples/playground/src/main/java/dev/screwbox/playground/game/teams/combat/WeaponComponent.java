@@ -11,7 +11,7 @@ import dev.screwbox.tiled.Tileset;
 
 import java.util.List;
 
-public class EquippedWeaponComponent implements Component {
+public class WeaponComponent implements Component {
     //TODO use asset loading
     public Sprite weaponSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun");
     public Sprite shotSprite = Tileset.spriteFromJson("tilesets/weapons.json", "handgun-shot").compileShader(new RotationShader());
@@ -26,8 +26,9 @@ public class EquippedWeaponComponent implements Component {
     public Asset<Sound> dissolveSound = Sound.assetFromFile("sounds/dissolve.wav");
     public int drawOrder;
     public boolean isReady = true;
+    public boolean isLoaded = true;
     public Angle direction = Angle.degrees(90);
     public Scheduler reloadScheduler = Scheduler.ofMillis(800);
-    public int amuniation = 999999;//TODO Use
+    public int amuniation = 4;//TODO Use
     public double length = 8;
 }
