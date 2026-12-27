@@ -774,6 +774,44 @@
                  "width":0,
                  "x":1212,
                  "y":347
+                }, 
+                {
+                 "height":0,
+                 "id":106,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"ammo"
+                        }],
+                 "rotation":0,
+                 "type":"ammo",
+                 "visible":true,
+                 "width":0,
+                 "x":1261,
+                 "y":287
+                }, 
+                {
+                 "height":0,
+                 "id":107,
+                 "name":"pickup",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"type",
+                         "type":"string",
+                         "value":"ammo"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1242,
+                 "y":287
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -782,7 +820,7 @@
          "y":0
         }],
  "nextlayerid":12,
- "nextobjectid":106,
+ "nextobjectid":108,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",

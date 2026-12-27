@@ -149,6 +149,7 @@ public class Scheduler implements Serializable {
      * @since 3.44.0
      */
     public void restart(final Time time) {
+        lastTick = time;
         if (jitter.isNone()) {
             nextTick = interval.addTo(time);
         } else {
@@ -164,9 +165,8 @@ public class Scheduler implements Serializable {
      * @since 3.44.0
      */
     public Percent progress(final Time time) {
-        if (lastTick.isUnset()) {
-            return Percent.max();
-        }
-        return interval.progress(lastTick, time);
+        return lastTick.isUnset()
+            ? Percent.max()
+            : interval.progress(lastTick, time);
     }
 }
