@@ -150,11 +150,11 @@ class LightRenderer {
     public void addGlow(final Vector position, final double radius, final Color color, final LensFlare lensFlare) {
         final Bounds lightBox = createLightbox(position, radius);
         if (isVisible(lightBox)) {
-            final OvalDrawOptions options = OvalDrawOptions.fading(color);
-            final Offset canvasPosition = viewport.toCanvas(position);
-            final int canvasRadius = viewport.toCanvas(radius);
             postDrawingTasks.add(() -> {
                 if (!lightPhysics.isOccluded(position)) {
+                    final OvalDrawOptions options = OvalDrawOptions.fading(color);
+                    final Offset canvasPosition = viewport.toCanvas(position);
+                    final int canvasRadius = viewport.toCanvas(radius);
                     canvas().drawCircle(canvasPosition, canvasRadius, options);
                     if (configuration.isLensFlareEnabled() && nonNull(lensFlare) && viewport.visibleArea().contains(position)) {
                         lensFlare.render(position, radius, color, viewport);
