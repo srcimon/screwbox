@@ -110,8 +110,8 @@ class LightRenderer {
             final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
             final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
 
-            final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
-            final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
+            final Color startColor = Color.BLACK.opacity(opacity.value() * indirectLight.startStrength().value());
+            final Color endColor = Color.BLACK.opacity(opacity.value() * indirectLight.endStrength().value());
             rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
         }
         lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
