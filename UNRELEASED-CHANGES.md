@@ -28,4 +28,5 @@
 
 ### 📦 Dependency updates
 
+- Bump Node dependencies
 - Bump maven-surefire-plugin to 3.7.0
