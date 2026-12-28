@@ -9,23 +9,23 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.Entity;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
-import dev.screwbox.core.environment.Order;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.utils.ListUtil;
-import dev.screwbox.playground.game.content.combat.WeaponComponent;
-import dev.screwbox.playground.game.content.humans.HumanComponent;
 import dev.screwbox.playground.game.content.PlayerComponent;
 import dev.screwbox.playground.game.content.TeamInfoComponent;
+import dev.screwbox.playground.game.content.combat.WeaponComponent;
 import dev.screwbox.playground.game.content.health.HealthComponent;
+import dev.screwbox.playground.game.content.humans.HumanComponent;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static dev.screwbox.core.environment.Order.PRESENTATION_UI_BACKGROUND;
 import static java.util.Objects.nonNull;
 
-@ExecutionOrder(Order.PRESENTATION_UI_BACKGROUND)
+@ExecutionOrder(PRESENTATION_UI_BACKGROUND)
 public class RespawnSystem implements EntitySystem {
 
     private static final Archetype RESPAWN_AREAS = Archetype.ofSpacial(RespawnAreaComponent.class);

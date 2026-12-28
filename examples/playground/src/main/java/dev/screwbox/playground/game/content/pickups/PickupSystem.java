@@ -37,8 +37,8 @@ public class PickupSystem implements EntitySystem {
         for (final var player : players) {
             if (player.intersects(pickup)) {
                 final var config = pickup.get(PickupComponent.class);
-                if (config.type.canBePickedUpBy(player)) {
-                    config.type.getPickedUpBy(player);
+                if (config.availability.canBePickedUp(player)) {
+                    config.effect.apply(player);
                     engine.audio().playSound(SoundBundle.PLING, SoundOptions.playOnce().position(pickup.position()));
                     engine.environment()
                         .addEntity(new Entity().add(new SpawnComponent(), respawn -> {

@@ -5,6 +5,9 @@ import dev.screwbox.core.environment.Component;
 
 public class PickupComponent implements Component {
 
-    public PickupType type;
+    public PickupAvailability availability;
+    public PickupEffect effect;
+    public PickupValue value;
+
     public Duration respawnDuration;
 }
