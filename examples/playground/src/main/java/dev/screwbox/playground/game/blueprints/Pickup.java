@@ -31,14 +31,8 @@ public class Pickup implements Blueprint<GameObject> {
     public Entity assembleFrom(GameObject object) {
         final var type = object.properties().getEnum("type", PickupType.class);
 
-        final var color = switch (type) {
-            case HEALTH -> Color.RED;
-            case AMMO -> Color.BLUE;
-        };
-
         return new Entity(object.id()).name("pickup (%s)".formatted(type))
             .bounds(Bounds.atPosition(object.position(), 16, 16))
-            .add(new SpotLightComponent(40, color.opacity(0.3)))
             .add(new PickupComponent(), pickup -> {
                 pickup.availability = switch (type) {
                     case AMMO -> PickupAvailability.ALWAYS;
@@ -54,7 +48,14 @@ public class Pickup implements Blueprint<GameObject> {
                 };
                 pickup.respawnDuration = Duration.ofSeconds(15);
             })
-            .add(new GlowComponent(20, color.opacity(0.3)))
+            .add(new SpotLightComponent(40, switch (type) {
+                case HEALTH -> Color.DARK_RED.opacity(0.3);
+                case AMMO -> Color.BLUE.opacity(0.3);
+            }))
+            .add(new GlowComponent(20, switch (type) {
+                case HEALTH -> Color.RED.opacity(0.3);
+                case AMMO -> Color.BLUE.opacity(0.3);
+            }))
             .add(new RenderComponent(switch (type) {
                 case HEALTH -> HEALTH;
                 case AMMO -> AMMO;
