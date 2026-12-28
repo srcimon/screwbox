@@ -39,7 +39,8 @@ public class HudSystem implements EntitySystem {
     private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
     private static final Asset<Sprite> HEALTHBAR = asset(() -> TILESET.get().findByName("healthbar"));
     private static final Asset<Sprite> RELOADBAR = asset(() -> TILESET.get().findByName("reloadbar"));
-//TODO colorize whole tilset
+
+    //TODO colorize whole tilset
     @Override
     public void update(Engine engine) {
         for (final var human : engine.environment().fetchAll(HUMANS)) {
@@ -52,6 +53,9 @@ public class HudSystem implements EntitySystem {
                 Percent health = human.get(HealthComponent.class).health;
                 canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
 
+                TextDrawOptions options = TextDrawOptions.font(FontBundle.BOLDZILLA).scale(3).alignRight();
+                var height = options.sizeOf("a").height();
+                canvas.drawText(barOffset.addY(TILE_SIZE + height / 2 + SPACING / 2), weapon.amuniation + "", options);
                 canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
 //                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
 //                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));
