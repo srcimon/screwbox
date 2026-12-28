@@ -275,15 +275,16 @@ public class LightPhysics {
         Vector nearest = null;
         final var raybounds = Bounds.around(raycast);
         for (final var occluder : rayOccluders) {
-            if (occluder.bounds.intersects(raybounds)) {
-                for (final var other : occluder.lines(raycast.start())) {
-                    final var intersection = raycast.intersectionPoint(other);
-                    if (nonNull(intersection)) {
-                        final var distance = raycast.start().distanceSquared(intersection);
-                        if (distance < minDist) {
-                            minDist = distance;
-                            nearest = intersection;
-                        }
+            if (!occluder.bounds.intersects(raybounds)) {
+                continue;
+            }
+            for (final var other : occluder.lines(raycast.start())) {
+                final var intersection = raycast.intersectionPoint(other);
+                if (nonNull(intersection)) {
+                    final var distance = raycast.start().distanceSquared(intersection);
+                    if (distance < minDist) {
+                        minDist = distance;
+                        nearest = intersection;
                     }
                 }
             }
@@ -299,16 +300,17 @@ public class LightPhysics {
         Vector nearest = null;
         final var raybounds = Bounds.around(raycast);
         for (final var occluder : rayOccluders) {
-            if (occluder.bounds.intersects(raybounds)) {
-                for (final var other : occluder.bounceLines(raycast.start())) {
-                    final var intersection = raycast.intersectionPoint(other);
-                    if (nonNull(intersection)) {
-                        final var distance = raycast.start().distanceSquared(intersection);
-                        if (distance < minDist) {
-                            collidedLine = other;
-                            minDist = distance;
-                            nearest = intersection;
-                        }
+            if (!occluder.bounds.intersects(raybounds)) {
+                continue;
+            }
+            for (final var other : occluder.bounceLines(raycast.start())) {
+                final var intersection = raycast.intersectionPoint(other);
+                if (nonNull(intersection)) {
+                    final var distance = raycast.start().distanceSquared(intersection);
+                    if (distance < minDist) {
+                        collidedLine = other;
+                        minDist = distance;
+                        nearest = intersection;
                     }
                 }
             }
