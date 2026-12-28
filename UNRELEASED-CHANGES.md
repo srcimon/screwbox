@@ -1,7 +1,8 @@
 Öl### 🚀 Features & improvements
 
-- Stroke width of rectangles scales with zoom
+- Significantly improved performance of raycasting used for light rendering
 - `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
+- Stroke width of rectangles scales with zoom
 - Cast raycast relative to start position
 - Retrieve frame from animated sprite using progress value
 - Use custom keys or aliases to move around using four keys in `Keyboard`
@@ -12,6 +13,7 @@
 - Added `Color.darker()` and `.brighter()`
 - Support rendering offset in `RenderComponent`
 - Replace colors of complete `Tileset`
+- Create bounds around line
 
 ### 🪛 Bug Fixes
 

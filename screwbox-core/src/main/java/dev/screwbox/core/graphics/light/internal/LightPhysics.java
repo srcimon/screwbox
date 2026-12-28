@@ -170,7 +170,7 @@ public class LightPhysics {
 
                 final double lengthBudget = (remainingRadius - rayLength) * lengthLossConfig;
 
-                if (isNull(bounce) || depth >= configuration.maxLightBounces()|| lengthBudget <= 1 || rayLength <= 1) {
+                if (isNull(bounce) || depth >= configuration.maxLightBounces() || lengthBudget <= 1 || rayLength <= 1) {
                     break;
                 }
 
@@ -273,7 +273,11 @@ public class LightPhysics {
     private static Line findNearest(final Line raycast, final List<Occluder> rayOccluders) {
         double minDist = Double.MAX_VALUE;
         Vector nearest = null;
+        final var raybounds = Bounds.around(raycast);
         for (final var occluder : rayOccluders) {
+            if (!occluder.bounds.intersects(raybounds)) {
+                continue;
+            }
             for (final var other : occluder.lines(raycast.start())) {
                 final var intersection = raycast.intersectionPoint(other);
                 if (nonNull(intersection)) {
@@ -294,7 +298,11 @@ public class LightPhysics {
         double minDist = Double.MAX_VALUE;
         Line collidedLine = null;
         Vector nearest = null;
+        final var raybounds = Bounds.around(raycast);
         for (final var occluder : rayOccluders) {
+            if (!occluder.bounds.intersects(raybounds)) {
+                continue;
+            }
             for (final var other : occluder.bounceLines(raycast.start())) {
                 final var intersection = raycast.intersectionPoint(other);
                 if (nonNull(intersection)) {

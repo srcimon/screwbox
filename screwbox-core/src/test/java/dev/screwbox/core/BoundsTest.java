@@ -325,6 +325,12 @@ class BoundsTest {
     }
 
     @Test
+    void around_line_returnsBounds() {
+        var bounds = Bounds.around(Line.between($(10, -4), $(-20, 2)));
+        assertThat(bounds).isEqualTo(Bounds.atOrigin(-20, -4, 30, 6));
+    }
+
+    @Test
     void around_noPositions_throwsException() {
         List<Vector> noPositions = Collections.emptyList();
         assertThatThrownBy(() -> Bounds.around(noPositions))

@@ -132,8 +132,7 @@ class DefaultSmokeTest {
     }
 
     @Test
-    @DisabledOnOs({OS.MAC, OS.WINDOWS})
-// headless image is different from os compatible one
+    @DisabledOnOs({OS.MAC, OS.WINDOWS}) // headless image is different from os compatible one
     void render_multipleTimes_stepsSmokeSimulation() {
         smoke.push(Bounds.atOrigin(0, 0, 32, 32), Vector.$(200, 0));
         smoke.push(Bounds.atOrigin(64, 32, 32, 32), Vector.$(200, -400));

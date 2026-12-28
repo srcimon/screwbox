@@ -108,8 +108,8 @@ class LightRenderer {
             final Offset start = viewport.toCanvasPixelperfect(indirectLight.ray().start());
             final Offset end = viewport.toCanvasPixelperfect(indirectLight.ray().end());
 
-            final Color startColor = Color.BLACK.opacity(opacity.multiply(indirectLight.startStrength().value()));
-            final Color endColor = Color.BLACK.opacity(opacity.multiply(indirectLight.endStrength().value()));
+            final Color startColor = Color.BLACK.opacity(opacity.value() * indirectLight.startStrength().value());
+            final Color endColor = Color.BLACK.opacity(opacity.value() * indirectLight.endStrength().value());
             rays.add(new Lightmap.LightRay(start, end, startColor, endColor));
         }
         lightmap.addIndirectLightSource(new Lightmap.IndirectLightSource(screenBox, rays));
@@ -119,7 +119,7 @@ class LightRenderer {
         final var lightBox = new DirectionalLightBox(source, distance);
         if (lightBox.intersects(viewport.visibleArea())) {
             tasks.add(() -> {
-                if(!lightPhysics.isOccluded(source)) {
+                if (!lightPhysics.isOccluded(source)) {
                     final var start = viewport.toCanvas(source.center());
                     final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
                     final List<Vector> worldArea = lightPhysics.calculateArea(lightBox);
@@ -133,9 +133,9 @@ class LightRenderer {
     public void addSpotLight(final Vector position, final double radius, final Color color) {
         tasks.add(() -> {
             final Offset offset = viewport.toCanvasPixelperfect(position);
-            final int distance = viewport.toCanvas(radius);
             final Bounds lightBox = createLightbox(position, radius);
             if (isVisible(lightBox)) {
+                final int distance = viewport.toCanvas(radius);
                 lightmap.addSpotlight(new Lightmap.SpotLight(offset, distance, color));
             }
         });
@@ -148,22 +148,17 @@ class LightRenderer {
     public void addGlow(final Vector position, final double radius, final Color color, final LensFlare lensFlare) {
         final Bounds lightBox = createLightbox(position, radius);
         if (isVisible(lightBox)) {
-            final OvalDrawOptions options = OvalDrawOptions.fading(color);
-            Offset canvasPosition = viewport.toCanvas(position);
-            int canvasRadius = viewport.toCanvas(radius);
             postDrawingTasks.add(() -> {
                 if (!lightPhysics.isOccluded(position)) {
+                    final OvalDrawOptions options = OvalDrawOptions.fading(color);
+                    final Offset canvasPosition = viewport.toCanvas(position);
+                    final int canvasRadius = viewport.toCanvas(radius);
                     canvas().drawCircle(canvasPosition, canvasRadius, options);
-                }
-            });
-
-            if (configuration.isLensFlareEnabled() && nonNull(lensFlare) && viewport.visibleArea().contains(position)) {
-                postDrawingTasks.add(() -> {
-                    if (!lightPhysics.isOccluded(position)) {
+                    if (configuration.isLensFlareEnabled() && nonNull(lensFlare) && viewport.visibleArea().contains(position)) {
                         lensFlare.render(position, radius, color, viewport);
                     }
-                });
-            }
+                }
+            });
         }
     }
 

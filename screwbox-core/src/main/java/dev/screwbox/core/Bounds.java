@@ -109,6 +109,19 @@ public final class Bounds implements Serializable {
     }
 
     /**
+     * Creates a new instance wrapping all the specified line.
+     *
+     * @since 4.44.0
+     */
+    public static Bounds around(final Line line) {
+        double minX = Math.min(line.start().x(), line.end().x());
+        double maxX = Math.max(line.start().x(), line.end().x());
+        double minY = Math.min(line.start().y(), line.end().y());
+        double maxY = Math.max(line.start().y(), line.end().y());
+        return atOrigin(minX, minY, maxX - minX, maxY - minY);
+    }
+
+    /**
      * Checks if the given position is within this {@link Bounds}.
      */
     public boolean contains(final Vector position) {
