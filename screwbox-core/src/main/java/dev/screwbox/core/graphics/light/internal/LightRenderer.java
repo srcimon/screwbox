@@ -135,9 +135,9 @@ class LightRenderer {
     public void addSpotLight(final Vector position, final double radius, final Color color) {
         tasks.add(() -> {
             final Offset offset = viewport.toCanvasPixelperfect(position);
-            final int distance = viewport.toCanvas(radius);
             final Bounds lightBox = createLightbox(position, radius);
             if (isVisible(lightBox)) {
+                final int distance = viewport.toCanvas(radius);
                 lightmap.addSpotlight(new Lightmap.SpotLight(offset, distance, color));
             }
         });
@@ -151,8 +151,8 @@ class LightRenderer {
         final Bounds lightBox = createLightbox(position, radius);
         if (isVisible(lightBox)) {
             final OvalDrawOptions options = OvalDrawOptions.fading(color);
-            Offset canvasPosition = viewport.toCanvas(position);
-            int canvasRadius = viewport.toCanvas(radius);
+            final Offset canvasPosition = viewport.toCanvas(position);
+            final int canvasRadius = viewport.toCanvas(radius);
             postDrawingTasks.add(() -> {
                 if (!lightPhysics.isOccluded(position)) {
                     canvas().drawCircle(canvasPosition, canvasRadius, options);
