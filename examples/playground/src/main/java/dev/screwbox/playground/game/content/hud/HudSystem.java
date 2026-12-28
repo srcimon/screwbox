@@ -30,19 +30,15 @@ import static dev.screwbox.core.environment.Order.PRESENTATION_UI;
 public class HudSystem implements EntitySystem {
 
     private static final int HUD_SCALE = 3;
-    private static final int SPACING = 6;
+    private static final int SPACING = 8;
     private static final int TILE_SIZE = 16 * HUD_SCALE;
 
     private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, WeaponComponent.class);
     private static final Cache<String, Sprite> COLORIZED_HUD_ELEMENTS = new Cache<>();
 
     private static final Asset<Tileset> TILESET = asset(() -> Tileset.fromJson("tilesets/hud.json"));
-    private static final Asset<Sprite> HEALTH = asset(() -> TILESET.get().findByName("health"));
     private static final Asset<Sprite> HEALTHBAR = asset(() -> TILESET.get().findByName("healthbar"));
-    private static final Asset<Sprite> RELOAD = asset(() -> TILESET.get().findByName("reload"));
     private static final Asset<Sprite> RELOADBAR = asset(() -> TILESET.get().findByName("reloadbar"));
-    private static final Asset<Sprite> EMPTY = asset(() -> TILESET.get().findByName("empty"));
-    private static final Asset<Sprite> FILLER = asset(() -> TILESET.get().findByName("filler"));
 //TODO colorize whole tilset
     @Override
     public void update(Engine engine) {
@@ -52,12 +48,10 @@ public class HudSystem implements EntitySystem {
             var reload = weapon.isLoaded ? Percent.max() : weapon.reloadScheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
-                Offset barOffset = Offset.at(canvas.width() - TILE_SIZE - SPACING, 0);
-                canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
+                Offset barOffset = Offset.at(canvas.width() - TILE_SIZE - SPACING, SPACING);
                 Percent health = human.get(HealthComponent.class).health;
                 canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
 
-                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
                 canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
 //                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
 //                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));

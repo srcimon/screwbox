@@ -10,22 +10,6 @@
  "tileheight":16,
  "tiles":[
         {
-         "id":0,
-         "type":"health"
-        }, 
-        {
-         "id":1,
-         "type":"reload"
-        }, 
-        {
-         "id":2,
-         "type":"empty"
-        }, 
-        {
-         "id":3,
-         "type":"filler"
-        }, 
-        {
          "animation":[
                 {
                  "duration":100,
