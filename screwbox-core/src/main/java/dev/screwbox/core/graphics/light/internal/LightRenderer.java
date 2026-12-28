@@ -2,9 +2,11 @@ package dev.screwbox.core.graphics.light.internal;
 
 import dev.screwbox.core.Angle;
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.Duration;
 import dev.screwbox.core.Line;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.Polygon;
+import dev.screwbox.core.Time;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Canvas;
@@ -119,7 +121,7 @@ class LightRenderer {
         final var lightBox = new DirectionalLightBox(source, distance);
         if (lightBox.intersects(viewport.visibleArea())) {
             tasks.add(() -> {
-                if(!lightPhysics.isOccluded(source)) {
+                if (!lightPhysics.isOccluded(source)) {
                     final var start = viewport.toCanvas(source.center());
                     final var end = viewport.toCanvas(Angle.of(source).addDegrees(270).rotateAroundCenter(source.center(), source.center().addY(distance)));
                     final List<Vector> worldArea = lightPhysics.calculateArea(lightBox);
@@ -154,16 +156,11 @@ class LightRenderer {
             postDrawingTasks.add(() -> {
                 if (!lightPhysics.isOccluded(position)) {
                     canvas().drawCircle(canvasPosition, canvasRadius, options);
-                }
-            });
-
-            if (configuration.isLensFlareEnabled() && nonNull(lensFlare) && viewport.visibleArea().contains(position)) {
-                postDrawingTasks.add(() -> {
-                    if (!lightPhysics.isOccluded(position)) {
+                    if (configuration.isLensFlareEnabled() && nonNull(lensFlare) && viewport.visibleArea().contains(position)) {
                         lensFlare.render(position, radius, color, viewport);
                     }
-                });
-            }
+                }
+            });
         }
     }
 
@@ -188,9 +185,11 @@ class LightRenderer {
 
     public Asset<Sprite> renderLight() {
         final var asset = Asset.asset(() -> {
+            Time t = Time.now();
             for (final var task : tasks) {
                 task.run();
             }
+            System.out.println(Duration.since(t).nanos());
             final BufferedImage image = lightmap.createImage();
             postFilter.accept(image);
             return Sprite.fromImage(image);
