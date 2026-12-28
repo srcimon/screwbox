@@ -12,6 +12,7 @@
 - Added `Color.darker()` and `.brighter()`
 - Support rendering offset in `RenderComponent`
 - Replace colors of complete `Tileset`
+- Significantly improved performance of raycasting used for light rendering
 
 ### 🪛 Bug Fixes
 
