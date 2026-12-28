@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.content.health;
+package dev.screwbox.playground.game.content.hud;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
@@ -16,6 +16,7 @@ import dev.screwbox.core.utils.Cache;
 import dev.screwbox.playground.game.content.PlayerComponent;
 import dev.screwbox.playground.game.content.TeamInfoComponent;
 import dev.screwbox.playground.game.content.combat.WeaponComponent;
+import dev.screwbox.playground.game.content.health.HealthComponent;
 import dev.screwbox.playground.game.content.humans.HumanComponent;
 import dev.screwbox.tiled.Tileset;
 
