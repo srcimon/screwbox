@@ -10,6 +10,7 @@ import dev.screwbox.core.environment.light.SpotLightComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.playground.game.content.pickups.PickupAvailability;
 import dev.screwbox.playground.game.content.pickups.PickupComponent;
 import dev.screwbox.playground.game.content.pickups.PickupType;
 import dev.screwbox.tiled.GameObject;
@@ -37,6 +38,10 @@ public class Pickup implements Blueprint<GameObject> {
             .bounds(Bounds.atPosition(object.position(), 16, 16))
             .add(new SpotLightComponent(40, color.opacity(0.3)))
             .add(new PickupComponent(), pickup -> {
+                pickup.availability = switch (type) {
+                    case AMMO -> PickupAvailability.ALWAYS;
+                    case HEALTH -> PickupAvailability.HEALTH_IS_MISSING;
+                };
                 pickup.type = type;
                 pickup.respawnDuration = Duration.ofSeconds(15);
             })
