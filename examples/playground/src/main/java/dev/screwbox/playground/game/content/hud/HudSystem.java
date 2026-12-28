@@ -3,6 +3,7 @@ package dev.screwbox.playground.game.content.hud;
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.assets.Asset;
+import dev.screwbox.core.assets.FontBundle;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.ExecutionOrder;
@@ -11,7 +12,7 @@ import dev.screwbox.core.graphics.Offset;
 import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.core.graphics.Viewport;
 import dev.screwbox.core.graphics.options.SpriteDrawOptions;
-import dev.screwbox.core.graphics.options.TextureLineDrawOptions;
+import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.utils.Cache;
 import dev.screwbox.playground.game.content.PlayerComponent;
 import dev.screwbox.playground.game.content.TeamInfoComponent;
@@ -28,7 +29,8 @@ import static dev.screwbox.core.environment.Order.PRESENTATION_UI;
 @ExecutionOrder(PRESENTATION_UI)
 public class HudSystem implements EntitySystem {
 
-    private static final int HUD_SCALE = 2;
+    private static final int HUD_SCALE = 3;
+    private static final int SPACING = 6;
     private static final int TILE_SIZE = 16 * HUD_SCALE;
 
     private static final Archetype HUMANS = Archetype.of(HumanComponent.class, HealthComponent.class, WeaponComponent.class);
@@ -41,7 +43,7 @@ public class HudSystem implements EntitySystem {
     private static final Asset<Sprite> RELOADBAR = asset(() -> TILESET.get().findByName("reloadbar"));
     private static final Asset<Sprite> EMPTY = asset(() -> TILESET.get().findByName("empty"));
     private static final Asset<Sprite> FILLER = asset(() -> TILESET.get().findByName("filler"));
-
+//TODO colorize whole tilset
     @Override
     public void update(Engine engine) {
         for (final var human : engine.environment().fetchAll(HUMANS)) {
@@ -50,14 +52,15 @@ public class HudSystem implements EntitySystem {
             var reload = weapon.isLoaded ? Percent.max() : weapon.reloadScheduler.progress(engine.loop().time());
             final var teamColor = engine.environment().fetchById(human.get(PlayerComponent.class).teamId).get(TeamInfoComponent.class).color;
             engine.graphics().viewport(viewportId).map(Viewport::canvas).ifPresent(canvas -> {
-                Offset barOffset = Offset.at(0, canvas.height() - TILE_SIZE);
+                Offset barOffset = Offset.at(canvas.width() - TILE_SIZE - SPACING, 0);
                 canvas.drawSprite(colorize(HEALTH, teamColor, "health"), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
                 Percent health = human.get(HealthComponent.class).health;
                 canvas.drawSprite(new Sprite(HEALTHBAR.get().frame(health)), barOffset, SpriteDrawOptions.scaled(HUD_SCALE));
-                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addX(canvas.width() - TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
-                canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addX(canvas.width() - TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
-                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
-                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));
+
+                canvas.drawSprite(colorize(RELOAD, teamColor, "reload"), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(new Sprite(RELOADBAR.get().frame(reload)), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+//                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+//                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));
             });
         }
     }
