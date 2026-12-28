@@ -13,7 +13,7 @@ import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.playground.game.content.pickups.PickupAvailability;
 import dev.screwbox.playground.game.content.pickups.PickupComponent;
 import dev.screwbox.playground.game.content.pickups.PickupEffect;
-import dev.screwbox.playground.game.content.pickups.PickupType;
+import dev.screwbox.playground.game.content.pickups.PickupValue;
 import dev.screwbox.tiled.GameObject;
 import dev.screwbox.tiled.Tileset;
 
@@ -22,13 +22,14 @@ public class Pickup implements Blueprint<GameObject> {
     private static final Asset<Sprite> HEALTH = Tileset.spriteAssetFromJson("tilesets/pickups.json", "health");
     private static final Asset<Sprite> AMMO = Tileset.spriteAssetFromJson("tilesets/pickups.json", "ammo");
 
+    private enum PickupType {
+        HEALTH,
+        AMMO
+    }
+
     @Override
     public Entity assembleFrom(GameObject object) {
         final var type = object.properties().getEnum("type", PickupType.class);
-        final var sprite = switch (type) {
-            case HEALTH -> HEALTH;
-            case AMMO -> AMMO;
-        };
 
         final var color = switch (type) {
             case HEALTH -> Color.RED;
@@ -47,10 +48,17 @@ public class Pickup implements Blueprint<GameObject> {
                     case AMMO -> PickupEffect.INCREASE_AMMO;
                     case HEALTH -> PickupEffect.INCREASE_HEALTH;
                 };
-                pickup.type = type;
+                pickup.value = switch (type) {
+                    case AMMO -> PickupValue.NEARLY_OUT_OF_AMMO;
+                    case HEALTH -> PickupValue.HEAVILY_HURT;
+                };
                 pickup.respawnDuration = Duration.ofSeconds(15);
             })
             .add(new GlowComponent(20, color.opacity(0.3)))
-            .add(new RenderComponent(sprite, object.layer().order()));
+            .add(new RenderComponent(switch (type) {
+                case HEALTH -> HEALTH;
+                case AMMO -> AMMO;
+            }, object.layer().order()));
     }
+
 }

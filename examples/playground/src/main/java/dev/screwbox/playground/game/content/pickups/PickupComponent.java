@@ -7,7 +7,7 @@ public class PickupComponent implements Component {
 
     public PickupAvailability availability;
     public PickupEffect effect;
+    public PickupValue value;
 
-    public PickupType type;
     public Duration respawnDuration;
 }

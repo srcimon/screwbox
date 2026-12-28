@@ -9,7 +9,6 @@ import dev.screwbox.core.environment.importing.IdPool;
 import dev.screwbox.core.environment.light.OccluderComponent;
 import dev.screwbox.core.environment.navigation.AvoidanceComponent;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
-import dev.screwbox.playground.game.content.pickups.PickupComponent;
 import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.content.PlayerComponent;
 import dev.screwbox.playground.game.content.bots.BotComponent;
@@ -19,6 +18,7 @@ import dev.screwbox.playground.game.content.gamemodes.ctf.CaptureZoneComponent;
 import dev.screwbox.playground.game.content.gamemodes.ctf.FlagCarrierComponent;
 import dev.screwbox.playground.game.content.gamemodes.ctf.FlagComponent;
 import dev.screwbox.playground.game.content.health.HealthComponent;
+import dev.screwbox.playground.game.content.pickups.PickupComponent;
 
 import java.util.List;
 
@@ -51,7 +51,7 @@ public class Bot implements AdvancedBlueprint<GameConfig.PlayerConfig> {
             .closeRangePriority(70)
             .longRangePriority(0)
             .stickyness(5)
-            .where((bot, target) -> target.get(PickupComponent.class).type.isValueableFor(bot));
+            .where((bot, target) -> target.get(PickupComponent.class).value.hasValue(bot));
 
     }
 
