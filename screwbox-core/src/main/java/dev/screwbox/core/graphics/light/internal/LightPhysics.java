@@ -297,15 +297,18 @@ public class LightPhysics {
         double minDist = Double.MAX_VALUE;
         Line collidedLine = null;
         Vector nearest = null;
+        final var raybounds = Bounds.around(raycast);
         for (final var occluder : rayOccluders) {
-            for (final var other : occluder.bounceLines(raycast.start())) {
-                final var intersection = raycast.intersectionPoint(other);
-                if (nonNull(intersection)) {
-                    final var distance = raycast.start().distanceSquared(intersection);
-                    if (distance < minDist) {
-                        collidedLine = other;
-                        minDist = distance;
-                        nearest = intersection;
+            if (occluder.bounds.intersects(raybounds)) {
+                for (final var other : occluder.bounceLines(raycast.start())) {
+                    final var intersection = raycast.intersectionPoint(other);
+                    if (nonNull(intersection)) {
+                        final var distance = raycast.start().distanceSquared(intersection);
+                        if (distance < minDist) {
+                            collidedLine = other;
+                            minDist = distance;
+                            nearest = intersection;
+                        }
                     }
                 }
             }
