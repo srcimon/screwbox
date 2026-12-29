@@ -10,20 +10,45 @@
  "tileheight":16,
  "tiles":[
         {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":0
+                }, 
+                {
+                 "duration":100,
+                 "tileid":1
+                }, 
+                {
+                 "duration":100,
+                 "tileid":2
+                }, 
+                {
+                 "duration":100,
+                 "tileid":3
+                }, 
+                {
+                 "duration":100,
+                 "tileid":4
+                }, 
+                {
+                 "duration":100,
+                 "tileid":5
+                }, 
+                {
+                 "duration":100,
+                 "tileid":6
+                }, 
+                {
+                 "duration":100,
+                 "tileid":7
+                }, 
+                {
+                 "duration":100,
+                 "tileid":8
+                }],
          "id":0,
          "type":"health"
-        }, 
-        {
-         "id":1,
-         "type":"reload"
-        }, 
-        {
-         "id":2,
-         "type":"empty"
-        }, 
-        {
-         "id":3,
-         "type":"filler"
         }, 
         {
          "animation":[
@@ -64,7 +89,11 @@
                  "tileid":20
                 }],
          "id":12,
-         "type":"healthbar"
+         "type":"handgun-reload"
+        }, 
+        {
+         "id":21,
+         "type":"handgun-not-found"
         }, 
         {
          "animation":[
@@ -105,7 +134,11 @@
                  "tileid":32
                 }],
          "id":24,
-         "type":"reloadbar"
+         "type":"handgun-ammo"
+        }, 
+        {
+         "id":33,
+         "type":"handgun-empty"
         }],
  "tilewidth":16,
  "type":"tileset",

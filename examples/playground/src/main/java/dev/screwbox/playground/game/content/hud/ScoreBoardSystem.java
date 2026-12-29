@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.content.gamemodes;
+package dev.screwbox.playground.game.content.hud;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.assets.FontBundle;
@@ -14,6 +14,7 @@ import dev.screwbox.playground.game.content.TeamInfoComponent;
 
 import java.util.List;
 
+@Deprecated
 @ExecutionOrder(Order.PRESENTATION_UI)
 public class ScoreBoardSystem implements EntitySystem {
 

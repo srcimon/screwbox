@@ -14,7 +14,7 @@ public enum PickupEffect {
     }),
     INCREASE_AMMO(player -> {
         final var weapon = player.get(WeaponComponent.class);
-        weapon.amuniation += 20;//TODO fixup inventory
+        weapon.ammo = Math.min(weapon.maxAmmo, weapon.ammo + 20);//TODO fixup inventory
     });
 
     private final Consumer<Entity> action;
