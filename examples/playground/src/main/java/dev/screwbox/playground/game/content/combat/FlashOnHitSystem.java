@@ -16,7 +16,7 @@ public class FlashOnHitSystem implements EntitySystem {
     @Override
     public void update(Engine engine) {
         for (final var player : engine.environment().fetchAll(PLAYERS)) {
-            RenderComponent renderComponent = player.get(RenderComponent.class);
+            final var renderComponent = player.get(RenderComponent.class);
             if (player.get(HealthComponent.class).lastHit.isAfter(Duration.ofMillis(-250).addTo(engine.loop().time()))) {
                 if (renderComponent.options.shaderSetup() == null) {
                     renderComponent.options = renderComponent.options.shaderSetup(Shaders.HURT.get().offset(engine.loop().time()));
