@@ -92,6 +92,10 @@
          "type":"handgun-reload"
         }, 
         {
+         "id":21,
+         "type":"handgun-not-found"
+        }, 
+        {
          "animation":[
                 {
                  "duration":100,
@@ -133,12 +137,8 @@
          "type":"handgun-ammo"
         }, 
         {
-         "id":36,
+         "id":33,
          "type":"handgun-empty"
-        }, 
-        {
-         "id":37,
-         "type":"handgun-not-found"
         }],
  "tilewidth":16,
  "type":"tileset",
