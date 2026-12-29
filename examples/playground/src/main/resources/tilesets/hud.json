@@ -13,6 +13,47 @@
          "animation":[
                 {
                  "duration":100,
+                 "tileid":0
+                }, 
+                {
+                 "duration":100,
+                 "tileid":1
+                }, 
+                {
+                 "duration":100,
+                 "tileid":2
+                }, 
+                {
+                 "duration":100,
+                 "tileid":3
+                }, 
+                {
+                 "duration":100,
+                 "tileid":4
+                }, 
+                {
+                 "duration":100,
+                 "tileid":5
+                }, 
+                {
+                 "duration":100,
+                 "tileid":6
+                }, 
+                {
+                 "duration":100,
+                 "tileid":7
+                }, 
+                {
+                 "duration":100,
+                 "tileid":8
+                }],
+         "id":0,
+         "type":"health"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
                  "tileid":12
                 }, 
                 {
@@ -48,7 +89,7 @@
                  "tileid":20
                 }],
          "id":12,
-         "type":"health"
+         "type":"handgun-reload"
         }, 
         {
          "animation":[
@@ -89,48 +130,15 @@
                  "tileid":32
                 }],
          "id":24,
-         "type":"handgun-reload"
+         "type":"handgun-ammo"
         }, 
         {
-         "animation":[
-                {
-                 "duration":100,
-                 "tileid":36
-                }, 
-                {
-                 "duration":100,
-                 "tileid":37
-                }, 
-                {
-                 "duration":100,
-                 "tileid":38
-                }, 
-                {
-                 "duration":100,
-                 "tileid":39
-                }, 
-                {
-                 "duration":100,
-                 "tileid":40
-                }, 
-                {
-                 "duration":100,
-                 "tileid":41
-                }, 
-                {
-                 "duration":100,
-                 "tileid":42
-                }, 
-                {
-                 "duration":100,
-                 "tileid":43
-                }, 
-                {
-                 "duration":100,
-                 "tileid":44
-                }],
          "id":36,
-         "type":"handgun-ammo"
+         "type":"handgun-empty"
+        }, 
+        {
+         "id":37,
+         "type":"handgun-not-found"
         }],
  "tilewidth":16,
  "type":"tileset",

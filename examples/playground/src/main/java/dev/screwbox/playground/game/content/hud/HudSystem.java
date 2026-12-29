@@ -40,6 +40,8 @@ public class HudSystem implements EntitySystem {
     private static final Asset<Sprite> HEALTH = asset(() -> TILESET.get().findByName("health"));
     private static final Asset<Sprite> HANDGUN_RELOAD = asset(() -> TILESET.get().findByName("handgun-reload"));
     private static final Asset<Sprite> HANDGUN_AMMO = asset(() -> TILESET.get().findByName("handgun-ammo"));
+    private static final Asset<Sprite> HANDGUN_EMPTY = asset(() -> TILESET.get().findByName("handgun-empty"));
+    private static final Asset<Sprite> HANDGUN_NOT_FOUND = asset(() -> TILESET.get().findByName("handgun-not-found"));
 
     //TODO colorize whole tilset
     @Override
@@ -59,9 +61,9 @@ public class HudSystem implements EntitySystem {
 //                canvas.drawText(barOffset.addY(SPACING+ SPACING), (int)(health.value()*100) + "", options);
 //TODO make weapon empty when no ammo / no ammo symbol
 
-                canvas.drawText(barOffset.addY(TILE_SIZE + height / 2 + SPACING / 2), weapon.ammo + "", options);
                 canvas.drawSprite(new Sprite(HANDGUN_RELOAD.get().frame(reload)), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));//TODO reuse options
-                canvas.drawSprite(new Sprite(HANDGUN_AMMO.get().frame(ammo)), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(ammo.isZero() ? HANDGUN_EMPTY.get() : new Sprite(HANDGUN_AMMO.get().frame(ammo)), barOffset.addY(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
+                canvas.drawSprite(HANDGUN_NOT_FOUND, barOffset.addY(TILE_SIZE*2), SpriteDrawOptions.scaled(HUD_SCALE));
 //                canvas.drawSprite(colorize(EMPTY, teamColor, "empty"), barOffset.addX(TILE_SIZE), SpriteDrawOptions.scaled(HUD_SCALE));
 //                canvas.drawLine(barOffset.add(TILE_SIZE * 2, TILE_SIZE / 2), barOffset.add(canvas.width() - TILE_SIZE, TILE_SIZE / 2), colorize(FILLER, teamColor, "filler"), TextureLineDrawOptions.scaled(HUD_SCALE));
             });
