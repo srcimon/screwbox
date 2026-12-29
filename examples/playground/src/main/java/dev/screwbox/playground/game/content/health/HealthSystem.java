@@ -21,22 +21,16 @@ public class HealthSystem implements EntitySystem {
         final Environment environment = engine.environment();
 
         for (final var beeing : environment.fetchAll(LIVING)) {
-            final var health = beeing.get(HealthComponent.class);
-            if (health.health.isZero()) {
+            if (beeing.get(HealthComponent.class).health.isZero()) {
                 final var player = beeing.get(PlayerComponent.class);
                 int teamIndex = environment.fetchById(player.teamId).get(TeamInfoComponent.class).index;
                 player.deathTime = engine.loop().time();
                 beeing.remove(FlagCarrierComponent.class);
                 addToHeaven(engine, beeing, player);
                 environment.remove(beeing);
-                Entity killerEntity = environment.fetchById(health.lastHitOrigin);
-                PlayerComponent killerPlayer = killerEntity.get(PlayerComponent.class);
-                var killerName = killerPlayer.name;
-                var killerTeamIndex = environment.fetchById(killerPlayer.teamId).get(TeamInfoComponent.class).index;
-                engine.ui().showNotification(NotificationDetails.text("%s killed %s".formatted(
-                    InGameNotificationDesign.colorCode(killerName, killerTeamIndex),
-                    InGameNotificationDesign.colorCode(player.name, teamIndex)
-                )));
+
+                engine.ui().showNotification(NotificationDetails.text("%s has been killed".formatted(
+                    InGameNotificationDesign.colorCode(player.name, teamIndex))));
             }
         }
     }

@@ -8,5 +8,4 @@ public class HealthComponent implements Component {
 
     public Percent health = Percent.max();
     public Time lastHit = Time.unset();
-    public int lastHitOrigin;
 }

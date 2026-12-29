@@ -38,7 +38,6 @@ public class FireWeaponSystem implements EntitySystem {
             engine.audio().playSound(weapon.sound, SoundOptions.playOnce().position(fireringEntity.position()).randomness(0.02));
             engine.environment().addEntity(new Entity(engine.environment().allocateId())
                 .add(new ShotComponent(), shot -> {
-                    shot.playerId = fireringEntity.forceId();
                     shot.teamId = fireringEntity.get(PlayerComponent.class).teamId;
                     shot.dissolveSound = weapon.dissolveSound;
                     shot.impact = ListUtil.pickRandom(weapon.impactSprites);

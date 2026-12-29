@@ -36,7 +36,6 @@ public class ShotSystem implements EntitySystem {
                     var healthComponent = target.get(HealthComponent.class);
                     healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
                     healthComponent.lastHit = engine.loop().time();
-                    healthComponent.lastHitOrigin = shotComponent.playerId;
                     endShot(engine, shot, shotComponent);
                 }
             }

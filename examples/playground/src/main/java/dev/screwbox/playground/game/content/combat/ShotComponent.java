@@ -12,5 +12,4 @@ public class ShotComponent implements Component {
     public Percent damage = Percent.of(0.1);
     public Asset<Sound> dissolveSound;
     public Sprite impact;
-    public int playerId;
 }
