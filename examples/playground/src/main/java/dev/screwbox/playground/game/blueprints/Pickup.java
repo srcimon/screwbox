@@ -35,7 +35,7 @@ public class Pickup implements Blueprint<GameObject> {
             .bounds(Bounds.atPosition(object.position(), 16, 16))
             .add(new PickupComponent(), pickup -> {
                 pickup.availability = switch (type) {
-                    case AMMO -> PickupAvailability.ALWAYS;
+                    case AMMO -> PickupAvailability.NOT_FULL_ON_AMMO;
                     case HEALTH -> PickupAvailability.HEALTH_IS_MISSING;
                 };
                 pickup.effect = switch (type) {

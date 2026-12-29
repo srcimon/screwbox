@@ -53,7 +53,7 @@ public class FireWeaponSystem implements EntitySystem {
             fireringEntity.remove(AttackIntentComponent.class);
             weapon.isLoaded = false;
             weapon.isReady = false;
-            weapon.amuniation--;
+            weapon.ammo--;
             weapon.reloadScheduler.restart(engine.loop().time());
         }
     }

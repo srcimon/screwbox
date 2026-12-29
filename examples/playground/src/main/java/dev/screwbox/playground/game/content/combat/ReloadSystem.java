@@ -15,7 +15,7 @@ public class ReloadSystem implements EntitySystem {
             if (!weapon.isLoaded) {
                 weapon.isLoaded = weapon.reloadScheduler.isTick(engine.loop().time());
             }
-            weapon.isReady = weapon.isLoaded && weapon.amuniation > 0;
+            weapon.isReady = weapon.isLoaded && weapon.ammo > 0;
         }
     }
 }

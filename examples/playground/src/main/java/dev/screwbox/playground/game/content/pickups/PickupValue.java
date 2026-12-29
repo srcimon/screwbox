@@ -9,7 +9,7 @@ import java.util.function.Predicate;
 public enum PickupValue {
 
     HEAVILY_HURT(player -> player.get(HealthComponent.class).health.value() < 0.5),
-    NEARLY_OUT_OF_AMMO(player -> player.get(WeaponComponent.class).amuniation < 10);
+    NEARLY_OUT_OF_AMMO(player -> player.get(WeaponComponent.class).ammo < 10);
 
     private final Predicate<Entity> condition;
 

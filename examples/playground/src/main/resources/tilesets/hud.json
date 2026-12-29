@@ -48,7 +48,7 @@
                  "tileid":20
                 }],
          "id":12,
-         "type":"healthbar"
+         "type":"health"
         }, 
         {
          "animation":[
@@ -89,7 +89,48 @@
                  "tileid":32
                 }],
          "id":24,
-         "type":"reloadbar"
+         "type":"handgun-reload"
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":36
+                }, 
+                {
+                 "duration":100,
+                 "tileid":37
+                }, 
+                {
+                 "duration":100,
+                 "tileid":38
+                }, 
+                {
+                 "duration":100,
+                 "tileid":39
+                }, 
+                {
+                 "duration":100,
+                 "tileid":40
+                }, 
+                {
+                 "duration":100,
+                 "tileid":41
+                }, 
+                {
+                 "duration":100,
+                 "tileid":42
+                }, 
+                {
+                 "duration":100,
+                 "tileid":43
+                }, 
+                {
+                 "duration":100,
+                 "tileid":44
+                }],
+         "id":36,
+         "type":"handgun-ammo"
         }],
  "tilewidth":16,
  "type":"tileset",
