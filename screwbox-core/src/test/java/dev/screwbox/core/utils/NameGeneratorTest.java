@@ -1,7 +1,5 @@
 package dev.screwbox.core.utils;
 
-import dev.screwbox.core.Duration;
-import dev.screwbox.core.Time;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -14,9 +12,7 @@ class NameGeneratorTest {
 
     @Test
     void nextName_specifiedRange_createsUniqueNamesWithinRange() {
-
         var nameGenerator = NameGenerator.creativityHigh().learnSpaceNames().learnBritishModernNames();
-        Time t = Time.now();//TODO Remove
         Set<String> names = new HashSet<>();
         for (int i = 0; i < 10; i++) {
             String name = nameGenerator.nextName(2, 3);
@@ -25,7 +21,7 @@ class NameGeneratorTest {
         }
         assertThat(names).hasSize(10);
         assertThat(nameGenerator.dictionary()).doesNotContainAnyElementsOf(names);
-        System.out.println(Duration.since(t).nanos());
+
     }
 
     @Test

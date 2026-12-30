@@ -19,8 +19,6 @@ public class Layer {
 
     private final int order;
 
-    //TODO add tests for updating properties from different angles
-    //TODO new Feature
     public int id() {
         return layerEntity.id();
     }
