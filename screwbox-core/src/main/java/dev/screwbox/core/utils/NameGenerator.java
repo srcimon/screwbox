@@ -8,11 +8,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Generates plausible names based on a set of example names.
+ *
+ * @since 3.44.0
+ */
 public final class NameGenerator {
 
     private static final int MAX_RETRIES = 10;
     private final int n;
-    //TODO add to documentation
     //TODO other constructors
 
     private Set<String> dictionary = new HashSet<>();
@@ -39,14 +43,24 @@ public final class NameGenerator {
         this.n = n;
     }
 
+    /**
+     * Will use one character for context size of the n-grams. Results will be less plausible but more creative.
+     */
     public static NameGenerator creativityHigh() {
         return new NameGenerator(2);
     }
 
+    /**
+     * Will use two characters for context size of the n-grams. Results will range between
+     * {@link #creativityHigh() high} and {@link #creativityLow() low } creativity.
+     */
     public static NameGenerator creativityMedium() {
         return new NameGenerator(3);
     }
 
+    /**
+     * Will use three characters for context size of the n-grams. Results will be mostly plausible but not very creative.
+     */
     public static NameGenerator creativityLow() {
         return new NameGenerator(4);
     }
