@@ -5,24 +5,30 @@ import dev.screwbox.core.assets.AssetBundle;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public final class NameGenerator {
 
     //TODO other constructors
 
-    private NameGenerator() {
+    private Set<String> dictionary = new HashSet<>();
 
+    public NameGenerator(NameDictionary dictionary) {
+        this.dictionary.addAll(dictionary.get());
     }
 
-    public enum Names implements AssetBundle<List<String>> {
+    public enum NameDictionary implements AssetBundle<List<String>> {
 
-        BRITISH_MODERN("assets/names/british-modern.txt");
+        BRITISH_MODERN("assets/names/british-modern.txt"),
+        GERMAN_MODERN_FEMALE("assets/names/german-modern-female.txt"),
+        GERMAN_MODERN_MALE("assets/names/german-modern-male.txt");
 
         private final Asset<List<String>> asset;
 
-        Names(final String file) {
+        NameDictionary(final String file) {
             this.asset = Asset.asset(() -> Resources.loadTextLines(file));
         }
 
@@ -32,28 +38,20 @@ public final class NameGenerator {
         }
     }
 
-    public record NameOptions(int n, int minLength, int maxLength, int maxTries, List<String> dictionary) {
-
-        public static NameOptions dictionary(Names dictionary) {
-            return new NameOptions(dictionary.get());
-        }
-
-        private NameOptions(final List<String> dictionary) {
-            this(3, 4, 16, 10, dictionary);
-        }
+    public String nextName() {
+        return nextName(3, 4, 16);
     }
 
-
-    public static String generate(final NameOptions options) {
-        String name = generateName(options.dictionary(), options.n());
-        while (options.dictionary().contains(name) || name.length() < options.minLength() || name.length() > options.maxLength()) {
-            name = generateName(options.dictionary(), options.n());
+    public String nextName(int n, int minLength, int maxLength) {
+        String name = nextName(n);
+        while (dictionary.contains(name) || name.length() < minLength || name.length() > maxLength) {
+            name = nextName(n);
         }
         return name;
     }
 
-    private static String generateName(List<String> dictionary, final int n) {
-        var ngrams = splitNgrams(dictionary, n);//TODO use Caching
+    private String nextName(final int n) {
+        var ngrams = splitNgrams(n);//TODO use Caching
         var contextMap = buildContextMap(ngrams, n);
         String context = "^".repeat(n - 1);
         StringBuilder name = new StringBuilder();
@@ -70,7 +68,7 @@ public final class NameGenerator {
         return name.toString();
     }
 
-    private static Map<String, List<String>> buildContextMap(List<String> ngrams, final int n) {
+    private Map<String, List<String>> buildContextMap(List<String> ngrams, final int n) {
         final var map = new HashMap<String, List<String>>();
         for (final var ngram : ngrams) {
             String context = ngram.substring(0, n - 1);
@@ -81,16 +79,7 @@ public final class NameGenerator {
         return map;
     }
 
-    //TODO implement NameBundle.BRITISH_MODERN...
-    @Deprecated
-    public static void main(String[] args) {
-        for (int i = 0; i < 10; i++) {
-            System.out.println(NameGenerator.generate(NameOptions.dictionary(Names.BRITISH_MODERN)));
-
-        }
-    }
-
-    private static List<String> splitNgrams(final List<String> dictionary, final int n) {
+    private List<String> splitNgrams(final int n) {
         final List<String> ngrams = new ArrayList<>();
 
         for (final var name : dictionary) {
