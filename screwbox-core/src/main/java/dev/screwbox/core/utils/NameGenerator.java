@@ -1,7 +1,9 @@
 package dev.screwbox.core.utils;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class NameGenerator {
 
@@ -37,14 +39,42 @@ public class NameGenerator {
         return generateN(4);
     }
 
-    private String generateN(final int n) {
+    private String generateN(final int n) {"Herny", "Tom", "Valentina", "Julia", "Tabea", "Heinz", "Heinrich", "Ulich", "Elsa", "Ekrem", "Maximilian", "Max", "Debora", "Sebastian", "Elisa", "Ralf"
         var ngrams = splitNgrams(n);//TODO use Caching
-        return "";
+        System.out.println("-----");
+        var contextMap = buildContextMap(ngrams, n);
+        String context = "^".repeat(n-1);
+        StringBuilder name = new StringBuilder();
+        boolean first = true;
+        while(true) {
+            System.out.println("context: " + context);
+            String value = ListUtil.pickRandom(contextMap.get(context));
+            System.out.println("value: " + value);
+            if(value.equals("$")) {
+                break;
+            }
+            name.append(first ? value.toUpperCase() : value);
+            context =  context.substring (1, n-1) + value;
+            first=false;
+        }
+        return name.toString();
     }
 
+    private Map<String, List<String>> buildContextMap(List<String> ngrams, final int n) {
+        final var map = new HashMap<String, List<String>>();
+        for(final var ngram : ngrams) {
+            String context = ngram.substring(0, n - 1);
+            var entry = map.getOrDefault(context, new ArrayList<>());
+            entry.add(ngram.substring(n-1,n));
+            map.put(context, entry);
+        }
+        return map;
+    }
+
+    @Deprecated
     public static void main(String[] args) {
-        var gen = new NameGenerator(List.of("Aragon"));
-        gen.generateN3();
+        var gen = new NameGenerator(List.of());
+        System.out.println(gen.generateN3());
     }
 
     private List<String> splitNgrams(final int n) {
