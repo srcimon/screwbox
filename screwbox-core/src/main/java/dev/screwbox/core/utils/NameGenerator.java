@@ -15,7 +15,7 @@ import java.util.Set;
  */
 public final class NameGenerator {
 
-    private static final int MAX_RETRIES = 20;
+    private static final int MAX_RETRIES = 50;
     public static final char TERMINATOR = '$';
 
     private final int n;
