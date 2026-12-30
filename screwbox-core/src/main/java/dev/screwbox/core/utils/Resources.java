@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
@@ -79,20 +78,24 @@ public final class Resources {
         }
     }
 
-    private static InputStream inputStream(final String fileName) {
-        requireNonNull(fileName, "fileName must not be null");
-        return CLASS_LOADER.getResourceAsStream(fileName);
-    }
-
-    //TODO new feature
+    /**
+     * Loads the content of a resource text file into a list of strings.
+     *
+     * @since 3.44.0
+     */
     public static List<String> loadTextLines(final String fileName) {
-        try (var inputStream = Resources.inputStream(fileName)) {
+        try (final var inputStream = Resources.inputStream(fileName)) {
             Validate.isFalse(isNull(inputStream), "file not found: " + fileName);
             try (var reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
-                return reader.lines().collect(Collectors.toList());
+                return reader.lines().toList();
             }
         } catch (final IOException e) {
             throw new IllegalArgumentException("properties could not be read: " + fileName, e);
         }
+    }
+
+    private static InputStream inputStream(final String fileName) {
+        requireNonNull(fileName, "fileName must not be null");
+        return CLASS_LOADER.getResourceAsStream(fileName);
     }
 }
