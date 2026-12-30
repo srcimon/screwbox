@@ -57,4 +57,15 @@ class NameGeneratorTest {
             .isInstanceOf(IllegalStateException.class)
             .hasMessage("failed to create name. Please try add more words to dictionary or use reduced context length.");
     }
+
+    @Test
+    void nextName_evenWithHighCreativity_firstCharIsAlwaysUpperRestIsLower() {
+        var nameGenerator = NameGenerator.creativityHigh()
+            .lernGermanModernMaleNames()
+            .lernGermanModernFemaleNames();
+
+        var name = nameGenerator.nextName();
+        assertThat(name.charAt(0)).isUpperCase();
+        assertThat(name.substring(1)).isLowerCase();
+    }
 }
