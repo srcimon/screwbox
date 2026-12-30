@@ -11,7 +11,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * Preload {@link Asset}s in your game {@link Class}es.
  *
-  * @see <a href="http://screwbox.dev/docs/core-modules/assets">Documentation</a>
+ * @see <a href="http://screwbox.dev/docs/core-modules/assets">Documentation</a>
  */
 public interface Assets {
 
@@ -111,7 +111,7 @@ public interface Assets {
      */
     boolean isPreparing();
 
-    private static String getPackageName(Class<?> clazz) {
+    private static String getPackageName(final Class<?> clazz) {
         return requireNonNull(clazz, "class must not be null").getPackageName();
     }
 }

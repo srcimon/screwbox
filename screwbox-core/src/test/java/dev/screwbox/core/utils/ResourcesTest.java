@@ -15,21 +15,21 @@ class ResourcesTest {
     void classPathElements_returnsElementsFromClassPath() {
         List<String> elements = Resources.classPathElements();
         assertThat(elements).isNotEmpty()
-                .anyMatch(element -> element.contains(File.separator + "junit" + File.separator));
+            .anyMatch(element -> element.contains(File.separator + "junit" + File.separator));
     }
 
     @Test
     void loadBinary_fileNotFound_throwsException() {
         assertThatThrownBy(() -> Resources.loadBinary("unknown.jpg"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("file not found: unknown.jpg");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("file not found: unknown.jpg");
     }
 
     @Test
     void loadBinary_fileNameIsNull_throwsException() {
         assertThatThrownBy(() -> Resources.loadBinary(null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("fileName must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("fileName must not be null");
     }
 
     @Test
@@ -42,8 +42,8 @@ class ResourcesTest {
     @Test
     void resourceExists_fileNameNull_throwsException() {
         assertThatThrownBy(() -> Resources.resourceExists(null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("fileName must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("fileName must not be null");
     }
 
     @Test
@@ -63,14 +63,27 @@ class ResourcesTest {
     @Test
     void loadProperties_fileNotFound_throwsException() {
         assertThatThrownBy(() -> Resources.loadProperties("unknown"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("file not found: unknown");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("file not found: unknown");
     }
 
     @Test
     void loadProperties_propertiesFound_containsProperties() {
         var properties = Resources.loadProperties("test.properties");
 
-       assertThat(properties).isEqualTo(Map.of("a","1","b", "2"));
+        assertThat(properties).isEqualTo(Map.of("a", "1", "b", "2"));
+    }
+
+    @Test
+    void loadTextLines_fileFound_returnsLines() {
+        var lines = Resources.loadTextLines("assets/names/british-modern.txt");
+        assertThat(lines).hasSize(100).contains("Eli");
+    }
+
+    @Test
+    void loadTextLines_fileNotFound_throwsException() {
+        assertThatThrownBy(() -> Resources.loadTextLines("assets/names/unknwom.txt"))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("file not found: assets/names/unknwom.txt");
     }
 }

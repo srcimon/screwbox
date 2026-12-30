@@ -14,5 +14,6 @@ the [JavaDoc](https://javadoc.io/doc/dev.screwbox/screwbox-core/latest/io/github
 | `FractalNoise` | A fractal noise generator.                                                                   |
 | `Scheduler`    | A simple scheduler that can trigger an action every so and so often.                         |
 | `TimeoutCache` | A cache that uses dedicated timeouts for each value.                                         |
+| `NameGenerator` | Generates plausible names based on a set of example names.                                         |
 | `Validate`     | A helper for validating values.                                                              |
 | `SmoothValue`  | Calculate a smoothed value based on x samples of an actual value. E.g. smoothed fps count.   |
