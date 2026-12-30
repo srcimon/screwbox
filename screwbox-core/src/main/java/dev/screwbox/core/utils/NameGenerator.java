@@ -130,7 +130,7 @@ public final class NameGenerator {
         }
         String name = createName(maxLength);
         int retries = 0;
-        while (name == null || dictionary.contains(name) || createdNames.contains(name) || name.length() < minLength || name.length() > maxLength) {
+        while (name == null || name.length() < minLength || name.length() > maxLength || dictionary.contains(name) || createdNames.contains(name)) {
             name = createName(maxLength);
             retries++;
             if (retries > MAX_RETRIES) {
@@ -144,19 +144,17 @@ public final class NameGenerator {
     private String createName(final int maxLength) {
         String context = initialContext;
         final StringBuilder name = new StringBuilder();
-        boolean first = true;
         while (true) {
             final String value = ListUtil.pickRandom(contextMap.get(context));
             if (value.equals(TERMINATOR)) {
                 break;
             }
-            name.append(first ? value.toUpperCase() : value);
+            name.append(name.isEmpty() ? value.toUpperCase() : value);
             context = context.substring(1, n - 1) + value;
-            first = false;
 
             // stop here when already failed to create a name within requested length
-            if(name.length() > maxLength) {
-               return null;
+            if (name.length() > maxLength) {
+                return null;
             }
         }
         return name.toString();
