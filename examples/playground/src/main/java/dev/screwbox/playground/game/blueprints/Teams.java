@@ -18,6 +18,7 @@ import dev.screwbox.tiled.Tileset;
 import java.util.ArrayList;
 import java.util.List;
 
+import static dev.screwbox.playground.design.Shaders.HURT;
 import static java.util.Objects.isNull;
 
 public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
@@ -35,6 +36,8 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                 .replaceColor(Color.MAGENTA, team.color())
                 .replaceColor(Color.hex("#cc00cc"), team.color().darker())
                 .replaceColor(Color.hex("#ff40ff"), team.color().brighter()));
+
+            tileset.all().forEach(tile -> tile.compileShader(HURT));
 
             teams.add(new Entity(teamId)
                 .name("base (%s)".formatted(team.name()))

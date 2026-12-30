@@ -32,12 +32,11 @@ public class ShotSystem implements EntitySystem {
             ShotComponent shotComponent = shot.get(ShotComponent.class);
             var invulnerableTeam = shotComponent.teamId;
             for (final var target : engine.environment().fetchAll(TARGETS)) {
-                if (shot.intersects(target)) {
-                    if (target.get(PlayerComponent.class).teamId != invulnerableTeam) {
-                        var healthComponent = target.get(HealthComponent.class);
-                        healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
-                        endShot(engine, shot, shotComponent);
-                    }
+                if (shot.intersects(target) && target.get(PlayerComponent.class).teamId != invulnerableTeam) {
+                    var healthComponent = target.get(HealthComponent.class);
+                    healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
+                    healthComponent.lastHit = engine.loop().time();
+                    endShot(engine, shot, shotComponent);
                 }
             }
             for (final var collider : engine.environment().fetchAll(OBSTACLES)) {
@@ -47,7 +46,7 @@ public class ShotSystem implements EntitySystem {
                         Bounds.atPosition(shot.position(), 8, 8),
                         shot.get(PhysicsComponent.class).velocity.invert(),
                         2, Color.WHITE);
-                    if(engine.navigation().searchAtPosition(shot.position()).checkingFor(Archetype.ofSpacial(OrthographicWallComponent.class)).selectAny().isPresent()) {
+                    if (engine.navigation().searchAtPosition(shot.position()).checkingFor(Archetype.ofSpacial(OrthographicWallComponent.class)).selectAny().isPresent()) {
                         engine.environment().addEntity(new Entity()
                             .add(new RenderComponent(shotComponent.impact))
                             .bounds(Pixelperfect.bounds(shot.bounds()))
