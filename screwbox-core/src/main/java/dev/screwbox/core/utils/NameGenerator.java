@@ -12,6 +12,7 @@ import java.util.Set;
 
 public final class NameGenerator {
 
+    //TODO add to documentation
     //TODO other constructors
 
     private Set<String> dictionary = new HashSet<>();
@@ -23,6 +24,7 @@ public final class NameGenerator {
     public enum NameDictionary implements AssetBundle<List<String>> {
 
         BRITISH_MODERN("assets/names/british-modern.txt"),
+        SPACE_OBJECTS("assets/names/space-objects.txt"),
         GERMAN_MODERN_FEMALE("assets/names/german-modern-female.txt"),
         GERMAN_MODERN_MALE("assets/names/german-modern-male.txt");
 

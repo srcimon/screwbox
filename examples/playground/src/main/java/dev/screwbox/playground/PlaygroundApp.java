@@ -12,6 +12,7 @@ import dev.screwbox.playground.game.GameScene;
 import dev.screwbox.tiled.Map;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 public class PlaygroundApp {
 
@@ -24,9 +25,9 @@ public class PlaygroundApp {
             .prepareEngineAssetsAsync()
             .prepareClassPackage(PlaygroundApp.class);
 
-        var teamNames = new NameGenerator(NameGenerator.NameDictionary.GERMAN_MODERN_FEMALE);
-        var playerNames = new NameGenerator(NameGenerator.NameDictionary.GERMAN_MODERN_MALE);
-
+        var teamNames = new NameGenerator(NameGenerator.NameDictionary.SPACE_OBJECTS);
+        var playerNames = new NameGenerator(NameGenerator.NameDictionary.SPACE_OBJECTS);
+        IntStream.range(0, 10).forEach(i -> System.out.println(playerNames.nextName()));
         GameConfig gameConfig = new GameConfig(List.of(
             new GameConfig.TeamConfig(teamNames.nextName(), Color.BLUE, List.of(
                 new GameConfig.PlayerConfig(0, false, playerNames.nextName()),
