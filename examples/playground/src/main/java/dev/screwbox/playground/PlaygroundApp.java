@@ -26,20 +26,25 @@ public class PlaygroundApp {
             .prepareEngineAssetsAsync()
             .prepareClassPackage(PlaygroundApp.class);
 
-        final var names = NameGenerator.spacePreset(3);
-        IntStream.range(0, 10).forEach(i -> System.out.println(names.nextName()));
+        final var teamNames = NameGenerator.creativityLevel(2)
+            .learnSpaceNames();
+
+        final var playerNames = NameGenerator.creativityLevel(1)
+            .learnSpaceNames()
+            .learnBritishModernNames();
+
         GameConfig gameConfig = new GameConfig(List.of(
-            new GameConfig.TeamConfig("Team-" + names.nextName(4, 8), Color.BLUE, List.of(
-                new GameConfig.PlayerConfig(0, false, names.nextName()),
-                new GameConfig.PlayerConfig(null, false, names.nextName()),
-                new GameConfig.PlayerConfig(null, true, names.nextName()),
-                new GameConfig.PlayerConfig(null, true, names.nextName())
+            new GameConfig.TeamConfig("Team-" + teamNames.nextName(4, 8), Color.BLUE, List.of(
+                new GameConfig.PlayerConfig(0, false, playerNames.nextName()),
+                new GameConfig.PlayerConfig(null, false, playerNames.nextName()),
+                new GameConfig.PlayerConfig(null, true, playerNames.nextName()),
+                new GameConfig.PlayerConfig(null, true, playerNames.nextName())
             )),
-            new GameConfig.TeamConfig("Team-" + names.nextName(4, 8), Color.RED, List.of(
-                new GameConfig.PlayerConfig(null, false, names.nextName()),
-                new GameConfig.PlayerConfig(null, false, names.nextName()),
-                new GameConfig.PlayerConfig(null, true, names.nextName()),
-                new GameConfig.PlayerConfig(null, true, names.nextName())
+            new GameConfig.TeamConfig("Team-" + teamNames.nextName(4, 8), Color.RED, List.of(
+                new GameConfig.PlayerConfig(null, false, playerNames.nextName()),
+                new GameConfig.PlayerConfig(null, false, playerNames.nextName()),
+                new GameConfig.PlayerConfig(null, true, playerNames.nextName()),
+                new GameConfig.PlayerConfig(null, true, playerNames.nextName())
             ))),
             Duration.ofSeconds(2), Asset.asset(() -> Map.fromJson("maps/ctf_turbine.json")));
 

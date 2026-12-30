@@ -16,62 +16,61 @@ public final class NameGenerator {
     //TODO other constructors
 
     private Set<String> dictionary = new HashSet<>();
+    private Set<String> createdNames = new HashSet<>();
 
-    public static NameGenerator empty(final int contextLength) {
-        return new NameGenerator(contextLength);
+    public NameGenerator learnSpaceNames() {
+        return learn(Resources.loadTextLines("assets/names/space.txt"));
     }
 
-    public static NameGenerator spacePreset(final int contextLength) {
-        return empty(contextLength)
-            .learn(Resources.loadTextLines("assets/names/space.txt"));
+    public NameGenerator learnBritishModernNames() {
+        return learn(Resources.loadTextLines("assets/names/british-modern.txt"));
     }
 
-    public static NameGenerator britishModernPreset(final int contextLength) {
-        return empty(contextLength)
-            .learn(Resources.loadTextLines("assets/names/british-modern.txt"));
+    public NameGenerator lernGermanModernFemaleNames() {
+        return learn(Resources.loadTextLines("assets/names/german-modern-female.txt"));
     }
 
-    public static NameGenerator germanModernFemalePreset(final int contextLength) {
-        return empty(contextLength)
-            .learn(Resources.loadTextLines("assets/names/german-modern-female.txt"));
+    public NameGenerator lernGermanModernMaleNames() {
+        return learn(Resources.loadTextLines("assets/names/german-modern-male.txt"));
     }
 
-    public static NameGenerator germanModernMalePreset(final int contextLength) {
-        return empty(contextLength)
-            .learn(Resources.loadTextLines("assets/names/german-modern-female.txt"));
-    }
-
-    public NameGenerator(int contextLength) {
+    private NameGenerator(int n) {
         //TODO validate
-        this.n = contextLength+1;
+        this.n = n;
     }
 
-    public NameGenerator learn(String... words) {
+    public static NameGenerator creativityLevel(int creativityLevel) {
+        Validate.range(creativityLevel, 0, 2, "creativity level must be in range 0 to 2");
+        return new NameGenerator(4 - creativityLevel);
+    }
+
+    public NameGenerator learn(final String... words) {
         learn(Arrays.asList(words));
         return this;
     }
 
-    public NameGenerator learn(List<String> words) {
+    public NameGenerator learn(final List<String> words) {
         dictionary.addAll(words);
         return this;
     }
 
 
     public String nextName() {
-        return nextName(4, 20);
+        return nextName(4, 12);
     }
 
     public String nextName(final int minLength, final int maxLength) {
         //TODO validate
         String name = nextName(n);
         int retries = 0;
-        while (dictionary.contains(name) || name.length() < minLength || name.length() > maxLength) {
+        while (dictionary.contains(name) || createdNames.contains(name) || name.length() < minLength || name.length() > maxLength) {
             name = nextName(n);
             retries++;
             if (retries > MAX_RETRIES) {
                 throw new IllegalStateException("failed to create name. Please try add more words to dictionary or use reduced context length.");
             }
         }
+        createdNames.add(name);
         return name;
     }
 
