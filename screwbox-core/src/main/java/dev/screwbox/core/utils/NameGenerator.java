@@ -22,6 +22,7 @@ public final class NameGenerator {
     private final String initialContext;
     private final Set<String> dictionary = new HashSet<>();
     private final Set<String> createdNames = new HashSet<>();
+    private final Map<String, List<String>> contextMap = new HashMap<>();
 
     /**
      * Returns the dictionary that can be used to generate names. Generator will never generate a name that comes directly from the dictionary.
@@ -97,7 +98,16 @@ public final class NameGenerator {
      * Adds the specified words to the {@link #dictionary()}.
      */
     public NameGenerator learn(final List<String> words) {
-        dictionary.addAll(words);
+        for (final var word : words) {
+            dictionary.add(word);
+            final var fullname = initialContext + word + TERMINATOR;
+            int index = 0;
+            while (index < fullname.length() - n + 1) {
+                addNgramToContextMap(fullname.substring(index, index + n).toLowerCase());
+                index++;
+            }
+        }
+
         return this;
     }
 
@@ -116,7 +126,7 @@ public final class NameGenerator {
         Validate.range(minLength, 2, maxLength, "minLength must be between 1 and max length");
         Validate.range(maxLength, minLength, 40, "maxLength must be between min length and 40");
         if (dictionary.isEmpty()) {
-            throw new IllegalStateException("could not genrate names because dictionary is empty");
+            throw new IllegalStateException("could not generate name because dictionary is empty");
         }
         String name = createName(maxLength);
         int retries = 0;
@@ -132,8 +142,6 @@ public final class NameGenerator {
     }
 
     private String createName(final int maxLength) {
-        var ngrams = splitNgrams();//TODO use Caching
-        var contextMap = buildContextMap(ngrams);
         String context = initialContext;
         final StringBuilder name = new StringBuilder();
         boolean first = true;
@@ -154,29 +162,11 @@ public final class NameGenerator {
         return name.toString();
     }
 
-    private Map<String, List<String>> buildContextMap(List<String> ngrams) {
-        final var map = new HashMap<String, List<String>>();
-        for (final var ngram : ngrams) {
-            String context = ngram.substring(0, n - 1);
-            var entry = map.getOrDefault(context, new ArrayList<>());
-            entry.add(ngram.substring(n - 1, n));
-            map.put(context, entry);
-        }
-        return map;
-    }
-
-    private List<String> splitNgrams() {
-        final List<String> ngrams = new ArrayList<>();
-        for (final var name : dictionary) {
-            var fullname = initialContext + name + TERMINATOR;
-            int index = 0;
-            while (index < fullname.length() - n + 1) {
-                ngrams.add(fullname.substring(index, index + n).toLowerCase());
-                index++;
-            }
-        }
-
-        return ngrams;
+    private void addNgramToContextMap(String ngram) {
+        final String context = ngram.substring(0, n - 1);
+        final var entry = contextMap.getOrDefault(context, new ArrayList<>());
+        entry.add(ngram.substring(n - 1, n));
+        contextMap.put(context, entry);
     }
 
 }

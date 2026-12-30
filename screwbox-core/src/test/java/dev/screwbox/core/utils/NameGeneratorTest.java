@@ -46,7 +46,7 @@ class NameGeneratorTest {
 
         assertThatThrownBy(nameGenerator::nextName)
             .isInstanceOf(IllegalStateException.class)
-            .hasMessage("could not genrate names because dictionary is empty");
+            .hasMessage("could not generate name because dictionary is empty");
     }
 
     @Test
