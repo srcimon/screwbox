@@ -6,14 +6,12 @@ import dev.screwbox.core.ScrewBox;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.utils.NameGenerator;
-import dev.screwbox.core.utils.Resources;
 import dev.screwbox.playground.design.SceneTransitions;
 import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.GameScene;
 import dev.screwbox.tiled.Map;
 
 import java.util.List;
-import java.util.stream.IntStream;
 
 public class PlaygroundApp {
 
@@ -26,10 +24,10 @@ public class PlaygroundApp {
             .prepareEngineAssetsAsync()
             .prepareClassPackage(PlaygroundApp.class);
 
-        final var teamNames = NameGenerator.creativityLevel(2)
+        final var teamNames = NameGenerator.creativityHigh()
             .learnSpaceNames();
 
-        final var playerNames = NameGenerator.creativityLevel(1)
+        final var playerNames = NameGenerator.creativityMedium()
             .learnSpaceNames()
             .learnBritishModernNames();
 

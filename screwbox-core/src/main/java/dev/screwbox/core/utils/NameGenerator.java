@@ -39,9 +39,16 @@ public final class NameGenerator {
         this.n = n;
     }
 
-    public static NameGenerator creativityLevel(int creativityLevel) {
-        Validate.range(creativityLevel, 0, 2, "creativity level must be in range 0 to 2");
-        return new NameGenerator(4 - creativityLevel);
+    public static NameGenerator creativityHigh() {
+        return new NameGenerator(2);
+    }
+
+    public static NameGenerator creativityMedium() {
+        return new NameGenerator(3);
+    }
+
+    public static NameGenerator creativityLow() {
+        return new NameGenerator(4);
     }
 
     public NameGenerator learn(final String... words) {

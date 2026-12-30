@@ -1,6 +1,7 @@
 Öl### 🚀 Features & improvements
 
 - Significantly improved performance of raycasting used for light rendering
+- Easily create names using `NameGenerator`
 - `CornerSlideComponent` lets physics entities slide around corners rather than making them stuck (#979)
 - Stroke width of rectangles scales with zoom
 - Cast raycast relative to start position
