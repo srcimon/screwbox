@@ -160,7 +160,7 @@ public final class NameGenerator {
         return name.toString();
     }
 
-    private void addNgramToContextMap(String ngram) {
+    private void addNgramToContextMap(final String ngram) {
         final String context = ngram.substring(0, n - 1);
         final var entry = contextMap.getOrDefault(context, new ArrayList<>());
         entry.add(ngram.substring(n - 1, n));
