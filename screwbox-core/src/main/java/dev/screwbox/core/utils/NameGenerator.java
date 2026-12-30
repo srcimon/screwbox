@@ -118,10 +118,10 @@ public final class NameGenerator {
         if (dictionary.isEmpty()) {
             throw new IllegalStateException("could not genrate names because dictionary is empty");
         }
-        String name = createName();
+        String name = createName(maxLength);
         int retries = 0;
-        while (dictionary.contains(name) || createdNames.contains(name) || name.length() < minLength || name.length() > maxLength) {
-            name = createName();
+        while (name == null || dictionary.contains(name) || createdNames.contains(name) || name.length() < minLength || name.length() > maxLength) {
+            name = createName(maxLength);
             retries++;
             if (retries > MAX_RETRIES) {
                 throw new IllegalStateException("failed to create name. Please try add more words to dictionary or use reduced context length.");
@@ -131,20 +131,25 @@ public final class NameGenerator {
         return name;
     }
 
-    private String createName() {
+    private String createName(final int maxLength) {
         var ngrams = splitNgrams();//TODO use Caching
         var contextMap = buildContextMap(ngrams);
         String context = initialContext;
-        StringBuilder name = new StringBuilder();
+        final StringBuilder name = new StringBuilder();
         boolean first = true;
         while (true) {
-            String value = ListUtil.pickRandom(contextMap.get(context));
+            final String value = ListUtil.pickRandom(contextMap.get(context));
             if (value.equals(TERMINATOR)) {
                 break;
             }
             name.append(first ? value.toUpperCase() : value);
             context = context.substring(1, n - 1) + value;
             first = false;
+
+            // stop here when already failed to create a name within requested length
+            if(name.length() > maxLength) {
+               return null;
+            }
         }
         return name.toString();
     }
