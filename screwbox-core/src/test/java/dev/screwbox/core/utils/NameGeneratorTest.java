@@ -21,7 +21,6 @@ class NameGeneratorTest {
         }
         assertThat(names).hasSize(10);
         assertThat(nameGenerator.dictionary()).doesNotContainAnyElementsOf(names);
-
     }
 
     @Test

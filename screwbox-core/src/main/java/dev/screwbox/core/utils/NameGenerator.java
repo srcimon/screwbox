@@ -16,13 +16,13 @@ import java.util.Set;
 public final class NameGenerator {
 
     private static final int MAX_RETRIES = 20;
-    public static final String TERMINATOR = "$";
+    public static final char TERMINATOR = '$';
 
     private final int n;
     private final String initialContext;
     private final Set<String> dictionary = new HashSet<>();
     private final Set<String> createdNames = new HashSet<>();
-    private final Map<String, List<String>> contextMap = new HashMap<>();
+    private final Map<String, List<Character>> contextMap = new HashMap<>();
 
     /**
      * Returns the dictionary that can be used to generate names. Generator will never generate a name that comes directly from the dictionary.
@@ -145,17 +145,16 @@ public final class NameGenerator {
         String context = initialContext;
         final StringBuilder name = new StringBuilder();
         while (true) {
-            final String value = ListUtil.pickRandom(contextMap.get(context));
-            if (value.equals(TERMINATOR)) {
+            final char value = ListUtil.pickRandom(contextMap.get(context));
+            if (value == TERMINATOR) {
                 break;
             }
-            name.append(name.isEmpty() ? value.toUpperCase() : value);
-            context = context.substring(1, n - 1) + value;
-
+            name.append(name.isEmpty() ? Character.toUpperCase(value) : value);
             // stop here when already failed to create a name within requested length
             if (name.length() > maxLength) {
                 return null;
             }
+            context = context.substring(1, n - 1) + value;
         }
         return name.toString();
     }
@@ -163,7 +162,7 @@ public final class NameGenerator {
     private void addNgramToContextMap(final String ngram) {
         final String context = ngram.substring(0, n - 1);
         final var entry = contextMap.getOrDefault(context, new ArrayList<>());
-        entry.add(ngram.substring(n - 1, n));
+        entry.add(ngram.charAt(n - 1));
         contextMap.put(context, entry);
     }
 
