@@ -1,66 +1,28 @@
 package dev.screwbox.core.utils;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
-public class NameGenerator {
-
-    private final Set<String> knowledgeBase = new HashSet<>();
+public final class NameGenerator {
 
     //TODO other constructors
-    public static NameGenerator britishModern() {
-        var nameGenerator = new NameGenerator();
-        nameGenerator.trainFromFile("assets/names/british-modern.txt");
-        return nameGenerator;
-    }
-
-    public static NameGenerator germanModernMale() {
-        var nameGenerator = new NameGenerator();
-        nameGenerator.trainFromFile("assets/names/german-modern-male.txt");
-        return nameGenerator;
-    }
-
-    public static NameGenerator germanModernFemale() {
-        var nameGenerator = new NameGenerator();
-        nameGenerator.trainFromFile("assets/names/german-modern-female.txt");
-        return nameGenerator;
-    }
 
     private NameGenerator() {
 
     }
 
-    public void trainFromFile(String fileName) {
-        train(Resources.loadTextLines(fileName));
-    }
-
-
-    public void train(String... names) {
-        train(List.of(names));
-    }
-
-    public void train(List<String> names) {
-        //TODO validate length of names?
-        for (final String name : names) {
-            knowledgeBase.addAll(Arrays.asList(name.split(" ")));
-        }
-    }
-
-    public String generate(final NameOptions options) {
-        String name = generateName(options.n());
-        while (knowledgeBase.contains(name) || name.length() < options.minLength() || name.length() > options.maxLength()) {
-            name = generateName(options.n());
+    public static String generate(final NameOptions options) {
+        String name = generateName(options.dictionary(), options.n());
+        while (options.dictionary().contains(name) || name.length() < options.minLength() || name.length() > options.maxLength()) {
+            name = generateName(options.dictionary(), options.n());
         }
         return name;
     }
 
-    private String generateName(int n) {
-        var ngrams = splitNgrams(n);//TODO use Caching
+    private static String generateName(List<String> dictionary, final int n) {
+        var ngrams = splitNgrams(dictionary, n);//TODO use Caching
         var contextMap = buildContextMap(ngrams, n);
         String context = "^".repeat(n - 1);
         StringBuilder name = new StringBuilder();
@@ -77,7 +39,7 @@ public class NameGenerator {
         return name.toString();
     }
 
-    private Map<String, List<String>> buildContextMap(List<String> ngrams, final int n) {
+    private static Map<String, List<String>> buildContextMap(List<String> ngrams, final int n) {
         final var map = new HashMap<String, List<String>>();
         for (final var ngram : ngrams) {
             String context = ngram.substring(0, n - 1);
@@ -88,23 +50,23 @@ public class NameGenerator {
         return map;
     }
 
-    public record NameOptions(int n, int minLength, int maxLength, int maxTries) {
+    public record NameOptions(int n, int minLength, int maxLength, int maxTries, List<String> dictionary) {
 
     }
 
+    //TODO implement NameBundle.BRITISH_MODERN...
     @Deprecated
     public static void main(String[] args) {
-        var gen = NameGenerator.germanModernMale();
         for (int i = 0; i < 10; i++) {
-            System.out.println(gen.generate(new NameOptions(2, 4, 10, 10)));
+            System.out.println(NameGenerator.generate(new NameOptions(2, 4, 10, 10, Resources.loadTextLines("assets/names/british-modern.txt"))));
 
         }
     }
 
-    private List<String> splitNgrams(final int n) {
+    private static List<String> splitNgrams(final List<String> dictionary, final int n) {
         final List<String> ngrams = new ArrayList<>();
 
-        for (final var name : knowledgeBase) {
+        for (final var name : dictionary) {
             var fullname = "^".repeat(n - 1) + name + "$";
             int index = 0;
             while (index < fullname.length() - n + 1) {
