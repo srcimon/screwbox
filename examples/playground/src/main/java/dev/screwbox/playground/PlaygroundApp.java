@@ -6,6 +6,7 @@ import dev.screwbox.core.ScrewBox;
 import dev.screwbox.core.assets.Asset;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.utils.NameGenerator;
+import dev.screwbox.core.utils.Resources;
 import dev.screwbox.playground.design.SceneTransitions;
 import dev.screwbox.playground.game.GameConfig;
 import dev.screwbox.playground.game.GameScene;
@@ -25,21 +26,20 @@ public class PlaygroundApp {
             .prepareEngineAssetsAsync()
             .prepareClassPackage(PlaygroundApp.class);
 
-        var teamNames = new NameGenerator(NameGenerator.NameDictionary.SPACE_OBJECTS);
-        var playerNames = new NameGenerator(NameGenerator.NameDictionary.SPACE_OBJECTS);
-        IntStream.range(0, 10).forEach(i -> System.out.println(playerNames.nextName()));
+        final var names = NameGenerator.spacePreset(3);
+        IntStream.range(0, 10).forEach(i -> System.out.println(names.nextName()));
         GameConfig gameConfig = new GameConfig(List.of(
-            new GameConfig.TeamConfig(teamNames.nextName(), Color.BLUE, List.of(
-                new GameConfig.PlayerConfig(0, false, playerNames.nextName()),
-                new GameConfig.PlayerConfig(null, false, playerNames.nextName()),
-                new GameConfig.PlayerConfig(null, true, playerNames.nextName()),
-                new GameConfig.PlayerConfig(null, true, playerNames.nextName())
+            new GameConfig.TeamConfig("Team-" + names.nextName(4, 8), Color.BLUE, List.of(
+                new GameConfig.PlayerConfig(0, false, names.nextName()),
+                new GameConfig.PlayerConfig(null, false, names.nextName()),
+                new GameConfig.PlayerConfig(null, true, names.nextName()),
+                new GameConfig.PlayerConfig(null, true, names.nextName())
             )),
-            new GameConfig.TeamConfig(teamNames.nextName(), Color.RED, List.of(
-                new GameConfig.PlayerConfig(null, false, playerNames.nextName()),
-                new GameConfig.PlayerConfig(null, false, playerNames.nextName()),
-                new GameConfig.PlayerConfig(null, true, playerNames.nextName()),
-                new GameConfig.PlayerConfig(null, true, playerNames.nextName())
+            new GameConfig.TeamConfig("Team-" + names.nextName(4, 8), Color.RED, List.of(
+                new GameConfig.PlayerConfig(null, false, names.nextName()),
+                new GameConfig.PlayerConfig(null, false, names.nextName()),
+                new GameConfig.PlayerConfig(null, true, names.nextName()),
+                new GameConfig.PlayerConfig(null, true, names.nextName())
             ))),
             Duration.ofSeconds(2), Asset.asset(() -> Map.fromJson("maps/ctf_turbine.json")));
 

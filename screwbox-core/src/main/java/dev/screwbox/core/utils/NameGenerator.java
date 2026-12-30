@@ -1,9 +1,7 @@
 package dev.screwbox.core.utils;
 
-import dev.screwbox.core.assets.Asset;
-import dev.screwbox.core.assets.AssetBundle;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -12,42 +10,67 @@ import java.util.Set;
 
 public final class NameGenerator {
 
+    private static final int MAX_RETRIES = 10;
+    private final int n;
     //TODO add to documentation
     //TODO other constructors
 
     private Set<String> dictionary = new HashSet<>();
 
-    public NameGenerator(NameDictionary dictionary) {
-        this.dictionary.addAll(dictionary.get());
+    public static NameGenerator empty(final int contextLength) {
+        return new NameGenerator(contextLength);
     }
 
-    public enum NameDictionary implements AssetBundle<List<String>> {
-
-        BRITISH_MODERN("assets/names/british-modern.txt"),
-        SPACE_OBJECTS("assets/names/space-objects.txt"),
-        GERMAN_MODERN_FEMALE("assets/names/german-modern-female.txt"),
-        GERMAN_MODERN_MALE("assets/names/german-modern-male.txt");
-
-        private final Asset<List<String>> asset;
-
-        NameDictionary(final String file) {
-            this.asset = Asset.asset(() -> Resources.loadTextLines(file));
-        }
-
-        @Override
-        public Asset<List<String>> asset() {
-            return asset;
-        }
+    public static NameGenerator spacePreset(final int contextLength) {
+        return empty(contextLength)
+            .learn(Resources.loadTextLines("assets/names/space.txt"));
     }
+
+    public static NameGenerator britishModernPreset(final int contextLength) {
+        return empty(contextLength)
+            .learn(Resources.loadTextLines("assets/names/british-modern.txt"));
+    }
+
+    public static NameGenerator germanModernFemalePreset(final int contextLength) {
+        return empty(contextLength)
+            .learn(Resources.loadTextLines("assets/names/german-modern-female.txt"));
+    }
+
+    public static NameGenerator germanModernMalePreset(final int contextLength) {
+        return empty(contextLength)
+            .learn(Resources.loadTextLines("assets/names/german-modern-female.txt"));
+    }
+
+    public NameGenerator(int contextLength) {
+        //TODO validate
+        this.n = contextLength+1;
+    }
+
+    public NameGenerator learn(String... words) {
+        learn(Arrays.asList(words));
+        return this;
+    }
+
+    public NameGenerator learn(List<String> words) {
+        dictionary.addAll(words);
+        return this;
+    }
+
 
     public String nextName() {
-        return nextName(3, 4, 16);
+        return nextName(4, 20);
     }
 
-    public String nextName(int n, int minLength, int maxLength) {
+    public String nextName(final int minLength, final int maxLength) {
+        //TODO validate
         String name = nextName(n);
+        int retries = 0;
         while (dictionary.contains(name) || name.length() < minLength || name.length() > maxLength) {
             name = nextName(n);
+            retries++;
+            if (retries > MAX_RETRIES) {
+                throw new IllegalStateException("failed to create name. Please try add more words to dictionary or use reduced context length.");
+            }
         }
         return name;
     }
