@@ -1,22 +1,44 @@
 package dev.screwbox.core.utils;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class NameGenerator {
 
-    private final List<String> knowledgeBase = new ArrayList<>();
+    private final Set<String> knowledgeBase = new HashSet<>();
 
     //TODO other constructors
-    public static NameGenerator scify() {
-        return new NameGenerator(List.of("Voidix", "Xan", "Cygnus", "Pulsar", "Agnox", "Lasor"));
+    public static NameGenerator britishModern() {
+        var nameGenerator = new NameGenerator();
+        nameGenerator.trainFromFile("assets/names/british-modern.txt");
+        return nameGenerator;
     }
 
-    private NameGenerator(final List<String> names) {
-        train(names);
+    public static NameGenerator germanModernMale() {
+        var nameGenerator = new NameGenerator();
+        nameGenerator.trainFromFile("assets/names/german-modern-male.txt");
+        return nameGenerator;
     }
+
+    public static NameGenerator germanModernFemale() {
+        var nameGenerator = new NameGenerator();
+        nameGenerator.trainFromFile("assets/names/german-modern-female.txt");
+        return nameGenerator;
+    }
+
+    private NameGenerator() {
+
+    }
+
+    public void trainFromFile(String fileName) {
+        train(Resources.loadTextLines(fileName));
+    }
+
 
     public void train(String... names) {
         train(List.of(names));
@@ -24,25 +46,15 @@ public class NameGenerator {
 
     public void train(List<String> names) {
         //TODO validate length of names?
-        knowledgeBase.addAll(names);
+        for (final String name : names) {
+            knowledgeBase.addAll(Arrays.asList(name.split(" ")));
+        }
     }
 
-    public String generateN2() {
-        return generateN(2);
-    }
-
-    public String generateN3() {
-        return generateN(3);
-    }
-
-    public String generateN4() {
-        return generateN(4);
-    }
-
-    private String generateN(final int n) {
-        String name = generateName(n);
-        while (knowledgeBase.contains(name) || name.length() < n + 1) {
-            name = generateName(n);
+    public String generate(final NameOptions options) {
+        String name = generateName(options.n());
+        while (knowledgeBase.contains(name) || name.length() < options.minLength() || name.length() > options.maxLength()) {
+            name = generateName(options.n());
         }
         return name;
     }
@@ -76,10 +88,17 @@ public class NameGenerator {
         return map;
     }
 
+    public record NameOptions(int n, int minLength, int maxLength, int maxTries) {
+
+    }
+
     @Deprecated
     public static void main(String[] args) {
-        var gen = NameGenerator.scify();
-        System.out.println(gen.generateN3());
+        var gen = NameGenerator.germanModernMale();
+        for (int i = 0; i < 10; i++) {
+            System.out.println(gen.generate(new NameOptions(2, 4, 10, 10)));
+
+        }
     }
 
     private List<String> splitNgrams(final int n) {

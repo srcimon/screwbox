@@ -1,12 +1,16 @@
 package dev.screwbox.core.utils;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
@@ -29,15 +33,14 @@ public final class Resources {
      * Returns all element names in the classpath.
      */
     public static List<String> classPathElements() {
-        final String[] classPathElements = CLASSPATH.split(PATH_SEPARATOR);
-        return List.of(classPathElements);
+        return List.of(CLASSPATH.split(PATH_SEPARATOR));
     }
 
     /**
      * Returns {@code true} if there is a resource with the specified file name.
      */
     public static boolean resourceExists(final String fileName) {
-        try (var inputStream = inputStream(fileName)) {
+        try (final var inputStream = inputStream(fileName)) {
             return nonNull(inputStream);
         } catch (final IOException e) {
             throw new IllegalArgumentException("resource could not be read: " + fileName, e);
@@ -63,7 +66,7 @@ public final class Resources {
      */
     public static Map<String, String> loadProperties(final String fileName) {
         final var propertyMap = new HashMap<String, String>();
-        try (var inputStream = Resources.inputStream(fileName)) {
+        try (final var inputStream = Resources.inputStream(fileName)) {
             Validate.isFalse(isNull(inputStream), "file not found: " + fileName);
             final var properties = new Properties();
             properties.load(inputStream);
@@ -81,4 +84,15 @@ public final class Resources {
         return CLASS_LOADER.getResourceAsStream(fileName);
     }
 
+    //TODO new feature
+    public static List<String> loadTextLines(final String fileName) {
+        try (var inputStream = Resources.inputStream(fileName)) {
+            Validate.isFalse(isNull(inputStream), "file not found: " + fileName);
+            try (var reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+                return reader.lines().collect(Collectors.toList());
+            }
+        } catch (final IOException e) {
+            throw new IllegalArgumentException("properties could not be read: " + fileName, e);
+        }
+    }
 }
