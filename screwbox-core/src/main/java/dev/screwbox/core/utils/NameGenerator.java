@@ -22,6 +22,9 @@ public final class NameGenerator {
     private Set<String> dictionary = new HashSet<>();
     private Set<String> createdNames = new HashSet<>();
 
+    public Set<String> dictionary() {
+        return dictionary;
+    }
     public NameGenerator learnSpaceNames() {
         return learn(Resources.loadTextLines("assets/names/space.txt"));
     }
@@ -39,7 +42,6 @@ public final class NameGenerator {
     }
 
     private NameGenerator(int n) {
-        //TODO validate
         this.n = n;
     }
 
