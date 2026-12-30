@@ -39,33 +39,38 @@ public class NameGenerator {
         return generateN(4);
     }
 
-    private String generateN(final int n) {"Herny", "Tom", "Valentina", "Julia", "Tabea", "Heinz", "Heinrich", "Ulich", "Elsa", "Ekrem", "Maximilian", "Max", "Debora", "Sebastian", "Elisa", "Ralf"
+    private String generateN(final int n) {
+        String name = generateName(n);
+        while (knowledgeBase.contains(name) || name.length() < n + 1) {
+            name = generateName(n);
+        }
+        return name;
+    }
+
+    private String generateName(int n) {
         var ngrams = splitNgrams(n);//TODO use Caching
-        System.out.println("-----");
         var contextMap = buildContextMap(ngrams, n);
-        String context = "^".repeat(n-1);
+        String context = "^".repeat(n - 1);
         StringBuilder name = new StringBuilder();
         boolean first = true;
-        while(true) {
-            System.out.println("context: " + context);
+        while (true) {
             String value = ListUtil.pickRandom(contextMap.get(context));
-            System.out.println("value: " + value);
-            if(value.equals("$")) {
+            if (value.equals("$")) {
                 break;
             }
             name.append(first ? value.toUpperCase() : value);
-            context =  context.substring (1, n-1) + value;
-            first=false;
+            context = context.substring(1, n - 1) + value;
+            first = false;
         }
         return name.toString();
     }
 
     private Map<String, List<String>> buildContextMap(List<String> ngrams, final int n) {
         final var map = new HashMap<String, List<String>>();
-        for(final var ngram : ngrams) {
+        for (final var ngram : ngrams) {
             String context = ngram.substring(0, n - 1);
             var entry = map.getOrDefault(context, new ArrayList<>());
-            entry.add(ngram.substring(n-1,n));
+            entry.add(ngram.substring(n - 1, n));
             map.put(context, entry);
         }
         return map;
@@ -73,7 +78,7 @@ public class NameGenerator {
 
     @Deprecated
     public static void main(String[] args) {
-        var gen = new NameGenerator(List.of());
+        var gen = NameGenerator.scify();
         System.out.println(gen.generateN3());
     }
 
@@ -89,7 +94,6 @@ public class NameGenerator {
             }
         }
 
-        ngrams.forEach(System.out::println);
         return ngrams;
     }
 
