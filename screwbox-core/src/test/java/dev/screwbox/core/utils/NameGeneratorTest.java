@@ -22,4 +22,18 @@ class NameGeneratorTest {
         assertThat(names).hasSize(10);
         assertThat(nameGenerator.dictionary()).doesNotContainAnyElementsOf(names);
     }
+
+    @Test
+    void dictionary_allDictionariesAndCustomWordsLearned_containsAllWords() {
+        var nameGenerator = NameGenerator.creativityLow()
+            .lernGermanModernMaleNames()
+            .lernGermanModernFemaleNames()
+            .learnBritishModernNames()
+            .learnSpaceNames()
+            .learn("Ekrem");
+
+
+        assertThat(nameGenerator.dictionary()).hasSize(398).contains("Ekrem");
+
+    }
 }

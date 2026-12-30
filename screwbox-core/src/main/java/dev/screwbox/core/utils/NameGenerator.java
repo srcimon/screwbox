@@ -16,15 +16,15 @@ import java.util.Set;
 public final class NameGenerator {
 
     private static final int MAX_RETRIES = 10;
-    private final int n;
-    //TODO other constructors
 
-    private Set<String> dictionary = new HashSet<>();
-    private Set<String> createdNames = new HashSet<>();
+    private final int n;
+    private final Set<String> dictionary = new HashSet<>();
+    private final Set<String> createdNames = new HashSet<>();
 
     public Set<String> dictionary() {
         return dictionary;
     }
+
     public NameGenerator learnSpaceNames() {
         return learn(Resources.loadTextLines("assets/names/space.txt"));
     }
