@@ -14,9 +14,9 @@ class NameGeneratorTest {
 
     @Test
     void nextName_specifiedRange_createsUniqueNamesWithinRange() {
-        Time t = Time.now();//TODO Remove
-        var nameGenerator = NameGenerator.creativityHigh().learnSpaceNames().learnBritishModernNames();
 
+        var nameGenerator = NameGenerator.creativityHigh().learnSpaceNames().learnBritishModernNames();
+        Time t = Time.now();//TODO Remove
         Set<String> names = new HashSet<>();
         for (int i = 0; i < 10; i++) {
             String name = nameGenerator.nextName(2, 3);
