@@ -26,7 +26,7 @@ public enum FontBundle implements AssetBundle<Pixelfont> {
         '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
         ' ', '.', ',', ':', '!', '?', '-', '(', ')', '[', ']'))),
 
-    BOLDZILLA(Asset.asset(() -> loadFont("assets/pixelfonts/BOLDZILLA.png", Size.square(8),
+    BOLDZILLA(Asset.asset(() -> loadFontCropped("assets/pixelfonts/BOLDZILLA.png", Size.square(8),
         'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U',
         'V', 'W', 'X', 'Y', 'Z',
         '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
