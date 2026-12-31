@@ -20,16 +20,16 @@ public class WeaponComponent implements Component {
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-2"),
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-3"),
         Tileset.spriteFromJson("tilesets/weapons.json", "handgun-impact-4")
-    );//TODO Find multipleByName
-
+    );
     public Asset<Sound> sound = Sound.assetFromFile("sounds/handgun.wav");
     public Asset<Sound> dissolveSound = Sound.assetFromFile("sounds/dissolve.wav");
+
     public int drawOrder;
     public boolean isReady = true;
     public boolean isLoaded = false;
     public Angle direction = Angle.degrees(90);
     public Scheduler reloadScheduler = Scheduler.ofMillis(800);
-    public int ammo = 40;//TODO Use
-    public int maxAmmo = 80;//TODO Use
+    public int ammo = 40;
+    public int maxAmmo = 80;
     public double length = 8;
 }
