@@ -56,7 +56,7 @@ public class RespawnSystem implements EntitySystem {
                     var human = player.get(HumanComponent.class);
                     if (nonNull(human)) {
                         engine.graphics().viewport(human.viewportId).ifPresent(viewport -> viewport.canvas().fillWith(Color.BLACK.opacity(0.8))
-                            .drawText(viewport.canvas().center(), String.valueOf(Duration.between(respawnTime, engine.loop().time()).seconds() + 1), TextDrawOptions.font(FontBundle.NEONSTRIKE).scale(10).alignCenter()));
+                            .drawText(viewport.canvas().center(), String.valueOf(Duration.between(respawnTime, engine.loop().time()).seconds() + 1), TextDrawOptions.font(FontBundle.BOLDZILLA).scale(10).alignCenter()));
                     }
                 }
             }

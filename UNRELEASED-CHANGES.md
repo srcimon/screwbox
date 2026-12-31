@@ -1,14 +1,13 @@
 ### 🚀 Features & improvements
 
-- Added modern font with upper and lowercase characters `NEONSTRIKE`
+- Completely reworked Boldzilla font and added lower case characters
 
 ### 🪛 Bug Fixes
 
-- Refined Boldzilla font
+- ...
 
 ### 🧽 Cleanup & refactoring
 
-- Made `NEONSTRIKE` default font for `SimpleUiDesign`
 - Added `TextUtil.capitalizeFirstRestLower(String)`
 
 ### 📦 Dependency updates
