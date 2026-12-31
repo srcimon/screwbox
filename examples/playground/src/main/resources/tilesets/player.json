@@ -11,35 +11,35 @@
  "tiles":[
         {
          "id":0,
-         "type":"standing-front"
+         "type":"STANDING_FRONT"
         }, 
         {
          "id":1,
-         "type":"standing-left-front"
+         "type":"STANDING_LEFT_FRONT"
         }, 
         {
          "id":2,
-         "type":"standing-left"
+         "type":"STANDING_LEFT"
         }, 
         {
          "id":3,
-         "type":"standing-left-back"
+         "type":"STANDING_LEFT_BACK"
         }, 
         {
          "id":4,
-         "type":"standing-back"
+         "type":"STANDING_BACK"
         }, 
         {
          "id":5,
-         "type":"standing-right-back"
+         "type":"STANDING_RIGHT_BACK"
         }, 
         {
          "id":6,
-         "type":"standing-right"
+         "type":"STANDING_RIGHT"
         }, 
         {
          "id":7,
-         "type":"standing-right-front"
+         "type":"STANDING_RIGHT_FRONT"
         }, 
         {
          "animation":[
@@ -56,7 +56,7 @@
                  "tileid":24
                 }],
          "id":8,
-         "type":"walking-front"
+         "type":"WALKING_FRONT"
         }, 
         {
          "animation":[
@@ -73,7 +73,7 @@
                  "tileid":25
                 }],
          "id":9,
-         "type":"walking-left-front"
+         "type":"WALKING_LEFT_FRONT"
         }, 
         {
          "animation":[
@@ -90,7 +90,7 @@
                  "tileid":26
                 }],
          "id":10,
-         "type":"walking-left"
+         "type":"WALKING_LEFT"
         }, 
         {
          "animation":[
@@ -107,7 +107,7 @@
                  "tileid":27
                 }],
          "id":11,
-         "type":"walking-left-back"
+         "type":"WALKING_LEFT_BACK"
         }, 
         {
          "animation":[
@@ -124,7 +124,7 @@
                  "tileid":28
                 }],
          "id":12,
-         "type":"walking-back"
+         "type":"WALKING_BACK"
         }, 
         {
          "animation":[
@@ -141,7 +141,7 @@
                  "tileid":29
                 }],
          "id":13,
-         "type":"walking-right-back"
+         "type":"WALKING_RIGHT_BACK"
         }, 
         {
          "animation":[
@@ -158,7 +158,7 @@
                  "tileid":30
                 }],
          "id":14,
-         "type":"walking-right"
+         "type":"WALKING_RIGHT"
         }, 
         {
          "animation":[
@@ -175,7 +175,7 @@
                  "tileid":31
                 }],
          "id":15,
-         "type":"walking-right-front"
+         "type":"WALKING_RIGHT_FRONT"
         }],
  "tilewidth":16,
  "type":"tileset",
