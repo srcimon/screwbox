@@ -9,6 +9,7 @@
 ### 🧽 Cleanup & refactoring
 
 - Made `NEONSTRIKE` default font for `SimpleUiDesign`
+- Added `TextUtil.capitalizeFirstRestLower(String)`
 
 ### 📦 Dependency updates
 

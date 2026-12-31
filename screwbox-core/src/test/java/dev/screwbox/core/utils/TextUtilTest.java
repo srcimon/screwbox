@@ -22,16 +22,17 @@ class TextUtilTest {
     @Test
     void lineWrap_lengthZero_throwsException() {
         assertThatThrownBy(() -> TextUtil.lineWrap("not enough text", 0))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("line length must be positive (actual value: 0)");
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("line length must be positive (actual value: 0)");
     }
 
     @Test
     void lineWrap_textNull_throwsException() {
         assertThatThrownBy(() -> TextUtil.lineWrap(null, 4))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("text must not be null");
+            .isInstanceOf(NullPointerException.class)
+            .hasMessage("text must not be null");
     }
+
     @Test
     void lineWrap_textLengthCanBeDividedByLineLength_returnsLines() {
         var result = TextUtil.lineWrap("this_is_a_test!!", 4);
@@ -62,5 +63,25 @@ class TextUtilTest {
         var result = TextUtil.lineWrap("this is clearly a nicer test than you could imagine", 8);
 
         assertThat(result).containsExactly("this is", "clearly", "a nicer", "test", "than you", "could", "imagine");
+    }
+
+    @Test
+    void capitalizeFirstRestLower_empty_isStillEmpty() {
+        assertThat(TextUtil.capitalizeFirstRestLower("")).isEmpty();
+    }
+
+    @Test
+    void capitalizeFirstRestLower_null_isStillNull() {
+        assertThat(TextUtil.capitalizeFirstRestLower(null)).isNull();
+    }
+
+    @Test
+    void capitalizeFirstRestLower_allUpperCase_returnsCapitalizeFirstRestLower() {
+        assertThat(TextUtil.capitalizeFirstRestLower("TEST")).isEqualTo("Test");
+    }
+
+    @Test
+    void capitalizeFirstRestLower_allLowerCase_returnsCapitalizeFirstRestLower() {
+        assertThat(TextUtil.capitalizeFirstRestLower("test")).isEqualTo("Test");
     }
 }
