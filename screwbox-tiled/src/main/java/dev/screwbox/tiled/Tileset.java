@@ -117,6 +117,11 @@ public class Tileset implements Serializable {
         return sprite;
     }
 
+    //TODO Feature
+    public <T extends Enum<?>>Sprite findByName(final T enumeration) {
+        return findByName(enumeration.name());
+    }
+
     public void addNameToSprite(final int id, final String name) {
         spritesByName.put(name, findById(id));
     }
