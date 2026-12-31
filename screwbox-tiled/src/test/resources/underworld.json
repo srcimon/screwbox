@@ -20,7 +20,7 @@
         },
         {
          "id":5,
-         "type":"myNamedSprite"
+         "type":"MY_NAMED_SPRITE"
         }],
  "tilewidth":16,
  "transparentcolor":"#ff00ff",

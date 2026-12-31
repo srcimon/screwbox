@@ -56,25 +56,7 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                                 config.isSortOrthographic = true;
                                 config.offset = Vector.y(-2);
                             })
-                            .add(new DynamicSpriteComponent(), config -> {
-                                config.standingFront = tileset.findByName("standing-front");
-                                config.standingLeftFront = tileset.findByName("standing-left-front");
-                                config.standingRightFront = tileset.findByName("standing-right-front");
-                                config.standingRight = tileset.findByName("standing-right");
-                                config.standingLeft = tileset.findByName("standing-left");
-                                config.standingBack = tileset.findByName("standing-back");
-                                config.standingLeftBack = tileset.findByName("standing-left-back");
-                                config.standingRightBack = tileset.findByName("standing-right-back");
-
-                                config.walkingRight = tileset.findByName("walking-right");
-                                config.walkingLeft = tileset.findByName("walking-left");
-                                config.walkingFront = tileset.findByName("walking-front");
-                                config.walkingLeftFront = tileset.findByName("walking-left-front");
-                                config.walkingRightFront = tileset.findByName("walking-right-front");
-                                config.walkingBack = tileset.findByName("walking-back");
-                                config.walkingLeftBack = tileset.findByName("walking-left-back");
-                                config.walkingRightBack = tileset.findByName("walking-right-back");
-                            });
+                            .add(new DynamicSpriteComponent(), config -> config.tileset = tileset);
 
                         teamInfo.deadPlayers.add(player);
                     }
