@@ -111,14 +111,21 @@ public class Tileset implements Serializable {
         return spritesById.size();
     }
 
+    /**
+     * Returns the sprite by the specified name.
+     */
     public Sprite findByName(final String name) {
         final Sprite sprite = spritesByName.get(name);
         Validate.isFalse(isNull(sprite), "sprite not found: " + name);
         return sprite;
     }
 
-    //TODO Feature
-    public <T extends Enum<?>>Sprite findByName(final T enumeration) {
+    /**
+     * Returns the sprite by the name of the enum value provided. Does not use enum name itself.
+     *
+     * @since 3.45.0
+     */
+    public <T extends Enum<?>> Sprite findByName(final T enumeration) {
         return findByName(enumeration.name());
     }
 
