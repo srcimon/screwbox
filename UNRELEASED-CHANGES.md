@@ -1,7 +1,7 @@
 ### 🚀 Features & improvements
 
 - Completely reworked Boldzilla font and added lower case characters
-- Find sprites by enum name within a tileset
+- Retrieve sprites by enum name from a `Tileset`
 
 ### 🪛 Bug Fixes
 
@@ -10,6 +10,7 @@
 ### 🧽 Cleanup & refactoring
 
 - Added `TextUtil.capitalizeFirstRestLower(String)`
+- Made `Tileset` serializable
 
 ### 📦 Dependency updates
 
