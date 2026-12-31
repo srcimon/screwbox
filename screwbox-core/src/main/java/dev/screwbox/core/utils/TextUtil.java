@@ -20,7 +20,7 @@ public class TextUtil {
         requireNonNull(text, "text must not be null");
         Validate.positive(maxCharacters, "line length must be positive");
 
-        if(text.length() <= maxCharacters) {
+        if (text.length() <= maxCharacters) {
             return List.of(text);
         }
 
@@ -44,4 +44,22 @@ public class TextUtil {
         return lines;
     }
 
+    /**
+     * Capitalizes the first character and changes everything else to lower case.
+     *
+     * @since 3.45.0
+     */
+    public static String capitalizeFirstRestLower(final String value) {
+        if (value == null || value.isEmpty()) {
+            return value;
+        }
+
+        final char[] chars = value.toCharArray();
+        chars[0] = Character.toUpperCase(chars[0]);
+        for (int i = 1; i < chars.length; i++) {
+            chars[i] = Character.toLowerCase(chars[i]);
+        }
+
+        return new String(chars);
+    }
 }

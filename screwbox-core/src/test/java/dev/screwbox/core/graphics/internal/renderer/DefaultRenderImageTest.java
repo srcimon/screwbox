@@ -268,6 +268,7 @@ class DefaultRenderImageTest {
     void drawText_boldzillaFontScaledWithPaddingUsingUppercaseChars_drawsText() {
         renderer.drawText(Offset.at(10, 10), "hi there", TextDrawOptions.font(FontBundle.BOLDZILLA).scale(1).padding(1).uppercase(), CLIP);
 
+
         verifyIsSameImage(result.image(), "renderer/drawText_boldzillaFontScaledWithPaddingUsingUppercaseChars_drawsText.png");
     }
 

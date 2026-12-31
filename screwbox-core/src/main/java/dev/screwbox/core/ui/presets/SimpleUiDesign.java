@@ -5,7 +5,7 @@ import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.options.TextDrawOptions;
 import dev.screwbox.core.ui.UiDesign;
 
-import static dev.screwbox.core.assets.FontBundle.BOLDZILLA;
+import static dev.screwbox.core.assets.FontBundle.NEONSTRIKE;
 import static dev.screwbox.core.graphics.Color.GREY;
 import static dev.screwbox.core.graphics.Color.WHITE;
 import static dev.screwbox.core.graphics.Color.YELLOW;
@@ -13,20 +13,20 @@ import static dev.screwbox.core.graphics.options.TextDrawOptions.font;
 
 public class SimpleUiDesign implements UiDesign {
 
-    private static final TextDrawOptions SELECTABLE = font(BOLDZILLA)
+    private static final TextDrawOptions SELECTABLE = font(NEONSTRIKE)
         .scale(2)
         .alignCenter()
-        .styleFont(1, BOLDZILLA.colorAsset(GREY));
+        .styleFont(1, NEONSTRIKE.colorAsset(GREY));
 
-    private static final TextDrawOptions SELECTED = font(BOLDZILLA.colorAsset(YELLOW))
+    private static final TextDrawOptions SELECTED = font(NEONSTRIKE.colorAsset(YELLOW))
         .scale(2.5)
         .alignCenter()
-        .styleFont(1, BOLDZILLA.colorAsset(Color.hex("#fff77a")));
+        .styleFont(1, NEONSTRIKE.colorAsset(Color.hex("#fff77a")));
 
-    private static final TextDrawOptions INACTIVE = font(BOLDZILLA.colorAsset(WHITE.opacity(0.2)))
+    private static final TextDrawOptions INACTIVE = font(NEONSTRIKE.colorAsset(WHITE.opacity(0.2)))
         .scale(2)
         .alignCenter()
-        .styleFont(1, BOLDZILLA.colorAsset(GREY));
+        .styleFont(1, NEONSTRIKE.colorAsset(GREY));
 
     @Override
     public void renderSelectableItem(final String label, final Canvas canvas) {
