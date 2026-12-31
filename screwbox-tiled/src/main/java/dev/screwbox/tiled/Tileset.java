@@ -13,6 +13,8 @@ import dev.screwbox.tiled.internal.TileEntity;
 import dev.screwbox.tiled.internal.TilesetEntity;
 
 import java.awt.*;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,7 +24,10 @@ import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 
-public class Tileset {
+public class Tileset implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private final Map<Integer, Sprite> spritesById = new HashMap<>();
     private final Map<Integer, String> typesById = new HashMap<>();
@@ -106,10 +111,22 @@ public class Tileset {
         return spritesById.size();
     }
 
+    /**
+     * Returns the sprite by the specified name.
+     */
     public Sprite findByName(final String name) {
         final Sprite sprite = spritesByName.get(name);
         Validate.isFalse(isNull(sprite), "sprite not found: " + name);
         return sprite;
+    }
+
+    /**
+     * Returns the sprite by the name of the enum value provided. Does not use enum name itself.
+     *
+     * @since 3.45.0
+     */
+    public <T extends Enum<?>> Sprite findByName(final T enumeration) {
+        return findByName(enumeration.name());
     }
 
     public void addNameToSprite(final int id, final String name) {
@@ -205,7 +222,7 @@ public class Tileset {
     }
 
     /**
-     * Returns the type proeprty of the tile with the specified id.
+     * Returns the type property of the tile with the specified id.
      *
      * @since 3.42.0
      */

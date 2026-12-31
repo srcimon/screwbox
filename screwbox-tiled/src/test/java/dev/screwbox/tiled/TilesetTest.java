@@ -109,7 +109,7 @@ class TilesetTest {
 
     @Test
     void spriteFromJson_spriteFound_returnsSprite() {
-        Sprite sprite = Tileset.spriteFromJson("underworld.json", "myNamedSprite");
+        Sprite sprite = Tileset.spriteFromJson("underworld.json", "MY_NAMED_SPRITE");
 
         assertThat(sprite).isNotNull();
     }
@@ -123,7 +123,7 @@ class TilesetTest {
 
     @Test
     void spriteAssetFromJson_spriteFound_returnsSprite() {
-        Asset<Sprite> sprite = Tileset.spriteAssetFromJson("underworld.json", "myNamedSprite");
+        Asset<Sprite> sprite = Tileset.spriteAssetFromJson("underworld.json", "MY_NAMED_SPRITE");
 
         assertThat(sprite.get()).isNotNull();
     }
@@ -137,7 +137,7 @@ class TilesetTest {
     @Test
     void findType_idHasType_returnsType() {
         var underworld = Tileset.fromJson("underworld.json");
-        assertThat(underworld.findType(5)).isEqualTo("myNamedSprite");
+        assertThat(underworld.findType(5)).isEqualTo("MY_NAMED_SPRITE");
     }
 
     @Test
@@ -150,5 +150,15 @@ class TilesetTest {
 
         assertThat(tileset.findById(4).singleFrame().colorAt(50,50)).isEqualTo(Color.WHITE);
         assertThat(recolored.findById(4).singleFrame().colorAt(50,50)).isEqualTo(Color.BLUE);
+    }
+
+    enum MyEnum {
+        MY_NAMED_SPRITE
+    }
+    @Test
+    void findByName_enumName_isSameAsName() {
+        Tileset underworld = Tileset.fromJson("underworld.json");
+
+        assertThat(underworld.findByName(MyEnum.MY_NAMED_SPRITE)).isEqualTo(underworld.findByName("MY_NAMED_SPRITE"));
     }
 }

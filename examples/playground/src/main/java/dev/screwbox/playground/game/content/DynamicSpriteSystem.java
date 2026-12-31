@@ -7,7 +7,6 @@ import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.core.environment.physics.PhysicsComponent;
 import dev.screwbox.core.environment.rendering.RenderComponent;
-import dev.screwbox.core.graphics.Sprite;
 import dev.screwbox.playground.game.content.combat.WeaponComponent;
 import dev.screwbox.playground.game.content.humans.HumanAttackComponent;
 
@@ -17,6 +16,25 @@ import static java.util.Objects.nonNull;
 public class DynamicSpriteSystem implements EntitySystem {
 
     private static final Archetype PLAYERS = Archetype.of(PhysicsComponent.class, DynamicSpriteComponent.class, RenderComponent.class, WeaponComponent.class);
+
+    private enum State {
+        STANDING_FRONT,
+        STANDING_LEFT_FRONT,
+        STANDING_RIGHT_FRONT,
+        STANDING_BACK,
+        STANDING_LEFT_BACK,
+        STANDING_RIGHT_BACK,
+        STANDING_LEFT,
+        STANDING_RIGHT,
+        WALKING_FRONT,
+        WALKING_LEFT_FRONT,
+        WALKING_RIGHT_FRONT,
+        WALKING_BACK,
+        WALKING_LEFT_BACK,
+        WALKING_RIGHT_BACK,
+        WALKING_LEFT,
+        WALKING_RIGHT,
+    }
 
     @Override
     public void update(Engine engine) {
@@ -28,102 +46,103 @@ public class DynamicSpriteSystem implements EntitySystem {
             final var weaponDirection = nonNull(humanAttackComponent) && humanAttackComponent.useMouse ?
                 player.get(WeaponComponent.class).direction
                 : null;
-            player.get(RenderComponent.class).sprite = fetchSprite(velocity, config, weaponDirection);
+            final var state = fetchSprite(velocity, config, weaponDirection);
+            player.get(RenderComponent.class).sprite = config.tileset.findByName(state);
             if (!velocity.isZero()) {
                 config.velocity = velocity;
             }
         }
     }
 
-    private Sprite fetchSprite(Vector velocity, DynamicSpriteComponent config, Angle weaponDirection) {
+    private State fetchSprite(Vector velocity, DynamicSpriteComponent config, Angle weaponDirection) {
         // walking
         if (!velocity.isZero()) {
             if (velocity.y() > 0) {
                 if (velocity.x() < 0) {
-                    return config.walkingLeftFront;
+                    return State.WALKING_LEFT_FRONT;
                 }
                 if (velocity.x() > 0) {
-                    return config.walkingRightFront;
+                    return State.WALKING_RIGHT_FRONT;
                 }
-               return config.walkingFront;
+                return State.WALKING_FRONT;
             }
             if (velocity.y() < 0) {
                 if (velocity.x() < 0) {
-                    return config.walkingLeftBack;
+                    return State.WALKING_LEFT_BACK;
                 }
                 if (velocity.x() > 0) {
-                    return config.walkingRightBack;
+                    return State.WALKING_RIGHT_BACK;
                 }
-                return config.walkingBack;
+                return State.WALKING_BACK;
             }
             if (velocity.x() > 0) {
-                return config.walkingRight;
+                return State.WALKING_RIGHT;
             }
             if (velocity.x() < 0) {
-                return config.walkingLeft;
+                return State.WALKING_LEFT;
             }
         }
 
         // standing using weapon direction
         if (nonNull(weaponDirection)) {
             if (weaponDirection.degrees() > 315) {
-                return config.standingBack;
+                return State.STANDING_BACK;
             }
             if (weaponDirection.degrees() > 270) {
-                return config.standingLeftBack;
+                return State.STANDING_LEFT_BACK;
             }
             if (weaponDirection.degrees() > 225) {
-                return config.standingLeft;
+                return State.STANDING_LEFT;
             }
             if (weaponDirection.degrees() > 180) {
-                return config.standingLeftFront;
+                return State.STANDING_LEFT_FRONT;
             }
             if (weaponDirection.degrees() > 135) {
-                return config.standingFront;
+                return State.STANDING_FRONT;
             }
             if (weaponDirection.degrees() > 90) {
-                return config.standingRightFront;
+                return State.STANDING_RIGHT_FRONT;
             }
             if (weaponDirection.degrees() > 45) {
-                return config.standingRight;
+                return State.STANDING_RIGHT;
             }
-            return config.standingRightBack;
+            return State.STANDING_RIGHT_BACK;
         }
 
         // standing
-        if(isNull(config.velocity)) {
-            return config.standingFront;
+        if (isNull(config.velocity)) {
+            return State.STANDING_FRONT;
         }
         if (config.velocity.y() < 0) {
             if (config.velocity.x() == 0) {
-                return config.standingBack;
+                return State.STANDING_BACK;
             }
             if (config.velocity.x() > 0) {
-                return config.standingRightBack;
+                return State.STANDING_RIGHT_BACK;
             }
             if (config.velocity.x() < 0) {
-                return config.standingLeftBack;
+                return State.STANDING_LEFT_BACK;
             }
         }
         if (config.velocity.y() > 0) {
             if (config.velocity.x() == 0) {
-                return config.standingFront;
+                return State.STANDING_FRONT;
             }
             if (config.velocity.x() > 0) {
-                return config.standingRightFront;
+                return State.STANDING_RIGHT_FRONT;
             }
             if (config.velocity.x() < 0) {
-                return config.standingLeftFront;
+                return State.STANDING_LEFT_FRONT;
             }
         }
         if (config.velocity.x() > 0) {
-            return config.standingRight;
+            return State.STANDING_RIGHT;
         }
         if (config.velocity.x() < 0) {
-            return config.standingLeft;
+            return State.STANDING_LEFT;
         }
 
-        return config.standingFront;
+        return State.STANDING_FRONT;
     }
 
 }
