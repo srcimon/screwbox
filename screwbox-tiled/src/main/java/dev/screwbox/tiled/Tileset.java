@@ -210,7 +210,7 @@ public class Tileset implements Serializable {
     }
 
     /**
-     * Returns the type proeprty of the tile with the specified id.
+     * Returns the type property of the tile with the specified id.
      *
      * @since 3.42.0
      */
