@@ -57,6 +57,7 @@ public record Teams(GameConfig gameConfig) implements ComplexBlueprint<Map> {
                                 config.offset = Vector.y(-2);
                             })
                             .add(new DynamicSpriteComponent(), config -> {
+                                config.tileset = tileset;
                                 config.standingFront = tileset.findByName("standing-front");
                                 config.standingLeftFront = tileset.findByName("standing-left-front");
                                 config.standingRightFront = tileset.findByName("standing-right-front");

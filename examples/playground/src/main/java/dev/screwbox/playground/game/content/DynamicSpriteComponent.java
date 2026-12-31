@@ -3,11 +3,14 @@ package dev.screwbox.playground.game.content;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.graphics.Sprite;
+import dev.screwbox.tiled.Tileset;
 
 //TODO directly store Tileset here?
 public class DynamicSpriteComponent implements Component {
 
     public Vector velocity;
+
+    public Tileset tileset;
 
     public Sprite standingFront;
     public Sprite standingLeftFront;

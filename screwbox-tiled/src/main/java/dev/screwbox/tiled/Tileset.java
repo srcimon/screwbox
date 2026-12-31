@@ -13,6 +13,8 @@ import dev.screwbox.tiled.internal.TileEntity;
 import dev.screwbox.tiled.internal.TilesetEntity;
 
 import java.awt.*;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,7 +24,10 @@ import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 
-public class Tileset {
+public class Tileset implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private final Map<Integer, Sprite> spritesById = new HashMap<>();
     private final Map<Integer, String> typesById = new HashMap<>();
