@@ -42,6 +42,10 @@ import static org.mockito.Mockito.verifyNoInteractions;
 @MockitoSettings
 class LightRendererTest {
 
+    static {
+        System.setProperty("awt.headless", "true");
+    }
+
     @Mock
     Renderer renderer;
 
