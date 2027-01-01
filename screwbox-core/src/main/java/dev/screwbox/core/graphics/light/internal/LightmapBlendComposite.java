@@ -37,10 +37,6 @@ public class LightmapBlendComposite implements Composite, CompositeContext {
 
     @Override
     public void compose(final Raster src, final Raster dstIn, final WritableRaster dstOut) {
-        if (extraAlphaFixed <= 0) {
-            return; // Completely invisible light; skip entirely
-        }
-
         final int width = Math.min(src.getWidth(), dstIn.getWidth());
         final int height = Math.min(src.getHeight(), dstIn.getHeight());
         final int totalPixels = width * height;
