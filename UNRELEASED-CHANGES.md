@@ -5,7 +5,7 @@
 
 ### 🪛 Bug Fixes
 
-- ...
+- Fixed performance issues when rendering large lights
 
 ### 🧽 Cleanup & refactoring
 
