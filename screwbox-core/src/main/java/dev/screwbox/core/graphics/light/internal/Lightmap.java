@@ -241,7 +241,7 @@ final class Lightmap {
         final var paint = radialPaint(spotLight.position(), spotLight.radius(), spotLight.color());
         graphics.setPaint(paint);
         applyOpacityConfig(spotLight.color());
-        graphics.fillOval(
+        graphics.fillRect(
             spotLight.position().x() / scale - spotLight.radius() / scale,
             spotLight.position().y() / scale - spotLight.radius() / scale,
             spotLight.radius() / scale * 2,
