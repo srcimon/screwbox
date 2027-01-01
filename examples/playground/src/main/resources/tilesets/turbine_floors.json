@@ -1,11 +1,11 @@
 { "columns":8,
  "image":"turbine_floors.png",
- "imageheight":64,
+ "imageheight":128,
  "imagewidth":128,
  "margin":0,
  "name":"turbine_floors",
  "spacing":0,
- "tilecount":32,
+ "tilecount":64,
  "tiledversion":"1.12.1",
  "tileheight":16,
  "tiles":[
@@ -91,6 +91,70 @@
         }, 
         {
          "id":26,
+         "type":"floor"
+        }, 
+        {
+         "id":32,
+         "type":"floor"
+        }, 
+        {
+         "id":33,
+         "type":"floor"
+        }, 
+        {
+         "id":34,
+         "type":"floor"
+        }, 
+        {
+         "id":35,
+         "type":"floor"
+        }, 
+        {
+         "id":40,
+         "type":"floor"
+        }, 
+        {
+         "id":41,
+         "type":"floor"
+        }, 
+        {
+         "id":42,
+         "type":"floor"
+        }, 
+        {
+         "id":43,
+         "type":"floor"
+        }, 
+        {
+         "id":48,
+         "type":"floor"
+        }, 
+        {
+         "id":49,
+         "type":"floor"
+        }, 
+        {
+         "id":50,
+         "type":"floor"
+        }, 
+        {
+         "id":51,
+         "type":"floor"
+        }, 
+        {
+         "id":56,
+         "type":"floor"
+        }, 
+        {
+         "id":57,
+         "type":"floor"
+        }, 
+        {
+         "id":58,
+         "type":"floor"
+        }, 
+        {
+         "id":59,
          "type":"floor"
         }],
  "tilewidth":16,
