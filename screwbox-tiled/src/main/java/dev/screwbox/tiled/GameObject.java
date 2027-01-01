@@ -1,20 +1,15 @@
 package dev.screwbox.tiled;
 
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.HasBounds;
 import dev.screwbox.core.Vector;
 import dev.screwbox.tiled.internal.ObjectEntity;
 
-public class GameObject {
+public class GameObject implements HasBounds {
 
     private final ObjectEntity object;
     private final Layer layer;
     private final Properties properties;
-
-    public Vector position() {
-        final double xCorrection = object.width() / 2;
-        final double yCorrection = object.gid() == 0 ? object.height() / 2 : object.height() / -2;
-        return Vector.of(object.x() + xCorrection, object.y() + yCorrection);
-    }
 
     @Override
     public String toString() {
@@ -37,7 +32,10 @@ public class GameObject {
     }
 
     public Bounds bounds() {
-        return Bounds.atPosition(position(), object.width(), object.height());
+        final double xCorrection = object.width() / 2;
+        final double yCorrection = object.gid() == 0 ? object.height() / 2 : object.height() / -2;
+        final var position = Vector.of(object.x() + xCorrection, object.y() + yCorrection);
+        return Bounds.atPosition(position, object.width(), object.height());
     }
 
     public String name() {

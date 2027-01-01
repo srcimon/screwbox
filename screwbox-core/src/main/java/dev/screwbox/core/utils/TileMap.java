@@ -45,29 +45,14 @@ public final class TileMap<T> implements HasBounds {
      * @param row    row of the tile
      * @param value  contained value, {@link Color} when importing from image, {@link Character} when importing from text
      */
-    public record Tile<T>(Size size, int column, int row, T value, AutoTile.Mask autoTileMask) {
-
-        /**
-         * Origin of the tile within the {@link Environment}.
-         */
-        public Vector origin() {
-            return Vector.of((double) size.width() * column, (double) size.height() * row);
-        }
+    public record Tile<T>(Size size, int column, int row, T value, AutoTile.Mask autoTileMask) implements HasBounds {
 
         /**
          * {@link Bounds} of the tile within the {@link Environment}.
          */
         public Bounds bounds() {
-            return Bounds.atOrigin(origin(), size.width(), size.height());
-        }
-
-        /**
-         * Returns the position of the tile within the {@link Environment}.
-         *
-         * @since 2.11.0
-         */
-        public Vector position() {
-            return bounds().position();
+            final var origin = Vector.of((double) size.width() * column, (double) size.height() * row);
+            return Bounds.atOrigin(origin, size.width(), size.height());
         }
 
         /**
@@ -96,7 +81,7 @@ public final class TileMap<T> implements HasBounds {
      *
      * @since 2.20.0
      */
-    public static class Block<T> {
+    public static class Block<T> implements HasBounds {
 
         private final List<Tile<T>> tiles;
         private final T value;
