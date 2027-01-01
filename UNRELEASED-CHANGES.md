@@ -9,6 +9,7 @@
 
 ### 🧽 Cleanup & refactoring
 
+- Expanded usage of `HasBounds` interface to `TileMap.Block`, `TileMap.Tile`, `Grid`, `GameObject` and `Tile`
 - Added `TextUtil.capitalizeFirstRestLower(String)`
 - Made `Tileset` serializable
 - Moved `packRgb` to `Color`
