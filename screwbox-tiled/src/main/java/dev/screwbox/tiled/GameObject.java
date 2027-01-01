@@ -1,10 +1,11 @@
 package dev.screwbox.tiled;
 
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.HasBounds;
 import dev.screwbox.core.Vector;
 import dev.screwbox.tiled.internal.ObjectEntity;
 
-public class GameObject {
+public class GameObject implements HasBounds {
 
     private final ObjectEntity object;
     private final Layer layer;
