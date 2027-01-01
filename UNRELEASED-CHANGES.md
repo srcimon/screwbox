@@ -11,6 +11,7 @@
 
 - Added `TextUtil.capitalizeFirstRestLower(String)`
 - Made `Tileset` serializable
+- Moved packRgb from `SmokeStyle` to `Color`
 
 ### 📦 Dependency updates
 

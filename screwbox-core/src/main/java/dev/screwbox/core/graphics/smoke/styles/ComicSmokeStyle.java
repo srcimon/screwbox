@@ -1,5 +1,6 @@
 package dev.screwbox.core.graphics.smoke.styles;
 
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.smoke.SmokeStyle;
 
 /**
@@ -30,6 +31,6 @@ public class ComicSmokeStyle implements SmokeStyle {
         final int greenInt = (int) (funG * alpha * 255.0f + 0.5f);
         final int blueInt = (int) (funB * alpha * 255.0f + 0.5f);
         final int alphaInt = (int) (alpha * 255.0f + 0.5f);
-        return packRgb(redInt, greenInt, blueInt, alphaInt);
+        return Color.packRgb(redInt, greenInt, blueInt, alphaInt);
     }
 }
