@@ -42,7 +42,7 @@ public class FireWeaponSystem implements EntitySystem {
                     shot.dissolveSound = weapon.dissolveSound;
                     shot.impact = ListUtil.pickRandom(weapon.impactSprites);
                 })
-                .add(new SpotLightComponent(44, Color.DARK_RED))
+                .add(new SpotLightComponent(20, Color.RED))
                 .add(new RenderComponent(weapon.shotSprite, SpriteDrawOptions.originalSize()
                     .drawOrder(weapon.drawOrder)
                     .shaderSetup(ShaderSetup.shader(new RotationShader()).progress(weapon.direction.circle().addWithOverflow(-0.25)))
