@@ -461,4 +461,13 @@ public final class Color implements Serializable {
             Percent.of(opacity().value() * invertStrength + other.opacity().value() * strength.value())
         );
     }
+
+    /**
+     * Packs integer values of red, green, blue and alpha into the resulting rgb value.
+     *
+     * @since 3.45.0
+     */
+    public static int packRgb(final int red, final int green, final int blue, final int alpha) {
+        return (alpha << 24) | (red << 16) | (green << 8) | blue;
+    }
 }

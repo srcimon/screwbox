@@ -1,5 +1,6 @@
 package dev.screwbox.core.graphics.smoke.styles;
 
+import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.graphics.smoke.SmokeOptions;
 import dev.screwbox.core.graphics.smoke.SmokeStyle;
 
@@ -17,6 +18,6 @@ public class TrueColorSmokeStyle implements SmokeStyle {
         final int gPremult = (int) (green * alpha * 255.0f + 0.5f);
         final int bPremult = (int) (blue * alpha * 255.0f + 0.5f);
         final int aInt = (int) (alpha * 255.0f + 0.5f);
-        return packRgb(rPremult, gPremult, bPremult, aInt);
+        return Color.packRgb(rPremult, gPremult, bPremult, aInt);
     }
 }
