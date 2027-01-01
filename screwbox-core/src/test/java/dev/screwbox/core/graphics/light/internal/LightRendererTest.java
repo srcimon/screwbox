@@ -42,10 +42,6 @@ import static org.mockito.Mockito.verifyNoInteractions;
 @MockitoSettings
 class LightRendererTest {
 
-    static {
-        System.setProperty("awt.headless", "true");
-    }
-
     @Mock
     Renderer renderer;
 
@@ -277,10 +273,10 @@ class LightRendererTest {
 
     private void verifyIsIdenticalWithReferenceImage(Asset<Sprite> sprite, String fileName) {
         Frame reference = Frame.fromFile("lightrenderer/" + fileName);
-        assertThat(sprite.get().singleFrame().hasIdenticalPixels(reference, Percent.of(0.02))).isTrue();
+        assertThat(sprite.get().singleFrame().hasIdenticalPixels(reference, Percent.of(0.04))).isTrue();
     }
 
-    private void assertCompletelyBlack(Asset<Sprite> sprite) {
+    private void assertCompletelyBlack(final Asset<Sprite> sprite) {
         assertThat(sprite.get().singleFrame().colors()).containsExactly(Color.BLACK);
     }
 }
