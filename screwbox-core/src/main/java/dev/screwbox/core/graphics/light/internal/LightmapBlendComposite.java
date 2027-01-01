@@ -19,7 +19,7 @@ public class LightmapBlendComposite implements Composite, CompositeContext {
     private static final ThreadLocal<int[]> DST_BUFFER = ThreadLocal.withInitial(() -> new int[0]);
 
     public LightmapBlendComposite(final Percent alpha) {
-        this.extraAlphaFixed = Math.round((float) alpha.value() * 256.0f);
+        this.extraAlphaFixed = Math.round((float) alpha.rangeValue(0,256));
     }
 
     @Override

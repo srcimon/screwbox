@@ -2,11 +2,10 @@
 
 - Completely reworked Boldzilla font and added lower case characters
 - Retrieve sprites by enum name from a `Tileset`
-- Significantly improved performance of light blending
 
 ### 🪛 Bug Fixes
 
-- ...
+- Fixed performance issues when rendering large lights
 
 ### 🧽 Cleanup & refactoring
 
