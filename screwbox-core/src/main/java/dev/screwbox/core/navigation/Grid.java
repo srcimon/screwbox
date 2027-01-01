@@ -1,6 +1,7 @@
 package dev.screwbox.core.navigation;
 
 import dev.screwbox.core.Bounds;
+import dev.screwbox.core.HasBounds;
 import dev.screwbox.core.Vector;
 import dev.screwbox.core.environment.Environment;
 import dev.screwbox.core.graphics.Offset;
@@ -20,7 +21,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * A grid aligned to the game world. Stores any kind of data within cells.
  */
-public class Grid<T extends Serializable> implements Serializable {
+public class Grid<T extends Serializable> implements HasBounds, Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -56,7 +57,7 @@ public class Grid<T extends Serializable> implements Serializable {
      * Creates a new instance with the specified grid size.
      */
     public static <T extends Serializable> Grid<T> createByGridSize(final Size size, final Bounds bounds, final Class<T> type) {
-        return new Grid<T>(size, bounds, type);
+        return new Grid<>(size, bounds, type);
     }
 
     public Grid(final Size size, final Bounds bounds, final Class<T> type) {

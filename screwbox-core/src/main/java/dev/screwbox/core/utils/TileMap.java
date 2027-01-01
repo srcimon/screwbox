@@ -81,7 +81,7 @@ public final class TileMap<T> implements HasBounds {
      *
      * @since 2.20.0
      */
-    public static class Block<T> {
+    public static class Block<T> implements HasBounds {
 
         private final List<Tile<T>> tiles;
         private final T value;
