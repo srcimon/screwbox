@@ -123,7 +123,7 @@
         }, 
         {
          "id":39,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":40,
@@ -131,15 +131,15 @@
         }, 
         {
          "id":41,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":42,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":43,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":44,
@@ -155,7 +155,7 @@
         }, 
         {
          "id":47,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":48,
@@ -163,15 +163,15 @@
         }, 
         {
          "id":49,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":50,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":51,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":52,
@@ -183,7 +183,7 @@
         }, 
         {
          "id":55,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":56,
@@ -191,15 +191,15 @@
         }, 
         {
          "id":57,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":58,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":59,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":60,
@@ -207,7 +207,7 @@
         }, 
         {
          "id":63,
-         "type":"floor"
+         "type":"pit"
         }, 
         {
          "id":64,

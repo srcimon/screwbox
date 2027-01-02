@@ -17,6 +17,7 @@ import dev.screwbox.core.environment.tweening.TweenOpacityComponent;
 import dev.screwbox.core.graphics.Color;
 import dev.screwbox.core.utils.Pixelperfect;
 import dev.screwbox.playground.game.content.PlayerComponent;
+import dev.screwbox.playground.game.content.health.DamageType;
 import dev.screwbox.playground.game.content.health.HealthComponent;
 
 public class ShotSystem implements EntitySystem {
@@ -36,6 +37,7 @@ public class ShotSystem implements EntitySystem {
                     var healthComponent = target.get(HealthComponent.class);
                     healthComponent.health = healthComponent.health.subtract(shotComponent.damage.value());
                     healthComponent.lastHit = engine.loop().time();
+                    healthComponent.damageType = DamageType.SHOOT;
                     endShot(engine, shot, shotComponent);
                 }
             }

@@ -9,7 +9,7 @@ import dev.screwbox.core.graphics.ShaderSetup;
 import dev.screwbox.playground.design.Shaders;
 import dev.screwbox.playground.game.content.health.HealthComponent;
 
-public class FlashOnHitSystem implements EntitySystem {
+public class PlayerStateShaderSystem implements EntitySystem {
 
     private static final Archetype PLAYERS = Archetype.of(RenderComponent.class, HealthComponent.class);
 

@@ -54,4 +54,24 @@ public interface HasBounds {
     default boolean touches(final Bounds bounds) {
         return bounds().touches(bounds);
     }
+
+    //TODO changelot and test
+    /**
+     * Checks if object contains the specified {@link Bounds}.
+     *
+     * @since 3.45.0
+     */
+    default boolean contains(final Bounds bounds) {
+        return bounds().contains(bounds);
+    }
+
+    //TODO changelot and test
+    /**
+     * Checks if object contains the specified {@link Bounds}.
+     *
+     * @since 3.45.0
+     */
+    default boolean contains(final HasBounds other) {
+        return bounds().contains(other.bounds());
+    }
 }

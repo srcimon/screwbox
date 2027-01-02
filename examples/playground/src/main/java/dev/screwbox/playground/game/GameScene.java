@@ -76,6 +76,7 @@ public record GameScene(GameConfig gameConfig) implements Scene {
         environment
             .importSource(indexedSources(gameConfig.map().tiles(), Tile::type)
                 .assign("floor", new Floor())
+                .assign("pit", new Pit())
                 .assign("wall-base", new WallBase())
                 .assign("wall-mid", new WallMid())
                 .assign("wall-top", new WallTop())
