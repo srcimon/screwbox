@@ -122,6 +122,10 @@
          "type":"floor"
         }, 
         {
+         "id":39,
+         "type":"floor"
+        }, 
+        {
          "id":40,
          "type":"floor"
         }, 
@@ -150,6 +154,10 @@
          "type":"floor"
         }, 
         {
+         "id":47,
+         "type":"floor"
+        }, 
+        {
          "id":48,
          "type":"floor"
         }, 
@@ -174,11 +182,31 @@
          "type":"floor"
         }, 
         {
+         "id":55,
+         "type":"floor"
+        }, 
+        {
          "id":56,
          "type":"floor"
         }, 
         {
+         "id":57,
+         "type":"floor"
+        }, 
+        {
+         "id":58,
+         "type":"floor"
+        }, 
+        {
+         "id":59,
+         "type":"floor"
+        }, 
+        {
          "id":60,
+         "type":"floor"
+        }, 
+        {
+         "id":63,
          "type":"floor"
         }, 
         {
