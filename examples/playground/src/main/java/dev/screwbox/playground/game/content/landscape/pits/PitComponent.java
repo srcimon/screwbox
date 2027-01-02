@@ -1,4 +1,4 @@
-package dev.screwbox.playground.game.content.health;
+package dev.screwbox.playground.game.content.landscape.pits;
 
 import dev.screwbox.core.environment.Component;
 import dev.screwbox.core.environment.core.Bakeable;

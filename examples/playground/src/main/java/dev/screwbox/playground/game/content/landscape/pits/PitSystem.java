@@ -1,10 +1,12 @@
-package dev.screwbox.playground.game.content.health;
+package dev.screwbox.playground.game.content.landscape.pits;
 
 import dev.screwbox.core.Engine;
 import dev.screwbox.core.Percent;
 import dev.screwbox.core.environment.Archetype;
 import dev.screwbox.core.environment.EntitySystem;
 import dev.screwbox.playground.game.content.PlayerComponent;
+import dev.screwbox.playground.game.content.health.DamageType;
+import dev.screwbox.playground.game.content.health.HealthComponent;
 
 public class PitSystem implements EntitySystem {
 

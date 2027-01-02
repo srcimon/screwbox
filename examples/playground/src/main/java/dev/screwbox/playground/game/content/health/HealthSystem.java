@@ -25,6 +25,7 @@ public class HealthSystem implements EntitySystem {
                 final var player = beeing.get(PlayerComponent.class);
                 int teamIndex = environment.fetchById(player.teamId).get(TeamInfoComponent.class).index;
                 player.deathTime = engine.loop().time();
+                //TODO add death animation here
                 beeing.remove(FlagCarrierComponent.class);
                 addToHeaven(engine, beeing, player);
                 environment.remove(beeing);
@@ -35,9 +36,10 @@ public class HealthSystem implements EntitySystem {
         }
     }
 
+    //TODO refactor find Team as function
     private static void addToHeaven(Engine engine, Entity beeing, PlayerComponent player) {
         for (final var teamInfoEntity : engine.environment().fetchAll(TEAM_INFOS)) {
-            var teamInfo = teamInfoEntity.get(TeamInfoComponent.class);
+            final var teamInfo = teamInfoEntity.get(TeamInfoComponent.class);
             if (teamInfoEntity.forceId() == player.teamId) {
                 teamInfo.deadPlayers.add(beeing);
                 return;
